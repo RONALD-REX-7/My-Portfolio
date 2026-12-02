@@ -1,0 +1,43 @@
+---
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary' | 'ghost';
+  external?: boolean;
+  download?: string | boolean;
+  ariaLabel?: string;
+  magnetic?: boolean;
+  cursorLabel?: string;
+  class?: string;
+}
+
+const {
+  href,
+  variant = 'primary',
+  external = false,
+  download,
+  ariaLabel,
+  magnetic = true,
+  cursorLabel,
+  class: className = '',
+} = Astro.props;
+
+const variantClasses =
+  variant === 'primary'
+    ? 'bg-[var(--navy-surface)] text-[var(--ink-on-navy)] hover:bg-[var(--blue-accent)] shadow-[var(--shadow-xs)] active:translate-y-[1px] motion-reduce:active:translate-y-0'
+    : variant === 'secondary'
+      ? 'border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] text-[var(--ink-primary)] hover:border-[var(--blue-accent)] hover:bg-[var(--ice-surface)]/45 active:translate-y-[1px] motion-reduce:active:translate-y-0'
+      : 'text-[var(--blue-accent)] underline-offset-4 hover:text-[var(--blue-accent-hover)] hover:underline';
+---
+
+<a
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+  download={download === true ? '' : download || undefined}
+  aria-label={ariaLabel}
+  data-magnetic={magnetic ? '' : undefined}
+  data-cursor-label={cursorLabel}
+  class={`inline-flex items-center gap-2 rounded-[var(--radius-sm)] px-4 py-2.5 text-sm font-semibold transition-[background-color,border-color,color,transform,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-expo)] focus-visible:outline-[var(--focus-ring-width)] focus-visible:outline-offset-[var(--focus-ring-offset)] focus-visible:outline-[var(--focus-ring-color)] ${variantClasses} ${className}`}
+>
+  <slot />
+</a>

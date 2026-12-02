@@ -1,0 +1,271 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource/ibm-plex-mono/600.css';
+import '../styles/global.css';
+import { SITE_META, PUBLIC_PROFILES, RESUME_DOCUMENT } from '../data/profile';
+import SignatureIntro from '../components/SignatureIntro.astro';
+import ContactSection from '../components/ContactSection.astro';
+import { Download } from 'lucide-react';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const currentPath = Astro.url.pathname;
+const canonicalUrl = new URL(currentPath, Astro.site ?? 'https://ronaldrexch.me').toString();
+const cfAnalyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN ?? '';
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      name: `${SITE_META.displayName} — Engineering Portfolio`,
+      url: 'https://ronaldrexch.me/',
+    },
+    {
+      '@type': 'Person',
+      name: SITE_META.displayName,
+      url: 'https://ronaldrexch.me/',
+      jobTitle: 'Electronics and Communication Engineering Undergraduate',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Chennai',
+        addressRegion: 'Tamil Nadu',
+        addressCountry: 'IN',
+      },
+      alumniOf: {
+        '@type': 'CollegeOrUniversity',
+        name: 'S.A. Engineering College (Autonomous)',
+      },
+      sameAs: PUBLIC_PROFILES.filter((p) => p.status === 'active' && p.url).map((p) => p.url),
+    },
+  ],
+};
+
+const navItems = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Credentials', href: '/credentials' },
+];
+
+function isActive(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath.startsWith(href);
+}
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#F7F7F4" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <SignatureIntro />
+
+    <header class="sticky top-0 z-[var(--z-sticky)] border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/95 backdrop-blur-sm">
+      <div class="mx-auto flex max-w-[var(--container-max)] flex-wrap items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
+        <a
+          href="/"
+          data-magnetic
+          class="group inline-flex items-center gap-3 text-sm font-bold tracking-tight text-[var(--ink-primary)] transition-transform duration-[var(--duration-fast)] sm:text-base"
+        >
+          <span
+            class="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--navy-surface)] bg-[var(--navy-surface)] font-mono text-xs font-semibold tracking-[0.06em] text-[var(--ink-on-navy)] transition-colors duration-[var(--duration-fast)] group-hover:border-[var(--blue-accent)] group-hover:bg-[var(--blue-accent)]"
+            aria-hidden="true"
+          >
+            RR
+          </span>
+          <span class="flex flex-col leading-none">
+            <span class="tracking-[-0.015em]">{SITE_META.displayName}</span>
+            <span class="mt-0.5 hidden font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-[var(--ink-muted)] sm:block">
+              ECE · Embedded · Cloud/IoT · Edge AI
+            </span>
+          </span>
+        </a>
+
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          class="inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-3 py-2 font-mono text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--blue-accent)] hover:bg-[var(--bg-surface)] md:hidden"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          aria-label="Open navigation menu"
+        >
+          <span aria-hidden="true" class="flex flex-col gap-1">
+            <span class="block h-0.5 w-4 bg-current" />
+            <span class="block h-0.5 w-4 bg-current" />
+          </span>
+          <span>Menu</span>
+        </button>
+
+        <nav
+          id="mobile-nav-drawer"
+          aria-label="Primary navigation"
+          class="hidden w-full flex-col gap-1.5 border-t border-[var(--border-subtle)] pt-3 md:flex md:w-auto md:flex-row md:items-center md:gap-1 md:border-t-0 md:pt-0"
+        >
+          {navItems.map((item) => {
+            const active = isActive(item.href);
+            return (
+              <a
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                data-magnetic
+                class={`relative flex items-center justify-between rounded-[var(--radius-sm)] px-3.5 py-2 text-sm font-semibold transition-colors duration-[var(--duration-fast)] ${
+                  active
+                    ? 'bg-[var(--navy-surface)] text-[var(--ink-on-navy)]'
+                    : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--ink-primary)]'
+                }`}
+              >
+                <span>{item.label}</span>
+              </a>
+            );
+          })}
+          <a
+            href={RESUME_DOCUMENT.href}
+            download={RESUME_DOCUMENT.filename}
+            data-magnetic
+            data-cursor-label="PDF"
+            aria-label={`Download Resume (${RESUME_DOCUMENT.filename})`}
+            class="mt-1 inline-flex items-center justify-start gap-2 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-3.5 py-2 font-mono text-xs font-semibold text-[var(--ink-primary)] transition-colors duration-[var(--duration-fast)] hover:border-[var(--blue-accent)] hover:bg-[var(--ice-surface)]/45 md:ml-1.5 md:mt-0 md:px-3"
+          >
+            <Download className="h-3.5 w-3.5 shrink-0 text-[var(--blue-accent)]" aria-hidden="true" />
+            <span>Resume</span>
+          </a>
+          <a
+            href="#contact"
+            data-magnetic
+            data-cursor-label="Connect"
+            class="mt-1 inline-flex items-center justify-between rounded-[var(--radius-sm)] border border-[var(--copper-accent)]/55 bg-[var(--copper-soft)] px-3.5 py-2 text-sm font-semibold text-[var(--copper-ink)] transition-colors duration-[var(--duration-fast)] hover:border-[var(--copper-ink)] hover:bg-[var(--copper-accent)] hover:text-white md:ml-2 md:mt-0"
+          >
+            <span>Contact</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <script is:inline>
+      (() => {
+        const toggle = document.getElementById('mobile-menu-toggle');
+        const drawer = document.getElementById('mobile-nav-drawer');
+        if (!toggle || !drawer) return;
+
+        const setOpen = (open, returnFocus = false) => {
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+          toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+          drawer.classList.toggle('hidden', !open);
+          drawer.classList.toggle('flex', open);
+          if (!open && returnFocus) {
+            toggle.focus();
+          }
+        };
+
+        toggle.addEventListener('click', () => {
+          const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+          setOpen(!isOpen);
+        });
+
+        drawer.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => setOpen(false));
+        });
+
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+            setOpen(false, true);
+          }
+        });
+      })();
+    </script>
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <ContactSection />
+
+    <footer class="border-t border-[var(--border-subtle)] bg-[var(--navy-surface)] py-14 text-[var(--ink-on-navy)]">
+      <div class="mx-auto max-w-[var(--container-max)] px-5 sm:px-8">
+        <div class="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+          <div class="space-y-2.5">
+            <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[var(--copper-on-navy)]">
+              {SITE_META.displayName}
+            </p>
+            <p class="max-w-md text-sm leading-relaxed text-[var(--ice-surface)]/90">
+              ECE Undergraduate (Expected May 2028) · Embedded Systems, Cloud Computing, IoT &amp; Edge AI / TinyML · {SITE_META.location}.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <a
+              href={`mailto:${SITE_META.email}`}
+              data-magnetic
+              class="rounded-[var(--radius-sm)] border border-white/25 px-3.5 py-2 text-xs font-medium text-[var(--ink-on-navy)] transition hover:border-[var(--copper-on-navy)] hover:bg-white/10"
+            >
+              {SITE_META.email}
+            </a>
+            <a
+              href={SITE_META.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-magnetic
+              class="rounded-[var(--radius-sm)] border border-white/25 px-3.5 py-2 text-xs font-medium text-[var(--ink-on-navy)] transition hover:border-[var(--copper-on-navy)] hover:bg-white/10"
+            >
+              LinkedIn
+            </a>
+            <a
+              href="#contact"
+              data-magnetic
+              class="rounded-[var(--radius-sm)] bg-[var(--copper-on-navy)] px-4 py-2 text-xs font-semibold text-[var(--navy-surface)] transition hover:opacity-90"
+            >
+              Contact Form
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6 text-xs text-[var(--ice-surface)]/80">
+          <p>© {new Date().getFullYear()} {SITE_META.displayName}. Built with Astro for Cloudflare Pages.</p>
+          <p class="font-mono">Static-first · Cookie-less analytics · Zero paid trackers</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      import { initCustomCursor } from '../lib/customCursor';
+      import { initScrollReveals } from '../lib/revealObserver';
+
+      initScrollReveals();
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        if (typeof window.requestIdleCallback === 'function') {
+          window.requestIdleCallback(() => initCustomCursor(), { timeout: 500 });
+        } else {
+          globalThis.setTimeout(() => initCustomCursor(), 80);
+        }
+      }
+    </script>
+
+    {cfAnalyticsToken && (
+      <script
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: cfAnalyticsToken })}
+      />
+    )}
+  </body>
+</html>

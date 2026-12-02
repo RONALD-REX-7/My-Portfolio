@@ -1,0 +1,263 @@
+---
+interface Props {
+  slug: string;
+  compact?: boolean;
+}
+
+const { slug, compact = false } = Astro.props;
+---
+
+<figure class="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] p-3 sm:p-4">
+  {slug === 'sih26025' && (
+    <svg
+      viewBox="0 0 840 240"
+      class="h-auto w-full"
+      role="img"
+      aria-label="MINE GUARD SIH26025 four-stage system architecture from subsurface sensors and ESP32-S3 LoRa node to Supabase and DGMS operations dashboard"
+    >
+      <defs>
+        <marker id="arrow-sih" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+          <path d="M0,1 L7,4 L0,7 Z" fill="#1E4E8C" />
+        </marker>
+      </defs>
+      <rect width="840" height="240" rx="8" fill="#F7F7F4" />
+
+      <!-- Stage 1 -->
+      <rect x="16" y="24" width="212" height="192" rx="6" fill="#ECEEF2" stroke="#0F1B33" stroke-width="1.4" />
+      <text x="28" y="46" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#7C321A">01 · SUBSURFACE NODE</text>
+      <text x="28" y="66" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0F1B33">ESP32-S3 + FreeRTOS</text>
+      <rect x="28" y="80" width="188" height="28" rx="4" fill="#FDFDFB" stroke="#DCE0E6" />
+      <text x="36" y="98" font-family="IBM Plex Mono, monospace" font-size="10" fill="#0F1B33">BNO085 Tilt · I2C (0x4A/0x68)</text>
+      <rect x="28" y="114" width="188" height="28" rx="4" fill="#FDFDFB" stroke="#DCE0E6" />
+      <text x="36" y="132" font-family="IBM Plex Mono, monospace" font-size="10" fill="#0F1B33">ADS1220 24-bit ADC · SPI</text>
+      <rect x="28" y="148" width="188" height="28" rx="4" fill="#FDFDFB" stroke="#DCE0E6" />
+      <text x="36" y="166" font-family="IBM Plex Mono, monospace" font-size="10" fill="#0F1B33">Piezo ADC1 + EWMA C Header</text>
+      <text x="28" y="200" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#1E4E8C">SX1262 LoRa 865.2 MHz · 20B CRC</text>
+
+      <line x1="228" y1="120" x2="254" y2="120" stroke="#1E4E8C" stroke-width="1.8" marker-end="url(#arrow-sih)" />
+
+      <!-- Stage 2 -->
+      <rect x="260" y="48" width="164" height="144" rx="6" fill="#E4EEF8" stroke="#1E4E8C" stroke-width="1.4" />
+      <text x="272" y="72" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#17447A">02 · BACKHAUL</text>
+      <text x="272" y="92" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0F1B33">Gateway &amp; API</text>
+      <text x="272" y="116" font-family="IBM Plex Mono, monospace" font-size="10" fill="#334155">LoRaWAN Concentrator</text>
+      <text x="272" y="136" font-family="IBM Plex Mono, monospace" font-size="10" fill="#334155">POST /telemetry/ingest</text>
+      <text x="272" y="156" font-family="IBM Plex Mono, monospace" font-size="10" fill="#334155">Zod Contract Check</text>
+      <text x="272" y="176" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#7C321A">300s / 10s Adaptive Rate</text>
+
+      <line x1="424" y1="120" x2="450" y2="120" stroke="#1E4E8C" stroke-width="1.8" marker-end="url(#arrow-sih)" />
+
+      <!-- Stage 3 -->
+      <rect x="456" y="34" width="174" height="172" rx="6" fill="#FDFDFB" stroke="#7B8696" stroke-width="1.4" />
+      <text x="468" y="58" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#7C321A">03 · RISK ENGINE</text>
+      <text x="468" y="78" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0F1B33">Supabase + Fusion</text>
+      <rect x="468" y="92" width="150" height="28" rx="4" fill="#ECEEF2" />
+      <text x="476" y="110" font-family="IBM Plex Mono, monospace" font-size="10" fill="#0F1B33">MAD Z-Score + EWMA</text>
+      <rect x="468" y="126" width="150" height="28" rx="4" fill="#ECEEF2" />
+      <text x="476" y="144" font-family="IBM Plex Mono, monospace" font-size="10" fill="#0F1B33">Pearson Corr (r &gt; +0.75)</text>
+      <text x="468" y="178" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#1E4E8C">5 Risk States (1 -&gt; 5)</text>
+      <text x="468" y="194" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#475569">PostgreSQL RLS + Realtime</text>
+
+      <line x1="630" y1="120" x2="656" y2="120" stroke="#1E4E8C" stroke-width="1.8" marker-end="url(#arrow-sih)" />
+
+      <!-- Stage 4 -->
+      <rect x="662" y="34" width="162" height="172" rx="6" fill="#0F1B33" />
+      <text x="674" y="58" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#E8A88C">04 · OPERATIONS</text>
+      <text x="674" y="78" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#F7F7F4">DGMS CMR 2017 UI</text>
+      <text x="674" y="106" font-family="IBM Plex Mono, monospace" font-size="10" fill="#E4EEF8">12 Operational Views</text>
+      <text x="674" y="126" font-family="IBM Plex Mono, monospace" font-size="10" fill="#E4EEF8">Vector Panel GIS</text>
+      <text x="674" y="146" font-family="IBM Plex Mono, monospace" font-size="10" fill="#E4EEF8">Reg 112 Shift Sign-off</text>
+      <rect x="674" y="164" width="138" height="26" rx="4" fill="#1A2B4C" stroke="#E8A88C" stroke-opacity="0.6" />
+      <text x="682" y="181" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#E8A88C">Simulated Telemetry Demo</text>
+    </svg>
+  )}
+
+  {slug === 'lumaguard' && (
+    <svg
+      viewBox="0 0 840 240"
+      class="h-auto w-full"
+      role="img"
+      aria-label="LumaGuard ATmega328P pin-mapped firmware and bench hardware architecture"
+    >
+      <defs>
+        <marker id="arrow-lg" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+          <path d="M0,1 L7,4 L0,7 Z" fill="#1E4E8C" />
+        </marker>
+      </defs>
+      <rect width="840" height="240" rx="8" fill="#F7F7F4" />
+
+      <!-- Inputs -->
+      <rect x="16" y="22" width="224" height="58" rx="6" fill="#E4EEF8" stroke="#1E4E8C" stroke-width="1.3" />
+      <text x="28" y="44" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0F1B33">HC-SR04 Ultrasonic</text>
+      <text x="28" y="64" font-family="IBM Plex Mono, monospace" font-size="10" fill="#17447A">TRIG: D2 · ECHO: D3 · 25ms timeout</text>
+
+      <rect x="16" y="91" width="224" height="58" rx="6" fill="#F6EAE4" stroke="#B25D3D" stroke-width="1.3" />
+      <text x="28" y="113" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0F1B33">IR Flame Sensor</text>
+      <text x="28" y="133" font-family="IBM Plex Mono, monospace" font-size="10" fill="#7C321A">DO: D9 (LOW) · AO: A0 (&lt;=800 trip)</text>
+
+      <rect x="16" y="160" width="224" height="58" rx="6" fill="#ECEEF2" stroke="#7B8696" stroke-width="1.3" />
+      <text x="28" y="182" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0F1B33">Tactile Pushbutton</text>
+      <text x="28" y="202" font-family="IBM Plex Mono, monospace" font-size="10" fill="#334155">D7 INPUT_PULLUP · 35ms debounce</text>
+
+      <line x1="240" y1="51" x2="278" y2="95" stroke="#1E4E8C" stroke-width="1.6" marker-end="url(#arrow-lg)" />
+      <line x1="240" y1="120" x2="278" y2="120" stroke="#1E4E8C" stroke-width="1.6" marker-end="url(#arrow-lg)" />
+      <line x1="240" y1="189" x2="278" y2="145" stroke="#1E4E8C" stroke-width="1.6" marker-end="url(#arrow-lg)" />
+
+      <!-- MCU Core -->
+      <rect x="284" y="22" width="268" height="196" rx="8" fill="#0F1B33" />
+      <text x="300" y="46" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#E8A88C">ATmega328P @ 16 MHz · 5V</text>
+      <text x="300" y="68" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#F7F7F4">millis() Cooperative Engine</text>
+      <rect x="300" y="84" width="236" height="26" rx="4" fill="#1A2B4C" />
+      <text x="310" y="101" font-family="IBM Plex Mono, monospace" font-size="10" fill="#E4EEF8">250ms Flame Persistence · 1.2s Clear</text>
+      <rect x="300" y="116" width="236" height="26" rx="4" fill="#1A2B4C" />
+      <text x="310" y="133" font-family="IBM Plex Mono, monospace" font-size="10" fill="#E4EEF8">30 / 33 cm Hysteresis · 800ms NO ECHO</text>
+      <rect x="300" y="148" width="236" height="26" rx="4" fill="#1A2B4C" />
+      <text x="310" y="165" font-family="IBM Plex Mono, monospace" font-size="10" fill="#E4EEF8">Mute (&lt;2s) vs ARM/DISARM (&gt;=2s)</text>
+      <text x="300" y="198" font-family="IBM Plex Mono, monospace" font-size="10" fill="#E8A88C">EEPROM 0x0000 [0xF17E + Counter]</text>
+
+      <line x1="552" y1="95" x2="590" y2="55" stroke="#1E4E8C" stroke-width="1.6" marker-end="url(#arrow-lg)" />
+      <line x1="552" y1="120" x2="590" y2="120" stroke="#1E4E8C" stroke-width="1.6" marker-end="url(#arrow-lg)" />
+      <line x1="552" y1="145" x2="590" y2="185" stroke="#1E4E8C" stroke-width="1.6" marker-end="url(#arrow-lg)" />
+
+      <!-- Outputs -->
+      <rect x="596" y="22" width="228" height="58" rx="6" fill="#E3F2EA" stroke="#135536" stroke-width="1.3" />
+      <text x="608" y="44" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0F1B33">0.96" SSD1306 OLED</text>
+      <text x="608" y="64" font-family="IBM Plex Mono, monospace" font-size="10" fill="#135536">I2C A4/A5 (0x3C) · 250ms refresh</text>
+
+      <rect x="596" y="91" width="228" height="58" rx="6" fill="#ECEEF2" stroke="#0F1B33" stroke-width="1.3" />
+      <text x="608" y="113" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0F1B33">Green / Red Status LEDs</text>
+      <text x="608" y="133" font-family="IBM Plex Mono, monospace" font-size="10" fill="#334155">D4 SAFE · D5 HAZARD (220 Ohm)</text>
+
+      <rect x="596" y="160" width="228" height="58" rx="6" fill="#F6EAE4" stroke="#B25D3D" stroke-width="1.3" />
+      <text x="608" y="182" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0F1B33">Passive Piezo Buzzer</text>
+      <text x="608" y="202" font-family="IBM Plex Mono, monospace" font-size="10" fill="#7C321A">D6 · 2.4 kHz · 900ms-&gt;180ms cadence</text>
+    </svg>
+  )}
+
+  {slug === 'quartzsentry' && (
+    <svg
+      viewBox="0 0 840 240"
+      class="h-auto w-full"
+      role="img"
+      aria-label="QUARTZSENTRY synthetic 16-cell battery precursor simulation and risk state machine diagram"
+    >
+      <defs>
+        <marker id="arrow-qs" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+          <path d="M0,1 L7,4 L0,7 Z" fill="#1E4E8C" />
+        </marker>
+      </defs>
+      <rect width="840" height="240" rx="8" fill="#F7F7F4" />
+
+      <!-- Simulation Engine -->
+      <rect x="16" y="24" width="238" height="192" rx="6" fill="#E4EEF8" stroke="#1E4E8C" stroke-width="1.4" />
+      <text x="28" y="48" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#17447A">SYNTHETIC ENGINE · 100 ms TICK</text>
+      <text x="28" y="68" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0F1B33">16-Cell Model (simulation.ts)</text>
+      <rect x="28" y="84" width="214" height="26" rx="4" fill="#FDFDFB" />
+      <text x="36" y="101" font-family="IBM Plex Mono, monospace" font-size="10" fill="#0F1B33">GD-EIS: Rohm, Rct &amp; Phase Drift</text>
+      <rect x="28" y="116" width="214" height="26" rx="4" fill="#FDFDFB" />
+      <text x="36" y="133" font-family="IBM Plex Mono, monospace" font-size="10" fill="#0F1B33">Acoustic RMS Micro-Crack Score</text>
+      <rect x="28" y="148" width="214" height="26" rx="4" fill="#FDFDFB" />
+      <text x="36" y="165" font-family="IBM Plex Mono, monospace" font-size="10" fill="#0F1B33">H2 / VOC Off-Gas + dT/dt Rate</text>
+      <text x="28" y="200" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#7C321A">Software Model (AFE Incomplete)</text>
+
+      <line x1="254" y1="120" x2="290" y2="120" stroke="#1E4E8C" stroke-width="1.8" marker-end="url(#arrow-qs)" />
+
+      <!-- State Machine -->
+      <rect x="296" y="34" width="244" height="172" rx="6" fill="#0F1B33" />
+      <text x="310" y="58" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#E8A88C">FUSION &amp; SEVERITY ENGINE</text>
+      <text x="310" y="78" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#F7F7F4">4-Tier Precursor State Machine</text>
+      <rect x="310" y="96" width="102" height="28" rx="4" fill="#1A2B4C" />
+      <text x="322" y="114" font-family="IBM Plex Mono, monospace" font-size="10" fill="#E4EEF8">1. NORMAL</text>
+      <rect x="424" y="96" width="102" height="28" rx="4" fill="#1A2B4C" />
+      <text x="434" y="114" font-family="IBM Plex Mono, monospace" font-size="10" fill="#E4EEF8">2. ADVISORY</text>
+      <rect x="310" y="132" width="102" height="28" rx="4" fill="#1A2B4C" stroke="#E8A88C" stroke-opacity="0.7" />
+      <text x="322" y="150" font-family="IBM Plex Mono, monospace" font-size="10" fill="#E8A88C">3. WARNING</text>
+      <rect x="424" y="132" width="102" height="28" rx="4" fill="#7C321A" />
+      <text x="434" y="150" font-family="IBM Plex Mono, monospace" font-size="10" fill="#F7F7F4">4. CRITICAL</text>
+      <text x="310" y="188" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#E4EEF8">100-Sample Rolling History Buffers</text>
+
+      <line x1="540" y1="120" x2="576" y2="120" stroke="#1E4E8C" stroke-width="1.8" marker-end="url(#arrow-qs)" />
+
+      <!-- UI & Output -->
+      <rect x="582" y="24" width="242" height="192" rx="6" fill="#FDFDFB" stroke="#0F1B33" stroke-width="1.4" />
+      <text x="594" y="48" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#7C321A">REACT 19 + VITE 8.3 UI</text>
+      <text x="594" y="68" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0F1B33">Telemetry &amp; Nyquist Views</text>
+      <text x="594" y="96" font-family="IBM Plex Mono, monospace" font-size="10" fill="#334155">· SVG Nyquist Impedance Plots</text>
+      <text x="594" y="116" font-family="IBM Plex Mono, monospace" font-size="10" fill="#334155">· Recharts Multi-Domain Curves</text>
+      <text x="594" y="136" font-family="IBM Plex Mono, monospace" font-size="10" fill="#334155">· Simulated Isolation Event Log</text>
+      <rect x="594" y="156" width="218" height="42" rx="4" fill="#F6EAE4" stroke="#B25D3D" stroke-opacity="0.5" />
+      <text x="604" y="174" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#7C321A">BIS World Standards Day 2026</text>
+      <text x="604" y="189" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#7C321A">Runner-up · WCAG 2.1 AA (6.16:1)</text>
+    </svg>
+  )}
+
+  {slug === 'embeddedlab-os' && (
+    <svg
+      viewBox="0 0 840 240"
+      class="h-auto w-full"
+      role="img"
+      aria-label="EmbeddedLab OS layered Next.js, Zustand, deterministic peripheral simulation engine, and Vitest verification architecture"
+    >
+      <defs>
+        <marker id="arrow-el" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+          <path d="M0,1 L7,4 L0,7 Z" fill="#1E4E8C" />
+        </marker>
+      </defs>
+      <rect width="840" height="240" rx="8" fill="#F7F7F4" />
+
+      <!-- UI & Hooks -->
+      <rect x="16" y="24" width="194" height="192" rx="6" fill="#FDFDFB" stroke="#0F1B33" stroke-width="1.4" />
+      <text x="28" y="48" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#1E4E8C">01 · NEXT.JS 16 UI</text>
+      <text x="28" y="68" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0F1B33">4 Virtual Labs</text>
+      <rect x="28" y="84" width="170" height="24" rx="4" fill="#ECEEF2" />
+      <text x="36" y="100" font-family="IBM Plex Mono, monospace" font-size="10" fill="#0F1B33">GPIO 16-Pin Matrix</text>
+      <rect x="28" y="114" width="170" height="24" rx="4" fill="#ECEEF2" />
+      <text x="36" y="130" font-family="IBM Plex Mono, monospace" font-size="10" fill="#0F1B33">PWM SVG Oscilloscope</text>
+      <rect x="28" y="144" width="170" height="24" rx="4" fill="#ECEEF2" />
+      <text x="36" y="160" font-family="IBM Plex Mono, monospace" font-size="10" fill="#0F1B33">ADC 8–16 Bit Dial</text>
+      <rect x="28" y="174" width="170" height="24" rx="4" fill="#ECEEF2" />
+      <text x="36" y="190" font-family="IBM Plex Mono, monospace" font-size="10" fill="#0F1B33">UART TX/RX Inspector</text>
+
+      <line x1="210" y1="120" x2="236" y2="120" stroke="#1E4E8C" stroke-width="1.8" marker-end="url(#arrow-el)" />
+
+      <!-- Zustand Stores -->
+      <rect x="242" y="48" width="170" height="144" rx="6" fill="#E4EEF8" stroke="#1E4E8C" stroke-width="1.4" />
+      <text x="254" y="72" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#17447A">02 · ZUSTAND 5</text>
+      <text x="254" y="92" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0F1B33">State Stores</text>
+      <text x="254" y="118" font-family="IBM Plex Mono, monospace" font-size="10" fill="#0F1B33">simulator-store.ts</text>
+      <text x="254" y="138" font-family="IBM Plex Mono, monospace" font-size="10" fill="#0F1B33">challenge-store.ts</text>
+      <text x="254" y="168" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#334155">Custom React Hooks</text>
+
+      <line x1="412" y1="120" x2="438" y2="120" stroke="#1E4E8C" stroke-width="1.8" marker-end="url(#arrow-el)" />
+
+      <!-- Pure Engines & Validators -->
+      <rect x="444" y="24" width="196" height="192" rx="6" fill="#0F1B33" />
+      <text x="456" y="48" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#E8A88C">03 · CORE SIMULATION</text>
+      <text x="456" y="68" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#F7F7F4">Deterministic Engines</text>
+      <rect x="456" y="84" width="172" height="50" rx="4" fill="#1A2B4C" />
+      <text x="464" y="102" font-family="IBM Plex Mono, monospace" font-size="10" fill="#E4EEF8">lib/simulator/*.ts</text>
+      <text x="464" y="118" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#E8A88C">GPIO · PWM · ADC · UART</text>
+      <rect x="456" y="142" width="172" height="48" rx="4" fill="#1A2B4C" />
+      <text x="464" y="160" font-family="IBM Plex Mono, monospace" font-size="10" fill="#E4EEF8">Pure State Validators</text>
+      <text x="464" y="176" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#E8A88C">12 Graded Lab Challenges</text>
+
+      <line x1="640" y1="120" x2="666" y2="120" stroke="#1E4E8C" stroke-width="1.8" marker-end="url(#arrow-el)" />
+
+      <!-- QA & Persistence -->
+      <rect x="672" y="38" width="152" height="164" rx="6" fill="#E3F2EA" stroke="#135536" stroke-width="1.4" />
+      <text x="684" y="62" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#135536">04 · QA &amp; HINTS</text>
+      <text x="684" y="82" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0F1B33">Verified Stack</text>
+      <text x="684" y="108" font-family="IBM Plex Mono, monospace" font-size="10" fill="#0F1B33">169+ Vitest Tests</text>
+      <text x="684" y="128" font-family="IBM Plex Mono, monospace" font-size="10" fill="#334155">Supabase Auth/DB</text>
+      <text x="684" y="148" font-family="IBM Plex Mono, monospace" font-size="10" fill="#334155">/api/ai + Fallback</text>
+      <text x="684" y="178" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#135536">Educational Sim Only</text>
+    </svg>
+  )}
+
+  {!compact && (
+    <figcaption class="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-2 font-mono text-[11px] text-[var(--ink-secondary)]">
+      <span>System architecture schematic rendered from verified repository modules.</span>
+      <span class="text-[var(--copper-ink)]">Responsive vector SVG</span>
+    </figcaption>
+  )}
+</figure>

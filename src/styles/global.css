@@ -1,0 +1,183 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    accent-color: var(--blue-accent);
+    scrollbar-color: rgba(15, 27, 51, 0.28) var(--bg-canvas);
+    scrollbar-width: thin;
+  }
+
+  ::selection {
+    background-color: var(--ice-surface);
+    color: var(--ink-primary);
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg-canvas);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(15, 27, 51, 0.22);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(30, 78, 140, 0.48);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    line-height: var(--leading-normal);
+    caret-color: var(--blue-accent);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: var(--tracking-tight);
+    line-height: var(--leading-tight);
+    color: var(--ink-primary);
+    text-wrap: balance;
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+  }
+
+  code, pre, kbd, samp, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Accessible visible keyboard focus ring */
+  :focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
+    border-radius: var(--radius-xs);
+  }
+}
+
+/* Scope custom cursor hiding strictly to active desktop pointer enhancements */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html.rr-cursor-active,
+  html.rr-cursor-active a,
+  html.rr-cursor-active button,
+  html.rr-cursor-active [role="button"],
+  html.rr-cursor-active summary {
+    cursor: none !important;
+  }
+}
+
+/* Subtle engineering drafting grid background utility */
+.bg-eng-grid {
+  background-color: var(--bg-canvas);
+  background-image:
+    linear-gradient(to right, rgba(15, 27, 51, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 27, 51, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Hover-safe architectural child lift (wrapper hitbox stays stable) */
+.surface-lift-trigger .surface-lift-inner {
+  transition:
+    transform var(--duration-base) var(--ease-expo),
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-expo);
+}
+
+.surface-lift-trigger:hover .surface-lift-inner {
+  transform: translateY(-2px);
+}
+
+.surface-lift-trigger:active .surface-lift-inner {
+  transform: translateY(0);
+}
+
+/* Scroll-triggered progressive reveal: content stays visible by default when JS fails or before observer init */
+[data-reveal-state="pending"] {
+  opacity: 0.9;
+  transform: translate3d(0, 14px, 0);
+}
+
+[data-reveal-state="visible"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 160ms var(--ease-expo),
+    transform 460ms var(--ease-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* First-visit intro registration line keyframe */
+@keyframes rr-line-scan {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+  100% {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+}
+
+@keyframes rr-word-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: var(--z-skip);
+  background: var(--navy-surface);
+  color: var(--ink-on-navy);
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  border-radius: var(--radius-sm);
+}

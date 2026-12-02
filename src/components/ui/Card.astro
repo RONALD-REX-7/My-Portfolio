@@ -1,0 +1,22 @@
+---
+interface Props {
+  id?: string;
+  tone?: 'elevated' | 'surface' | 'navy' | 'ice';
+  class?: string;
+}
+
+const { id, tone = 'elevated', class: className = '' } = Astro.props;
+
+const toneClasses =
+  tone === 'navy'
+    ? 'border-[var(--navy-surface-soft)] bg-[var(--navy-surface)] text-[var(--ink-on-navy)]'
+    : tone === 'ice'
+      ? 'border-[var(--ice-border)] bg-[var(--ice-surface)]/55 text-[var(--ink-primary)]'
+      : tone === 'surface'
+        ? 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-primary)]'
+        : 'border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] text-[var(--ink-primary)]';
+---
+
+<article id={id} class={`rounded-[var(--radius-md)] border p-6 shadow-[var(--shadow-xs)] ${toneClasses} ${className}`}>
+  <slot />
+</article>

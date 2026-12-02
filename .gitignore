@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+.astro/
+.wrangler/
+
+# Environment variables (never commit secrets)
+.env
+.env.*
+!.env.example
+.dev.vars
+
+# Tool caches & reports
+coverage/
+playwright-report/
+test-results/
+.impeccable/
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+*.log
+.vscode/*
+!.vscode/extensions.json

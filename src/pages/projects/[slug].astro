@@ -1,0 +1,419 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Container from '../../components/ui/Container.astro';
+import ButtonLink from '../../components/ui/ButtonLink.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Card from '../../components/ui/Card.astro';
+import ProjectArchitectureDiagram from '../../components/ProjectArchitectureDiagram.astro';
+import { SITE_META } from '../../data/profile';
+import { PROJECTS, type Project } from '../../data/projects';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ExternalLink,
+  AlertTriangle,
+  CheckCircle2,
+  Compass,
+  Users,
+  Layers,
+} from 'lucide-react';
+
+export function getStaticPaths() {
+  return PROJECTS.map((project, index) => ({
+    params: { slug: project.slug },
+    props: {
+      project,
+      prevProject: PROJECTS[(index - 1 + PROJECTS.length) % PROJECTS.length],
+      nextProject: PROJECTS[(index + 1) % PROJECTS.length],
+    },
+  }));
+}
+
+interface Props {
+  project: Project;
+  prevProject: Project;
+  nextProject: Project;
+}
+
+const { project, prevProject, nextProject } = Astro.props;
+---
+
+<BaseLayout
+  title={`${project.title} — ${SITE_META.displayName}`}
+  description={project.tagline}
+>
+  <!-- Case Study Hero & Breadcrumbs -->
+  <section class="bg-eng-grid border-b border-[var(--border-subtle)] py-12 sm:py-16">
+    <Container>
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 font-mono text-xs text-[var(--ink-muted)]">
+        <a href="/" class="hover:text-[var(--blue-accent)] hover:underline">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/projects" class="hover:text-[var(--blue-accent)] hover:underline">Projects</a>
+        <span aria-hidden="true">/</span>
+        <span class="font-semibold text-[var(--ink-primary)]" aria-current="page">{project.title}</span>
+      </nav>
+
+      <div class="mt-5 flex flex-wrap items-center justify-between gap-4">
+        <a
+          href="/projects"
+          class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--blue-accent)] hover:underline"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+          Back to Projects
+        </a>
+
+        <span class="font-mono text-xs text-[var(--copper-ink)]">{project.context}</span>
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <span class="font-mono text-xs font-bold text-[var(--copper-ink)]">CASE STUDY {project.number}</span>
+        <span class="font-mono text-xs text-[var(--ink-muted)]">{project.category}</span>
+        <Badge tone={project.maturityBadgeType === 'bench-tested' ? 'verified' : 'simulated'}>
+          {project.maturityStage}
+        </Badge>
+      </div>
+
+      <h1 class="mt-3 text-3xl font-bold tracking-[var(--tracking-display)] text-[var(--ink-primary)] sm:text-5xl">
+        {project.title}
+      </h1>
+      <p class="mt-3 max-w-3xl text-lg font-medium text-[var(--ink-secondary)]">
+        {project.tagline}
+      </p>
+      <p class="mt-2 font-mono text-xs font-medium text-[var(--copper-ink)]">Role: {project.role}</p>
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        <ButtonLink href={project.repoUrl} variant="primary" external class="text-xs">
+          Inspect GitHub Repository
+          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+        </ButtonLink>
+        {project.demoUrl && (
+          <ButtonLink href={project.demoUrl} variant="secondary" external class="text-xs">
+            Open Live Demonstrator
+            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+          </ButtonLink>
+        )}
+      </div>
+
+      <!-- Calibrated Hairline Project Metrics Strip -->
+      <dl class="mt-10 grid divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/85 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+        {project.metrics.map((metric) => (
+          <div class="px-4 py-3.5">
+            <dt class="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">{metric.label}</dt>
+            <dd class="mt-1 font-mono text-sm font-bold tabular-nums text-[var(--ink-primary)]">{metric.value}</dd>
+            <dd class="mt-0.5 text-[11px] text-[var(--ink-secondary)]">{metric.basis}</dd>
+          </div>
+        ))}
+      </dl>
+    </Container>
+  </section>
+
+  <!-- Main Case Study Body (De-boxed Editorial Flow + Sticky Left Waypoint Rail) -->
+  <section class="py-14 sm:py-18">
+    <Container>
+      <div class="grid gap-12 lg:grid-cols-12">
+        <!-- Left Rail: Sticky Reality Boundary, Live Section Waypoints & Stack -->
+        <aside class="space-y-6 lg:sticky lg:top-24 lg:self-start lg:col-span-4">
+          <Card tone="ice">
+            <div class="flex items-center gap-2 text-[var(--ink-primary)]">
+              <AlertTriangle className="h-4 w-4 shrink-0 text-[var(--copper-ink)]" aria-hidden="true" />
+              <h2 class="text-base font-bold">Evidence &amp; Reality Boundary</h2>
+            </div>
+            <p class="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+              {project.evidenceAndReality}
+            </p>
+          </Card>
+
+          <div class="border-t border-[var(--border-subtle)] pt-5">
+            <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--ink-primary)]">
+              Case Study Waypoints
+            </h2>
+            <nav aria-label="Case study sections" class="mt-3 flex flex-col gap-1 text-xs font-semibold">
+              <a href="#problem-objectives" data-waypoint="problem-objectives" class="rounded-[var(--radius-xs)] px-2.5 py-1.5 text-[var(--ink-secondary)] transition-colors hover:bg-[var(--bg-surface)] hover:text-[var(--blue-accent)] aria-[current=location]:bg-[var(--navy-surface)] aria-[current=location]:text-[var(--ink-on-navy)]">
+                01 · Problem &amp; Objectives
+              </a>
+              <a href="#system-architecture" data-waypoint="system-architecture" class="rounded-[var(--radius-xs)] px-2.5 py-1.5 text-[var(--ink-secondary)] transition-colors hover:bg-[var(--bg-surface)] hover:text-[var(--blue-accent)] aria-[current=location]:bg-[var(--navy-surface)] aria-[current=location]:text-[var(--ink-on-navy)]">
+                02 · System Architecture
+              </a>
+              <a href="#implementation-decisions" data-waypoint="implementation-decisions" class="rounded-[var(--radius-xs)] px-2.5 py-1.5 text-[var(--ink-secondary)] transition-colors hover:bg-[var(--bg-surface)] hover:text-[var(--blue-accent)] aria-[current=location]:bg-[var(--navy-surface)] aria-[current=location]:text-[var(--ink-on-navy)]">
+                03 · Implementation &amp; Decisions
+              </a>
+              <a href="#contributions-challenges" data-waypoint="contributions-challenges" class="rounded-[var(--radius-xs)] px-2.5 py-1.5 text-[var(--ink-secondary)] transition-colors hover:bg-[var(--bg-surface)] hover:text-[var(--blue-accent)] aria-[current=location]:bg-[var(--navy-surface)] aria-[current=location]:text-[var(--ink-on-navy)]">
+                04 · Contributions &amp; Challenges
+              </a>
+              <a href="#results-future" data-waypoint="results-future" class="rounded-[var(--radius-xs)] px-2.5 py-1.5 text-[var(--ink-secondary)] transition-colors hover:bg-[var(--bg-surface)] hover:text-[var(--blue-accent)] aria-[current=location]:bg-[var(--navy-surface)] aria-[current=location]:text-[var(--ink-on-navy)]">
+                05 · Verified Results &amp; Future Scope
+              </a>
+            </nav>
+          </div>
+
+          <div class="border-t border-[var(--border-subtle)] pt-5">
+            <div class="flex items-center gap-2 text-[var(--ink-primary)]">
+              <Users className="h-4 w-4 text-[var(--blue-accent)]" aria-hidden="true" />
+              <h2 class="text-sm font-bold">Ownership &amp; Team Scope</h2>
+            </div>
+            <p class="mt-2 text-xs leading-relaxed text-[var(--ink-secondary)] sm:text-sm">
+              {project.teamAndAttribution}
+            </p>
+          </div>
+
+          <div class="border-t border-[var(--border-subtle)] pt-5">
+            <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--ink-primary)]">
+              Technology Stack
+            </h2>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              {project.technologies.map((tech) => (
+                <span class="rounded-[var(--radius-xs)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-2.5 py-1 font-mono text-xs text-[var(--ink-primary)]">
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Main Content: Architectural Editorial Chapters -->
+        <div class="space-y-12 lg:col-span-8">
+          <!-- 01 · Problem Definition & Objectives -->
+          <section id="problem-objectives" class="scroll-mt-24">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--copper-ink)]">
+              01 · Problem Definition &amp; Objectives
+            </p>
+            <h2 class="mt-2 text-2xl font-bold text-[var(--ink-primary)]">Engineering Problem</h2>
+            <p class="mt-3 max-w-[68ch] text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
+              {project.problemDefinition}
+            </p>
+
+            <h3 class="mt-6 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--ink-primary)]">
+              Intended Outcomes
+            </h3>
+            <ul class="mt-3 space-y-2.5 text-sm text-[var(--ink-secondary)]">
+              {project.objectives.map((goal) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--blue-accent)]" aria-hidden="true" />
+                  <span>{goal}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <!-- 02 · System Architecture & Verified Diagram -->
+          <section id="system-architecture" class="scroll-mt-24 space-y-6 border-t border-[var(--border-subtle)] pt-10">
+            <div>
+              <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--copper-ink)]">
+                02 · System Architecture
+              </p>
+              <h2 class="mt-2 text-2xl font-bold text-[var(--ink-primary)]">Architecture &amp; Signal Flow</h2>
+              <p class="mt-3 max-w-[68ch] text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
+                {project.architectureSummary}
+              </p>
+            </div>
+
+            <ProjectArchitectureDiagram slug={project.slug} />
+
+            <div class="grid gap-[1px] overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--border-subtle)] sm:grid-cols-2">
+              {project.subsystems.map((sub) => (
+                <div class="bg-[var(--bg-surface-elevated)] p-4 sm:p-5">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <p class="text-sm font-bold text-[var(--ink-primary)]">{sub.name}</p>
+                    <span class="font-mono text-[11px] font-semibold text-[var(--blue-accent)]">
+                      {sub.interfaceOrModule}
+                    </span>
+                  </div>
+                  <p class="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">{sub.detail}</p>
+                  <p class="mt-2 font-mono text-[11px] font-medium text-[var(--copper-ink)]">{sub.status}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <!-- 03 · Implementation & Engineering Decisions -->
+          <section id="implementation-decisions" class="scroll-mt-24 space-y-6 border-t border-[var(--border-subtle)] pt-10">
+            <div>
+              <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--copper-ink)]">
+                03 · Implementation &amp; Design Rationale
+              </p>
+              <h2 class="mt-2 text-2xl font-bold text-[var(--ink-primary)]">Technical Implementation Details</h2>
+              <ul class="mt-4 space-y-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                {project.implementationHighlights.map((item) => (
+                  <li class="flex items-start gap-2.5">
+                    <Layers className="mt-1 h-4 w-4 shrink-0 text-[var(--blue-accent)]" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="border-t border-[var(--border-subtle)] pt-6">
+              <h3 class="text-lg font-bold text-[var(--ink-primary)]">Key Engineering Decisions</h3>
+              <ul class="mt-3 space-y-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                {project.technicalDecisions.map((decision) => (
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--copper-accent)]" aria-hidden="true" />
+                    <span>{decision}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          <!-- 04 · Verified Contributions & Engineering Challenges -->
+          <section id="contributions-challenges" class="scroll-mt-24 space-y-6 border-t border-[var(--border-subtle)] pt-10">
+            <div>
+              <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--copper-ink)]">
+                04 · Verified Individual Contributions
+              </p>
+              <h2 class="mt-2 text-2xl font-bold text-[var(--ink-primary)]">My Direct Engineering Work</h2>
+              <ul class="mt-4 space-y-2.5 text-sm text-[var(--ink-secondary)]">
+                {project.verifiedContributions.map((item) => (
+                  <li class="flex items-start gap-2.5">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-verified-ink)]" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="border-t border-[var(--border-subtle)] pt-6">
+              <h3 class="text-lg font-bold text-[var(--ink-primary)]">Technical Challenges</h3>
+              <ul class="mt-3 space-y-2.5 text-sm text-[var(--ink-secondary)]">
+                {project.challenges.map((challenge) => (
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--navy-surface)]" aria-hidden="true" />
+                    <span>{challenge}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          <!-- 05 · Verified Results, Visual Evidence & Future Scope -->
+          <section id="results-future" class="scroll-mt-24 space-y-6 border-t border-[var(--border-subtle)] pt-10">
+            <div>
+              <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--copper-ink)]">
+                05 · Verified Outcomes &amp; Future Scope
+              </p>
+              <h2 class="mt-2 text-2xl font-bold text-[var(--ink-primary)]">Verified Results &amp; Demonstrations</h2>
+              <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                {project.verifiedResults.map((result) => (
+                  <li class="flex items-start gap-2.5">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-verified-ink)]" aria-hidden="true" />
+                    <span>{result}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {project.media.length > 0 ? (
+              <div class="space-y-3 border-t border-[var(--border-subtle)] pt-6">
+                <h3 class="text-base font-bold text-[var(--ink-primary)]">Authentic Project Visuals</h3>
+                <div class={`grid gap-4 ${project.media.length > 1 ? 'sm:grid-cols-2' : ''}`}>
+                  {project.media.map((item) => (
+                    <figure class="overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]">
+                      <img
+                        src={item.src}
+                        alt={item.alt}
+                        loading="lazy"
+                        decoding="async"
+                        class="w-full object-cover"
+                      />
+                      <figcaption class="border-t border-[var(--border-subtle)] px-3 py-2 font-mono text-[11px] text-[var(--ink-secondary)]">
+                        {item.caption}
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <div class="rounded-[var(--radius-sm)] border border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-3 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                <span class="font-mono font-semibold text-[var(--ink-primary)]">Visual Documentation Note: </span>
+                {project.mediaNote}
+              </div>
+            )}
+
+            <div class="border-t border-[var(--border-subtle)] pt-6">
+              <div class="flex items-center gap-2 text-[var(--ink-primary)]">
+                <Compass className="h-4 w-4 text-[var(--blue-accent)]" aria-hidden="true" />
+                <h3 class="text-base font-bold">Proposed Future Scope (Not Yet Implemented)</h3>
+              </div>
+              <ul class="mt-3 space-y-2 text-sm text-[var(--ink-secondary)]">
+                {project.futureScope.map((item) => (
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--copper-accent)]" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Sequential Case Study Navigation -->
+      <nav
+        aria-label="Adjacent case studies"
+        class="mt-14 grid gap-4 border-t border-[var(--border-subtle)] pt-8 md:grid-cols-3"
+      >
+        <a
+          href={`/projects/${prevProject.slug}`}
+          data-cursor-label="Previous"
+          class="group rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] p-4 transition-colors hover:border-[var(--blue-accent)]"
+        >
+          <span class="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+            <ArrowLeft className="h-3 w-3" aria-hidden="true" />
+            Previous Case Study
+          </span>
+          <p class="mt-1 text-sm font-bold text-[var(--ink-primary)] group-hover:text-[var(--blue-accent)]">
+            {prevProject.number} · {prevProject.title}
+          </p>
+        </a>
+
+        <a
+          href="/projects"
+          class="flex items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--blue-accent)] hover:text-[var(--blue-accent)]"
+        >
+          View All 4 Projects
+        </a>
+
+        <a
+          href={`/projects/${nextProject.slug}`}
+          data-cursor-label="Next"
+          class="group rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] p-4 text-right transition-colors hover:border-[var(--blue-accent)]"
+        >
+          <span class="inline-flex items-center justify-end gap-1 font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+            Next Case Study
+            <ArrowRight className="h-3 w-3" aria-hidden="true" />
+          </span>
+          <p class="mt-1 text-sm font-bold text-[var(--ink-primary)] group-hover:text-[var(--blue-accent)]">
+            {nextProject.number} · {nextProject.title}
+          </p>
+        </a>
+      </nav>
+    </Container>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const links = Array.from(document.querySelectorAll('a[data-waypoint]'));
+      if (!links.length || !('IntersectionObserver' in window)) return;
+
+      const sections = links
+        .map((link) => document.getElementById(link.getAttribute('data-waypoint') || ''))
+        .filter(Boolean);
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.find((entry) => entry.isIntersecting);
+          if (!visible) return;
+          const activeId = visible.target.id;
+          links.forEach((link) => {
+            const match = link.getAttribute('data-waypoint') === activeId;
+            if (match) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+          });
+        },
+        { rootMargin: '-20% 0px -55% 0px', threshold: 0.05 },
+      );
+
+      sections.forEach((sec) => io.observe(sec));
+    })();
+  </script>
+</BaseLayout>

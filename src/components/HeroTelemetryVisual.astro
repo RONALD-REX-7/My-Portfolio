@@ -1,0 +1,201 @@
+---
+/**
+ * Signature Homepage Engineering Visual Stage:
+ * - Immediate SSR SVG schematic ensures instant LCP/FCP and reduced-motion/mobile resilience
+ * - Lazily upgrades on wide viewports (>= 768px) with a bespoke WebGL2 Connected Systems Core
+ * - Layer controls highlight Silicon, Cloud/IoT, and Edge AI trajectories interactively
+ */
+---
+
+<figure
+  id="hero-telemetry-stage"
+  class="group relative overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] shadow-[var(--shadow-md)]"
+>
+  <div class="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5 font-mono text-[11px] text-[var(--ink-secondary)]">
+    <span class="inline-flex min-w-0 items-center gap-2 font-semibold text-[var(--ink-primary)]">
+      <span class="h-2 w-2 shrink-0 rounded-full bg-[var(--blue-accent)]" aria-hidden="true" />
+      <span id="telemetry-mode-label" class="truncate">Connected Systems Schematic · SVG</span>
+    </span>
+    <span class="shrink-0 text-[var(--copper-ink)]">MCU → IoT → Edge</span>
+  </div>
+
+  <div
+    id="telemetry-viewport"
+    data-cursor-label="Click Pulse"
+    class="relative aspect-[5/4] w-full overflow-hidden bg-[var(--bg-surface)]"
+  >
+    <!-- Immediate SSR engineering schematic (fallback & mobile/reduced-motion view) -->
+    <svg
+      id="telemetry-fallback-svg"
+      viewBox="0 0 420 336"
+      class="absolute inset-0 h-full w-full transition-opacity duration-300"
+      role="img"
+      aria-label="Connected engineering systems, cloud IoT, and edge AI signal architecture diagram"
+    >
+      <defs>
+        <pattern id="drafting-grid-hero" width="24" height="24" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1.1" fill="#0F1B33" opacity="0.16" />
+        </pattern>
+      </defs>
+      <rect width="420" height="336" fill="#ECEEF2" />
+      <rect width="420" height="336" fill="url(#drafting-grid-hero)" />
+
+      <!-- Orbital trajectories -->
+      <circle cx="210" cy="168" r="112" fill="none" stroke="#B25D3D" stroke-width="1.25" stroke-dasharray="5 5" opacity="0.85" />
+      <ellipse cx="210" cy="168" rx="108" ry="52" transform="rotate(-24 210 168)" fill="none" stroke="#1E4E8C" stroke-width="1.35" opacity="0.72" />
+      <ellipse cx="210" cy="168" rx="96" ry="44" transform="rotate(28 210 168)" fill="none" stroke="#0F1B33" stroke-width="1.1" opacity="0.35" />
+
+      <!-- Geodesic signal lattice -->
+      <polygon
+        points="210,64 300,116 300,220 210,272 120,220 120,116"
+        fill="#E4EEF8"
+        fill-opacity="0.52"
+        stroke="#0F1B33"
+        stroke-width="1.5"
+      />
+      <polygon points="210,104 268,168 210,232 152,168" fill="none" stroke="#1E4E8C" stroke-width="1.6" />
+      <line x1="120" y1="116" x2="300" y2="220" stroke="#0F1B33" stroke-opacity="0.22" stroke-width="1" />
+      <line x1="300" y1="116" x2="120" y2="220" stroke="#0F1B33" stroke-opacity="0.22" stroke-width="1" />
+
+      <!-- Core, Cloud & Edge packet pins -->
+      <circle cx="210" cy="168" r="7.5" fill="#0F1B33" />
+      <circle cx="210" cy="64" r="4.5" fill="#B25D3D" />
+      <circle cx="300" cy="116" r="4.5" fill="#1E4E8C" />
+      <circle cx="120" cy="220" r="4.5" fill="#1E4E8C" />
+      <circle cx="268" cy="168" r="3.5" fill="#B25D3D" />
+    </svg>
+
+    <div
+      id="telemetry-webgl-mount"
+      class="pointer-events-auto absolute inset-0 h-full w-full opacity-0 transition-opacity duration-500"
+    />
+  </div>
+
+  <figcaption
+    class="grid grid-cols-3 divide-x divide-[var(--border-subtle)] border-t border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] font-mono text-[11px]"
+    aria-label="Inspect system architecture layers"
+  >
+    <button
+      type="button"
+      data-telemetry-layer="0"
+      aria-pressed="false"
+      class="px-3 py-2.5 text-left transition-colors hover:bg-[var(--bg-surface)] aria-[pressed=true]:bg-[var(--ice-surface)]"
+    >
+      <span class="block font-semibold text-[var(--ink-primary)]">01 · Silicon</span>
+      <span class="mt-0.5 block text-[var(--ink-muted)]">ATmega / ESP32-S3</span>
+    </button>
+    <button
+      type="button"
+      data-telemetry-layer="1"
+      aria-pressed="false"
+      class="px-3 py-2.5 text-left transition-colors hover:bg-[var(--bg-surface)] aria-[pressed=true]:bg-[var(--ice-surface)]"
+    >
+      <span class="block font-semibold text-[var(--ink-primary)]">02 · Cloud/IoT</span>
+      <span class="mt-0.5 block text-[var(--ink-muted)]">AWS &amp; LoRa Links</span>
+    </button>
+    <button
+      type="button"
+      data-telemetry-layer="2"
+      aria-pressed="false"
+      class="px-3 py-2.5 text-left transition-colors hover:bg-[var(--bg-surface)] aria-[pressed=true]:bg-[var(--ice-surface)]"
+    >
+      <span class="block font-semibold text-[var(--ink-primary)]">03 · Edge AI</span>
+      <span class="mt-0.5 block text-[var(--ink-muted)]">EWMA / TinyML</span>
+    </button>
+  </figcaption>
+</figure>
+
+<script>
+  import type { TelemetryEngineHandle, TelemetryLayerIndex } from '../lib/webglTelemetryEngine';
+
+  (() => {
+    const mountEl = document.getElementById('telemetry-webgl-mount');
+    const svgEl = document.getElementById('telemetry-fallback-svg');
+    const modeLabel = document.getElementById('telemetry-mode-label');
+    const layerBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-telemetry-layer]'));
+    if (!mountEl || !svgEl) return;
+
+    const motionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const wideMq = window.matchMedia('(min-width: 768px)');
+    let engine: TelemetryEngineHandle | null = null;
+    let selectedLayer: TelemetryLayerIndex = null;
+    let mounting = false;
+
+    const syncButtons = (active: TelemetryLayerIndex) => {
+      for (const btn of layerBtns) {
+        const idx = Number.parseInt(btn.getAttribute('data-telemetry-layer') ?? '-1', 10);
+        btn.setAttribute('aria-pressed', active === idx ? 'true' : 'false');
+      }
+    };
+
+    for (const btn of layerBtns) {
+      btn.addEventListener('mouseenter', () => {
+        if (!engine || selectedLayer !== null) return;
+        const idx = Number.parseInt(btn.getAttribute('data-telemetry-layer') ?? '-1', 10);
+        if (idx === 0 || idx === 1 || idx === 2) engine.setActiveLayer(idx);
+      });
+      btn.addEventListener('mouseleave', () => {
+        if (!engine) return;
+        engine.setActiveLayer(selectedLayer);
+      });
+      btn.addEventListener('click', () => {
+        const idx = Number.parseInt(btn.getAttribute('data-telemetry-layer') ?? '-1', 10);
+        if (idx !== 0 && idx !== 1 && idx !== 2) return;
+        selectedLayer = selectedLayer === idx ? null : idx;
+        syncButtons(selectedLayer);
+        engine?.setActiveLayer(selectedLayer);
+        engine?.triggerPulse();
+      });
+    }
+
+    const teardown = () => {
+      if (engine) {
+        engine.destroy();
+        engine = null;
+      }
+      mountEl.style.opacity = '0';
+      svgEl.style.opacity = '1';
+      if (modeLabel) modeLabel.textContent = 'Connected Systems Schematic · SVG';
+    };
+
+    const maybeUpgrade = async () => {
+      if (motionMq.matches || !wideMq.matches) {
+        teardown();
+        return;
+      }
+      if (engine || mounting) return;
+      mounting = true;
+      try {
+        const testCanvas = document.createElement('canvas');
+        const hasGl2 = Boolean(testCanvas.getContext('webgl2'));
+        if (!hasGl2) return;
+
+        const { mountTelemetryCore } = await import('../lib/webglTelemetryEngine');
+        if (motionMq.matches || !wideMq.matches) return;
+
+        engine = mountTelemetryCore(mountEl, () => {
+          mountEl.style.opacity = '1';
+          svgEl.style.opacity = '0';
+          if (modeLabel) modeLabel.textContent = 'Connected Systems Core · WebGL2';
+        });
+        if (engine && selectedLayer !== null) {
+          engine.setActiveLayer(selectedLayer);
+        }
+      } finally {
+        mounting = false;
+      }
+    };
+
+    const scheduleUpgrade = () => {
+      if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(() => void maybeUpgrade(), { timeout: 600 });
+      } else {
+        globalThis.setTimeout(() => void maybeUpgrade(), 120);
+      }
+    };
+
+    scheduleUpgrade();
+    motionMq.addEventListener('change', () => void maybeUpgrade());
+    wideMq.addEventListener('change', () => void maybeUpgrade());
+  })();
+</script>

@@ -1,0 +1,23 @@
+---
+interface Props {
+  tone?: 'neutral' | 'verified' | 'simulated' | 'accent';
+  class?: string;
+}
+
+const { tone = 'neutral', class: className = '' } = Astro.props;
+
+const toneClasses =
+  tone === 'verified'
+    ? 'border border-[var(--status-verified-ink)]/25 bg-[var(--status-verified-bg)] text-[var(--status-verified-ink)]'
+    : tone === 'simulated'
+      ? 'border border-[var(--ice-border)] bg-[var(--status-simulated-bg)] text-[var(--status-simulated-ink)]'
+      : tone === 'accent'
+        ? 'border border-[var(--copper-accent)]/45 bg-[var(--copper-soft)] text-[var(--copper-ink)]'
+        : 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)]';
+---
+
+<span
+  class={`inline-flex items-center rounded-[var(--radius-xs)] px-2.5 py-0.5 font-mono text-[11px] font-semibold leading-tight tracking-[0.02em] ${toneClasses} ${className}`}
+>
+  <slot />
+</span>

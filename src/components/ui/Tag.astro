@@ -1,0 +1,24 @@
+---
+interface Props {
+  variant?: 'neutral' | 'accent' | 'mono';
+  size?: 'sm' | 'md';
+  class?: string;
+}
+
+const { variant = 'neutral', size = 'md', class: className = '' } = Astro.props;
+
+const variantClasses =
+  variant === 'accent'
+    ? 'border-[var(--ice-border)] bg-[var(--ice-surface)] font-mono font-medium text-[var(--ink-primary)]'
+    : variant === 'mono'
+      ? 'border-[var(--border-subtle)] bg-[var(--bg-surface)] font-mono font-medium text-[var(--ink-secondary)]'
+      : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)] font-sans font-medium text-[var(--ink-primary)]';
+
+const sizeClasses = size === 'sm' ? 'px-2 py-0.5 text-[11px]' : 'px-2.5 py-1 text-xs';
+---
+
+<span
+  class={`inline-flex max-w-full items-center rounded-[var(--radius-xs)] border leading-[1.35] ${variantClasses} ${sizeClasses} ${className}`}
+>
+  <slot />
+</span>

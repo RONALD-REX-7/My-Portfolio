@@ -1,0 +1,36 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  id?: string;
+  as?: 'h1' | 'h2';
+  class?: string;
+}
+
+const { eyebrow, title, lead, id, as = 'h2', class: className = '' } = Astro.props;
+const HeadingTag = as;
+---
+
+<div class={`space-y-2.5 ${className}`}>
+  {eyebrow && (
+    <p class="font-mono text-xs font-semibold uppercase tracking-[var(--tracking-wide)] text-[var(--copper-ink)]">
+      {eyebrow}
+    </p>
+  )}
+  <HeadingTag
+    id={id}
+    class={
+      as === 'h1'
+        ? 'text-3xl font-bold tracking-[var(--tracking-tight)] text-[var(--ink-primary)] sm:text-5xl'
+        : 'text-2xl font-bold tracking-[var(--tracking-tight)] text-[var(--ink-primary)] sm:text-3xl'
+    }
+  >
+    {title}
+  </HeadingTag>
+  {lead && (
+    <p class="max-w-[65ch] text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
+      {lead}
+    </p>
+  )}
+</div>

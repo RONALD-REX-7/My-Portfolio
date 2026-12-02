@@ -1,0 +1,461 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Container from '../../components/ui/Container.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import ButtonLink from '../../components/ui/ButtonLink.astro';
+import Badge from '../../components/ui/Badge.astro';
+import ProjectArchitectureDiagram from '../../components/ProjectArchitectureDiagram.astro';
+import { SignalTelemetryCanvas } from '../../components/SignalTelemetryCanvas';
+import { SITE_META } from '../../data/profile';
+import { PROJECTS } from '../../data/projects';
+import { ArrowRight, ExternalLink, CheckCircle2, Cpu } from 'lucide-react';
+
+const [mineGuard, lumaGuard, quartzSentry, embeddedLab] = PROJECTS;
+---
+
+<BaseLayout
+  title={`Projects — ${SITE_META.displayName}`}
+  description="Engineering case studies in Embedded Systems, IoT, Edge AI / TinyML, battery thermal-runaway simulation, and virtual peripheral laboratories by RONALD REX C H."
+>
+  <!-- Editorial Projects Hero -->
+  <section class="bg-eng-grid border-b border-[var(--border-subtle)] py-14 sm:py-20">
+    <Container>
+      <div class="grid items-end gap-10 lg:grid-cols-12">
+        <div class="space-y-5 lg:col-span-7">
+          <SectionHeading
+            as="h1"
+            eyebrow="Engineering Case Studies"
+            title="Projects & Verified Prototypes"
+            lead="Four documented systems spanning bench-tested ATmega328P hardware, ESP32-S3 LoRa / TinyML architecture, battery precursor simulation, and deterministic browser laboratories."
+          />
+
+          <div class="flex flex-wrap items-center gap-2 pt-1" role="group" aria-label="Filter projects by engineering maturity">
+            <button
+              type="button"
+              data-project-filter="all"
+              aria-pressed="true"
+              class="project-filter-btn rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-3.5 py-2 font-mono text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--blue-accent)] aria-[pressed=true]:!border-[var(--navy-surface)] aria-[pressed=true]:!bg-[var(--navy-surface)] aria-[pressed=true]:!text-[var(--ink-on-navy)]"
+            >
+              All Systems (4)
+            </button>
+            <button
+              type="button"
+              data-project-filter="bench-tested"
+              aria-pressed="false"
+              class="project-filter-btn rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-3.5 py-2 font-mono text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--blue-accent)] aria-[pressed=true]:!border-[var(--navy-surface)] aria-[pressed=true]:!bg-[var(--navy-surface)] aria-[pressed=true]:!text-[var(--ink-on-navy)]"
+            >
+              Bench Tested (1)
+            </button>
+            <button
+              type="button"
+              data-project-filter="software"
+              aria-pressed="false"
+              class="project-filter-btn rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-3.5 py-2 font-mono text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--blue-accent)] aria-[pressed=true]:!border-[var(--navy-surface)] aria-[pressed=true]:!bg-[var(--navy-surface)] aria-[pressed=true]:!text-[var(--ink-on-navy)]"
+            >
+              Software &amp; Simulation (3)
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="space-y-2.5 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] p-4 shadow-[var(--shadow-sm)]">
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-primary)]">
+                Signal Envelope · Canvas 2D
+              </p>
+              <span class="font-mono text-[11px] text-[var(--copper-ink)]">Bench vs Sim Tagged</span>
+            </div>
+            <SignalTelemetryCanvas client:idle />
+          </div>
+        </div>
+      </div>
+
+      <!-- Architectural Quick Index -->
+      <div class="mt-10 grid gap-[1px] overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--border-subtle)] sm:grid-cols-2 lg:grid-cols-4">
+        {PROJECTS.map((p) => (
+          <a
+            href={`/projects/${p.slug}`}
+            data-cursor-label="Case Study"
+            class="group flex items-start justify-between gap-3 bg-[var(--bg-surface-elevated)] px-4 py-3.5 transition-colors hover:bg-[var(--ice-surface)]/45"
+          >
+            <div>
+              <p class="font-mono text-[11px] font-semibold text-[var(--copper-ink)]">
+                {p.number} · {p.category.split('·')[0].trim()}
+              </p>
+              <p class="mt-0.5 text-sm font-bold text-[var(--ink-primary)] group-hover:text-[var(--blue-accent)]">
+                {p.title}
+              </p>
+            </div>
+            <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-[var(--ink-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--blue-accent)]" aria-hidden="true" />
+          </a>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <!-- Asymmetric Project Showcases -->
+  <section aria-label="Featured engineering projects" class="py-14 sm:py-20">
+    <Container class="space-y-12">
+      <!-- 01 · Flagship Full-Width Architectural Panel: MINE GUARD (SIH26025) -->
+      {mineGuard && (
+        <article
+          data-project-card
+          data-maturity-group="software"
+          data-reveal
+          class="rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] p-6 shadow-[var(--shadow-sm)] sm:p-9"
+        >
+          <div class="grid gap-8 lg:grid-cols-12 lg:items-start">
+            <div class="space-y-4 lg:col-span-6">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="font-mono text-xs font-bold text-[var(--copper-ink)]">{mineGuard.number}</span>
+                <span class="font-mono text-xs text-[var(--ink-muted)]">{mineGuard.category}</span>
+                <Badge tone="simulated">{mineGuard.maturityStage}</Badge>
+              </div>
+
+              <h2 class="text-2xl font-bold text-[var(--ink-primary)] sm:text-3xl">
+                <a href={`/projects/${mineGuard.slug}`} data-cursor-label="Case Study" class="hover:text-[var(--blue-accent)]">
+                  {mineGuard.title}
+                </a>
+              </h2>
+              <p class="text-base font-semibold text-[var(--ink-secondary)]">{mineGuard.tagline}</p>
+              <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">{mineGuard.objective}</p>
+
+              <div class="grid grid-cols-2 gap-4 border-y border-[var(--border-subtle)] py-4">
+                {mineGuard.metrics.slice(0, 2).map((metric) => (
+                  <div>
+                    <p class="font-mono text-sm font-bold tabular-nums text-[var(--ink-primary)]">{metric.value}</p>
+                    <p class="mt-0.5 text-xs text-[var(--ink-muted)]">{metric.label} · {metric.basis}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div class="flex flex-wrap gap-1.5">
+                {mineGuard.technologies.slice(0, 6).map((tech) => (
+                  <span class="rounded-[var(--radius-xs)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 font-mono text-xs text-[var(--ink-primary)]">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+
+              <div class="flex flex-wrap items-center gap-4 pt-2">
+                <ButtonLink href={`/projects/${mineGuard.slug}`} variant="primary" cursorLabel="Case Study" class="text-xs">
+                  Open Case Study
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </ButtonLink>
+                <a
+                  href={mineGuard.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-xs font-semibold text-[var(--blue-accent)] hover:underline"
+                >
+                  Repository
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+                {mineGuard.demoUrl && (
+                  <a
+                    href={mineGuard.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-xs font-semibold text-[var(--copper-ink)] hover:underline"
+                  >
+                    Live Demonstrator
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+            </div>
+
+            <div class="space-y-4 lg:col-span-6">
+              <ProjectArchitectureDiagram slug={mineGuard.slug} compact />
+              <div class="border-t border-[var(--ice-border)] bg-[var(--ice-surface)]/45 p-4 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                <span class="font-mono font-semibold text-[var(--ink-primary)]">Evidence Boundary: </span>
+                {mineGuard.evidenceAndReality}
+              </div>
+            </div>
+          </div>
+        </article>
+      )}
+
+      <!-- 02 · Hardware Bench Showcase: LumaGuard (Real Breadboard Assembly Capture) -->
+      {lumaGuard && (
+        <article
+          data-project-card
+          data-maturity-group="bench-tested"
+          data-reveal
+          class="rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-sm)] sm:p-9"
+        >
+          <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+            <div class="space-y-3 lg:col-span-5">
+              <figure class="overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-strong)]/40 bg-[var(--bg-surface-elevated)] shadow-[var(--shadow-xs)]">
+                <img
+                  src={lumaGuard.media[0].src}
+                  alt={lumaGuard.media[0].alt}
+                  loading="lazy"
+                  decoding="async"
+                  class="aspect-[16/10] w-full object-cover"
+                />
+                <figcaption class="border-t border-[var(--border-subtle)] px-3.5 py-2.5 font-mono text-[11px] leading-snug text-[var(--ink-secondary)]">
+                  {lumaGuard.media[0].caption}
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="space-y-4 lg:col-span-7">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="font-mono text-xs font-bold text-[var(--copper-ink)]">{lumaGuard.number}</span>
+                <span class="font-mono text-xs text-[var(--ink-muted)]">{lumaGuard.category}</span>
+                <Badge tone="verified">{lumaGuard.maturityStage}</Badge>
+              </div>
+
+              <h2 class="text-2xl font-bold text-[var(--ink-primary)] sm:text-3xl">
+                <a href={`/projects/${lumaGuard.slug}`} data-cursor-label="Case Study" class="hover:text-[var(--blue-accent)]">
+                  {lumaGuard.title}
+                </a>
+              </h2>
+              <p class="text-base font-semibold text-[var(--ink-secondary)]">{lumaGuard.tagline}</p>
+              <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">{lumaGuard.objective}</p>
+
+              <div class="grid divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                {lumaGuard.metrics.slice(0, 3).map((metric) => (
+                  <div class="py-2.5 sm:px-3 first:sm:pl-0 last:sm:pr-0">
+                    <p class="font-mono text-xs font-bold tabular-nums text-[var(--ink-primary)]">{metric.value}</p>
+                    <p class="mt-0.5 text-[11px] text-[var(--ink-muted)]">{metric.label}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div class="flex flex-wrap gap-1.5">
+                {lumaGuard.technologies.map((tech) => (
+                  <span class="rounded-[var(--radius-xs)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-2.5 py-1 font-mono text-xs text-[var(--ink-primary)]">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+
+              <div class="flex flex-wrap items-center gap-4 pt-1">
+                <ButtonLink href={`/projects/${lumaGuard.slug}`} variant="primary" cursorLabel="Case Study" class="text-xs">
+                  Open Case Study
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </ButtonLink>
+                <a
+                  href={lumaGuard.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-xs font-semibold text-[var(--blue-accent)] hover:underline"
+                >
+                  Repository
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      )}
+
+      <!-- 03 & 04 · Asymmetric Pair: QUARTZSENTRY & EmbeddedLab OS -->
+      <div class="grid gap-8 lg:grid-cols-12">
+        {quartzSentry && (
+          <article
+            data-project-card
+            data-maturity-group="software"
+            data-reveal
+            class="surface-lift-trigger flex flex-col justify-between rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] p-6 shadow-[var(--shadow-sm)] lg:col-span-6 sm:p-8"
+          >
+            <div class="surface-lift-inner space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-xs font-bold text-[var(--copper-ink)]">
+                  {quartzSentry.number} · {quartzSentry.category}
+                </span>
+                <Badge tone="simulated">{quartzSentry.maturityStage}</Badge>
+              </div>
+
+              <h2 class="text-2xl font-bold text-[var(--ink-primary)]">
+                <a href={`/projects/${quartzSentry.slug}`} data-cursor-label="Case Study" class="hover:text-[var(--blue-accent)]">
+                  {quartzSentry.title}
+                </a>
+              </h2>
+              <p class="text-sm font-semibold text-[var(--ink-secondary)]">{quartzSentry.tagline}</p>
+              <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">{quartzSentry.objective}</p>
+
+              <div class="border-t border-[var(--border-subtle)] pt-4">
+                <p class="mb-2.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-primary)]">
+                  Simulated Precursor Pipeline
+                </p>
+                <ol class="grid grid-cols-2 gap-x-4 gap-y-2.5 text-xs">
+                  {quartzSentry.diagramNodes.map((node, i) => (
+                    <li class="border-l-2 border-[var(--ice-border)] pl-2.5">
+                      <p class="font-mono text-[11px] font-semibold text-[var(--ink-primary)]">
+                        0{i + 1} · {node.label}
+                      </p>
+                      <p class="mt-0.5 text-[11px] text-[var(--ink-muted)]">{node.detail}</p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+
+            <div class="mt-6 space-y-4 border-t border-[var(--border-subtle)] pt-4">
+              <div class="flex flex-wrap gap-1.5">
+                {quartzSentry.technologies.map((tech) => (
+                  <span class="rounded-[var(--radius-xs)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink-secondary)]">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+              <div class="flex flex-wrap items-center gap-4">
+                <ButtonLink href={`/projects/${quartzSentry.slug}`} variant="primary" cursorLabel="Case Study" class="text-xs">
+                  Open Case Study
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </ButtonLink>
+                <a
+                  href={quartzSentry.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-xs font-semibold text-[var(--blue-accent)] hover:underline"
+                >
+                  Repository
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+                {quartzSentry.demoUrl && (
+                  <a
+                    href={quartzSentry.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-xs font-semibold text-[var(--copper-ink)] hover:underline"
+                  >
+                    Live Demonstrator
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        )}
+
+        {embeddedLab && (
+          <article
+            data-project-card
+            data-maturity-group="software"
+            data-reveal
+            class="surface-lift-trigger flex flex-col justify-between rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] p-6 shadow-[var(--shadow-sm)] lg:col-span-6 sm:p-8"
+          >
+            <div class="surface-lift-inner space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-xs font-bold text-[var(--copper-ink)]">
+                  {embeddedLab.number} · {embeddedLab.category}
+                </span>
+                <Badge tone="simulated">{embeddedLab.maturityStage}</Badge>
+              </div>
+
+              <h2 class="text-2xl font-bold text-[var(--ink-primary)]">
+                <a href={`/projects/${embeddedLab.slug}`} data-cursor-label="Case Study" class="hover:text-[var(--blue-accent)]">
+                  {embeddedLab.title}
+                </a>
+              </h2>
+              <p class="text-sm font-semibold text-[var(--ink-secondary)]">{embeddedLab.tagline}</p>
+
+              {embeddedLab.media[1] && (
+                <figure class="overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+                  <img
+                    src={embeddedLab.media[1].src}
+                    alt={embeddedLab.media[1].alt}
+                    loading="lazy"
+                    decoding="async"
+                    class="aspect-[16/9] w-full object-cover object-top"
+                  />
+                  <figcaption class="border-t border-[var(--border-subtle)] px-3 py-2 font-mono text-[11px] text-[var(--ink-muted)]">
+                    {embeddedLab.media[1].caption}
+                  </figcaption>
+                </figure>
+              )}
+
+              <p class="flex items-center gap-2 font-mono text-xs font-semibold text-[var(--status-verified-ink)]">
+                <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>169+ passing Vitest tests · GPIO, PWM, SAR ADC &amp; UART engines</span>
+              </p>
+            </div>
+
+            <div class="mt-6 space-y-4 border-t border-[var(--border-subtle)] pt-4">
+              <div class="flex flex-wrap gap-1.5">
+                {embeddedLab.technologies.map((tech) => (
+                  <span class="rounded-[var(--radius-xs)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink-secondary)]">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+              <div class="flex flex-wrap items-center gap-4">
+                <ButtonLink href={`/projects/${embeddedLab.slug}`} variant="primary" cursorLabel="Case Study" class="text-xs">
+                  Open Case Study
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </ButtonLink>
+                <a
+                  href={embeddedLab.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-xs font-semibold text-[var(--blue-accent)] hover:underline"
+                >
+                  Repository
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+                {embeddedLab.demoUrl && (
+                  <a
+                    href={embeddedLab.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-xs font-semibold text-[var(--copper-ink)] hover:underline"
+                  >
+                    Live App
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        )}
+      </div>
+
+      <!-- Contextual Next Navigation -->
+      <div class="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-8">
+        <div class="flex items-center gap-3">
+          <Cpu className="h-5 w-5 text-[var(--blue-accent)]" aria-hidden="true" />
+          <p class="text-sm text-[var(--ink-secondary)]">
+            Looking for AWS certifications, TANCAM internship details, or academic recognition?
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <ButtonLink href="/about" variant="secondary" class="text-xs">
+            About &amp; Background
+          </ButtonLink>
+          <ButtonLink href="/credentials" variant="primary" class="text-xs">
+            View Credentials
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </ButtonLink>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const buttons = document.querySelectorAll('.project-filter-btn');
+      const cards = document.querySelectorAll('[data-project-card]');
+      if (!buttons.length || !cards.length) return;
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-project-filter') || 'all';
+
+          buttons.forEach((b) => {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+
+          cards.forEach((card) => {
+            const group = card.getAttribute('data-maturity-group');
+            const visible = filter === 'all' || group === filter;
+            card.toggleAttribute('hidden', !visible);
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

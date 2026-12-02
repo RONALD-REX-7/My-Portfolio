@@ -1,0 +1,116 @@
+---
+/**
+ * Signature first-visit architectural introduction curtain.
+ * - Shows strictly once per browser session on the homepage (`/`)
+ * - Automatically bypassed under prefers-reduced-motion, repeat loads, or failed JS
+ * - Non-blocking: underlying SSR HTML stays intact and accessible
+ */
+---
+
+<div
+  id="rr-signature-intro"
+  aria-hidden="true"
+  class="pointer-events-none fixed inset-0 z-[var(--z-intro)] hidden flex-col justify-between bg-[var(--bg-canvas)] px-6 py-8 sm:px-12 sm:py-10"
+>
+  <div class="mx-auto flex w-full max-w-[var(--container-max)] items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+    <span>RONALD REX C H · ARCHIVE</span>
+    <span class="text-[var(--copper-ink)]">CAL // 01</span>
+  </div>
+
+  <div class="mx-auto w-full max-w-[var(--container-max)] space-y-5">
+    <div class="h-[2px] w-full overflow-hidden bg-[var(--border-subtle)]">
+      <div
+        id="rr-intro-line"
+        class="h-full w-full origin-left bg-gradient-to-r from-[var(--navy-surface)] via-[var(--blue-accent)] to-[var(--copper-accent)]"
+        style="transform: scaleX(0)"
+      />
+    </div>
+
+    <div class="overflow-hidden">
+      <p
+        id="rr-intro-name"
+        class="text-3xl font-bold tracking-[var(--tracking-display)] text-[var(--ink-primary)] sm:text-5xl md:text-6xl"
+        style="opacity: 0; transform: translate3d(0, 22px, 0)"
+      >
+        RONALD REX C H
+      </p>
+    </div>
+
+    <div class="overflow-hidden">
+      <p
+        id="rr-intro-sub"
+        class="font-mono text-xs uppercase tracking-[0.12em] text-[var(--blue-accent)] sm:text-sm"
+        style="opacity: 0; transform: translate3d(0, 14px, 0)"
+      >
+        Embedded Systems · Cloud &amp; IoT · Edge AI / TinyML
+      </p>
+    </div>
+  </div>
+
+  <div class="mx-auto flex w-full max-w-[var(--container-max)] items-center justify-between font-mono text-[11px] text-[var(--ink-muted)]">
+    <span>S.A. Engineering College · Chennai</span>
+    <span>B.E. ECE · 2028</span>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const el = document.getElementById('rr-signature-intro');
+    if (!el) return;
+
+    const isHome = window.location.pathname === '/' || window.location.pathname === '/index.html';
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let alreadyPlayed = false;
+    try {
+      alreadyPlayed = sessionStorage.getItem('rr_intro_seen') === '1';
+    } catch {
+      alreadyPlayed = true;
+    }
+
+    if (!isHome || reduced || alreadyPlayed) {
+      el.remove();
+      return;
+    }
+
+    try {
+      sessionStorage.setItem('rr_intro_seen', '1');
+    } catch {
+      // Ignore storage access errors in private contexts
+    }
+
+    el.classList.remove('hidden');
+    el.classList.add('flex');
+    el.setAttribute('data-intro-active', 'true');
+
+    const line = document.getElementById('rr-intro-line');
+    const name = document.getElementById('rr-intro-name');
+    const sub = document.getElementById('rr-intro-sub');
+
+    requestAnimationFrame(() => {
+      if (line) {
+        line.style.transition = 'transform 460ms cubic-bezier(0.16, 1, 0.3, 1)';
+        line.style.transform = 'scaleX(1)';
+      }
+      if (name) {
+        name.style.transition = 'opacity 420ms cubic-bezier(0.16, 1, 0.3, 1) 80ms, transform 460ms cubic-bezier(0.16, 1, 0.3, 1) 80ms';
+        name.style.opacity = '1';
+        name.style.transform = 'translate3d(0, 0, 0)';
+      }
+      if (sub) {
+        sub.style.transition = 'opacity 380ms cubic-bezier(0.16, 1, 0.3, 1) 170ms, transform 420ms cubic-bezier(0.16, 1, 0.3, 1) 170ms';
+        sub.style.opacity = '1';
+        sub.style.transform = 'translate3d(0, 0, 0)';
+      }
+    });
+
+    window.setTimeout(() => {
+      el.style.transition = 'transform 520ms cubic-bezier(0.16, 1, 0.3, 1), opacity 420ms ease';
+      el.style.transform = 'translate3d(0, -100%, 0)';
+      el.style.opacity = '0.96';
+    }, 620);
+
+    window.setTimeout(() => {
+      el.remove();
+    }, 1160);
+  })();
+</script>
