@@ -106,21 +106,22 @@ export function CarouselItem({
         backfaceVisibility: 'hidden',
         pointerEvents: isFrontFacing ? 'auto' : 'none',
       }}
-      className={`absolute left-1/2 top-0 flex h-[456px] select-none flex-col justify-between overflow-hidden rounded-[var(--radius-md)] border bg-[var(--bg-surface-elevated)] p-4 shadow-[var(--shadow-sm)] transition-[opacity,transform] duration-300 sm:h-[330px] sm:p-5 ${meta.accentClass} ${
+      className={`absolute left-1/2 top-0 flex h-[470px] select-none flex-col justify-between overflow-hidden rounded-[var(--radius-md)] border bg-[var(--bg-surface-elevated)] p-4 shadow-[var(--shadow-sm)] transition-[opacity,transform] duration-300 sm:h-[372px] sm:p-5 ${meta.accentClass} ${
         isActive
           ? 'border-[var(--navy-surface)] ring-1 ring-[var(--navy-surface)]/20 shadow-[var(--shadow-md)]'
           : 'cursor-pointer border-[var(--border-subtle)] hover:border-[var(--blue-accent)]/60'
       }`}
     >
-      <div className="grid h-full min-w-0 grid-cols-1 gap-3 sm:grid-cols-12 sm:items-center sm:gap-4">
+      <div className="grid h-full min-w-0 grid-cols-1 gap-3 sm:grid-cols-12 sm:items-center sm:gap-5">
         {/* Authentic Certificate Artwork Frame */}
         <div className="flex min-w-0 items-center justify-center overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-1.5 sm:col-span-5 sm:h-full">
           {credential.previewImageUrl ? (
             <img
               src={credential.previewImageUrl}
               alt={`${credential.title} certificate preview`}
-              loading="lazy"
-              className="max-h-[145px] w-full object-contain sm:max-h-[250px]"
+              loading="eager"
+              decoding="async"
+              className="max-h-[150px] w-full object-contain sm:max-h-[296px]"
             />
           ) : (
             <span className="font-mono text-xs text-[var(--ink-muted)]">PDF Certificate</span>
@@ -129,19 +130,19 @@ export function CarouselItem({
 
         {/* Readable Details & Direct Actions */}
         <div className="flex h-full min-w-0 flex-col justify-between sm:col-span-7">
-          <div className="space-y-2.5">
+          <div className="space-y-2">
             <div className="flex items-center justify-between gap-2">
-              <span className={`inline-flex items-center gap-1.5 rounded-[var(--radius-xs)] border px-2 py-0.5 font-mono text-xs font-semibold ${meta.badgeClass}`}>
+              <span className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-xs)] border px-2 py-0.5 font-mono text-xs font-semibold ${meta.badgeClass}`}>
                 {renderIcon(credential.id)}
                 <span>{meta.label}</span>
               </span>
-              <span className="font-mono text-xs font-semibold text-[var(--ink-muted)]">
+              <span className="shrink-0 whitespace-nowrap font-mono text-xs font-semibold text-[var(--ink-muted)]">
                 0{index + 1} / 0{total}
               </span>
             </div>
 
             <div>
-              <h3 className="text-base font-bold leading-snug text-[var(--ink-primary)] sm:text-lg">
+              <h3 className="line-clamp-2 text-base font-bold leading-snug text-[var(--ink-primary)] sm:text-lg">
                 {credential.title}
               </h3>
               {credential.distinction && (
@@ -151,7 +152,7 @@ export function CarouselItem({
               )}
             </div>
 
-            <p className="line-clamp-3 text-xs leading-relaxed text-[var(--ink-secondary)]">
+            <p className="line-clamp-2 text-xs leading-relaxed text-[var(--ink-secondary)] sm:line-clamp-3">
               {credential.note}
             </p>
           </div>

@@ -217,7 +217,7 @@ export function CylindricalCertificateCarousel({ credentials }: CylindricalCerti
       {/* True CSS 3D Perspective Cylinder */}
       <div
         data-cursor-label="Drag 3D"
-        className="relative mx-auto h-[472px] w-full overflow-hidden touch-pan-y sm:h-[348px]"
+        className="relative mx-auto h-[488px] w-full overflow-hidden touch-pan-y sm:h-[392px]"
         style={{ perspective: '1650px' }}
       >
         <div
@@ -269,7 +269,8 @@ export function CylindricalCertificateCarousel({ credentials }: CylindricalCerti
                   <img
                     src={cred.previewImageUrl}
                     alt={`${cred.title} thumbnail`}
-                    loading="lazy"
+                    loading="eager"
+                    decoding="async"
                     className="aspect-[4/3] w-full object-contain transition-transform duration-200 group-hover:scale-[1.03]"
                   />
                 </div>
