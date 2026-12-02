@@ -1,0 +1,37 @@
+---
+interface Props {
+  title: string;
+  sectionLabel: string;
+  targetHash: '#about' | '#projects' | '#credentials';
+}
+
+const { title, sectionLabel, targetHash } = Astro.props;
+const targetPath = `/${targetHash}`;
+const canonicalUrl = `https://ronaldrex-portfolio.pages.dev${targetPath}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta http-equiv="refresh" content={`0;url=${targetPath}`} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={canonicalUrl} />
+    <script is:inline define:vars={{ targetPath }}>
+      window.location.replace(targetPath);
+    </script>
+  </head>
+  <body style="margin:0;background:#F7F7F4;color:#0F172A;font-family:system-ui,-apple-system,sans-serif;display:grid;min-height:100vh;place-items:center;padding:2rem;">
+    <main style="max-width:30rem;border:1px solid #DCE0E6;background:#FDFDFB;border-radius:10px;padding:1.5rem 2rem;text-align:center;">
+      <p style="margin:0 0 0.5rem;font-size:0.875rem;color:#334155;">Redirecting to {sectionLabel}...</p>
+      <a
+        href={targetPath}
+        style="display:inline-block;margin-top:0.5rem;color:#1E4E8C;font-weight:600;text-decoration:underline;text-underline-offset:4px;"
+      >
+        Continue to {sectionLabel}
+      </a>
+    </main>
+  </body>
+</html>

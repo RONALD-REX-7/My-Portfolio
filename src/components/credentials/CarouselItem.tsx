@@ -101,91 +101,111 @@ export function CarouselItem({
       style={{
         width: `${cardWidthPx}px`,
         marginLeft: `-${cardWidthPx / 2}px`,
-        transform: `rotateY(${itemAngle}deg) translateZ(${radiusPx}px) scale(${isActive ? 1 : 0.93})`,
+        transform: `rotateY(${itemAngle}deg) translateZ(${radiusPx}px) scale(${isActive ? 1 : 0.92})`,
         opacity,
         backfaceVisibility: 'hidden',
         pointerEvents: isFrontFacing ? 'auto' : 'none',
       }}
-      className={`absolute left-1/2 top-0 flex h-[340px] select-none flex-col justify-between rounded-[var(--radius-md)] border bg-[var(--bg-surface-elevated)] p-5 shadow-[var(--shadow-sm)] transition-[opacity,transform] duration-300 ${meta.accentClass} ${
+      className={`absolute left-1/2 top-0 flex h-[470px] select-none flex-col justify-between overflow-hidden rounded-[var(--radius-md)] border bg-[var(--bg-surface-elevated)] p-4 shadow-[var(--shadow-sm)] transition-[opacity,transform] duration-300 sm:h-[372px] sm:p-5 ${meta.accentClass} ${
         isActive
-          ? 'border-[var(--navy-surface)] ring-1 ring-[var(--navy-surface)]/15'
+          ? 'border-[var(--navy-surface)] ring-1 ring-[var(--navy-surface)]/20 shadow-[var(--shadow-md)]'
           : 'cursor-pointer border-[var(--border-subtle)] hover:border-[var(--blue-accent)]/60'
       }`}
     >
-      <div className="space-y-3">
-        <div className="flex items-center justify-between gap-2">
-          <span className={`inline-flex items-center gap-1.5 rounded-[var(--radius-xs)] border px-2 py-0.5 font-mono text-[10px] font-semibold ${meta.badgeClass}`}>
-            {renderIcon(credential.id)}
-            <span>{meta.label}</span>
-          </span>
-          <span className="font-mono text-[11px] font-semibold text-[var(--ink-muted)]">
-            0{index + 1} / 0{total}
-          </span>
+      <div className="grid h-full min-w-0 grid-cols-1 gap-3 sm:grid-cols-12 sm:items-center sm:gap-5">
+        {/* Authentic Certificate Artwork Frame */}
+        <div className="flex min-w-0 items-center justify-center overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-1.5 sm:col-span-5 sm:h-full">
+          {credential.previewImageUrl ? (
+            <img
+              src={credential.previewImageUrl}
+              alt={`${credential.title} certificate preview`}
+              loading="eager"
+              decoding="async"
+              className="max-h-[150px] w-full object-contain sm:max-h-[296px]"
+            />
+          ) : (
+            <span className="font-mono text-xs text-[var(--ink-muted)]">PDF Certificate</span>
+          )}
         </div>
 
-        <div>
-          <h3 className="text-base font-bold leading-snug text-[var(--ink-primary)] sm:text-lg">
-            {credential.title}
-          </h3>
-          {credential.distinction && (
-            <p className="mt-1 font-mono text-[11px] font-semibold text-[var(--copper-ink)]">
-              {credential.distinction}
+        {/* Readable Details & Direct Actions */}
+        <div className="flex h-full min-w-0 flex-col justify-between sm:col-span-7">
+          <div className="space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <span className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-xs)] border px-2 py-0.5 font-mono text-xs font-semibold ${meta.badgeClass}`}>
+                {renderIcon(credential.id)}
+                <span>{meta.label}</span>
+              </span>
+              <span className="shrink-0 whitespace-nowrap font-mono text-xs font-semibold text-[var(--ink-muted)]">
+                0{index + 1} / 0{total}
+              </span>
+            </div>
+
+            <div>
+              <h3 className="line-clamp-2 text-base font-bold leading-snug text-[var(--ink-primary)] sm:text-lg">
+                {credential.title}
+              </h3>
+              {credential.distinction && (
+                <p className="mt-0.5 font-mono text-xs font-semibold text-[var(--copper-ink)]">
+                  {credential.distinction}
+                </p>
+              )}
+            </div>
+
+            <p className="line-clamp-2 text-xs leading-relaxed text-[var(--ink-secondary)] sm:line-clamp-3">
+              {credential.note}
             </p>
-          )}
-        </div>
-
-        <p className="line-clamp-3 text-xs leading-relaxed text-[var(--ink-secondary)]">
-          {credential.note}
-        </p>
-      </div>
-
-      <div className="space-y-3 border-t border-[var(--border-subtle)] pt-3">
-        <div className="space-y-0.5 text-[11px]">
-          <p className="truncate font-medium text-[var(--ink-primary)]">{credential.issuer}</p>
-          <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[var(--ink-muted)]">
-            <span>{credential.date}</span>
-            {credential.credentialId && (
-              <span className="font-semibold text-[var(--copper-ink)]">{credential.credentialId}</span>
-            )}
           </div>
-        </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            tabIndex={isActive ? 0 : -1}
-            data-cursor-label="PDF"
-            onClick={(e) => {
-              e.stopPropagation();
-              dispatchOpenCertificatePdf({
-                title: credential.title,
-                issuer: credential.issuer,
-                pdfUrl: credential.pdfUrl,
-                verificationUrl: credential.verificationUrl,
-                secondaryVerificationUrl: credential.secondaryVerificationUrl,
-                secondaryVerificationLabel: credential.secondaryVerificationLabel,
-                triggerEl: e.currentTarget,
-              });
-            }}
-            className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] bg-[var(--navy-surface)] px-3 py-1.5 font-mono text-xs font-semibold text-[var(--ink-on-navy)] transition-colors hover:bg-[var(--blue-accent)]"
-          >
-            <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>View Certificate</span>
-          </button>
+          <div className="space-y-2.5 border-t border-[var(--border-subtle)] pt-3">
+            <div className="space-y-0.5 text-xs">
+              <p className="truncate font-medium text-[var(--ink-primary)]">{credential.issuer}</p>
+              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[var(--ink-muted)]">
+                <span>{credential.date}</span>
+                {credential.credentialId && (
+                  <span className="font-semibold text-[var(--copper-ink)]">{credential.credentialId}</span>
+                )}
+              </div>
+            </div>
 
-          {credential.verificationUrl && (
-            <a
-              href={credential.verificationUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              tabIndex={isActive ? 0 : -1}
-              onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-2.5 py-1.5 font-mono text-xs font-semibold text-[var(--blue-accent)] hover:border-[var(--blue-accent)]"
-            >
-              <span>Verify</span>
-              <ExternalLink className="h-3 w-3" aria-hidden="true" />
-            </a>
-          )}
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                tabIndex={isActive ? 0 : -1}
+                data-cursor-label="PDF"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  dispatchOpenCertificatePdf({
+                    title: credential.title,
+                    issuer: credential.issuer,
+                    pdfUrl: credential.pdfUrl,
+                    verificationUrl: credential.verificationUrl,
+                    secondaryVerificationUrl: credential.secondaryVerificationUrl,
+                    secondaryVerificationLabel: credential.secondaryVerificationLabel,
+                    triggerEl: e.currentTarget,
+                  });
+                }}
+                className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] bg-[var(--navy-surface)] px-3 py-1.5 font-mono text-xs font-semibold text-[var(--ink-on-navy)] transition-colors hover:bg-[var(--blue-accent)]"
+              >
+                <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>View Certificate</span>
+              </button>
+
+              {credential.verificationUrl && (
+                <a
+                  href={credential.verificationUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  tabIndex={isActive ? 0 : -1}
+                  onClick={(e) => e.stopPropagation()}
+                  className="inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-2.5 py-1.5 font-mono text-xs font-semibold text-[var(--blue-accent)] hover:border-[var(--blue-accent)]"
+                >
+                  <span>Verify</span>
+                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                </a>
+              )}
+            </div>
+          </div>
         </div>
       </div>
     </article>

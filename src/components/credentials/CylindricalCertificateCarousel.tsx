@@ -111,11 +111,11 @@ export function CylindricalCertificateCarousel({ credentials }: CylindricalCerti
     const updateGeometry = () => {
       const w = el.clientWidth;
       if (w < 540) {
-        setGeometry({ cardWidth: Math.min(268, Math.max(230, w - 76)), radius: 245 });
-      } else if (w < 860) {
-        setGeometry({ cardWidth: 296, radius: 292 });
+        setGeometry({ cardWidth: Math.min(304, Math.max(250, w - 44)), radius: 280 });
+      } else if (w < 920) {
+        setGeometry({ cardWidth: 440, radius: 420 });
       } else {
-        setGeometry({ cardWidth: 326, radius: 336 });
+        setGeometry({ cardWidth: 580, radius: 540 });
       }
     };
 
@@ -206,10 +206,10 @@ export function CylindricalCertificateCarousel({ credentials }: CylindricalCerti
       className="rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-sm)] sm:p-7"
     >
       <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
-        <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--copper-ink)]">
-          3D Cylindrical Showcase · Drag, Swipe, or Use Controls
+        <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--copper-ink)]">
+          Wide 3D Cylindrical Showcase - Drag, Swipe, or Select Preview
         </p>
-        <span className="font-mono text-[11px] text-[var(--ink-secondary)]">
+        <span className="font-mono text-xs text-[var(--ink-secondary)]">
           {effectivePaused ? (reducedMotion ? 'Static (Reduced Motion)' : 'Paused') : 'Auto-Rotating'}
         </span>
       </div>
@@ -217,8 +217,8 @@ export function CylindricalCertificateCarousel({ credentials }: CylindricalCerti
       {/* True CSS 3D Perspective Cylinder */}
       <div
         data-cursor-label="Drag 3D"
-        className="relative mx-auto h-[356px] w-full overflow-hidden touch-pan-y"
-        style={{ perspective: '1250px' }}
+        className="relative mx-auto h-[488px] w-full overflow-hidden touch-pan-y sm:h-[392px]"
+        style={{ perspective: '1650px' }}
       >
         <div
           className="relative h-full w-full"
@@ -246,6 +246,41 @@ export function CylindricalCertificateCarousel({ credentials }: CylindricalCerti
             );
           })}
         </div>
+      </div>
+
+      {/* Open Thumbnail Index Strip displaying all 6 actual certificates simultaneously */}
+      <div className="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6" aria-label="All 6 recognition certificate previews">
+        {credentials.map((cred, idx) => {
+          const isCurrent = idx === activeIndex;
+          return (
+            <button
+              key={cred.id}
+              type="button"
+              onClick={() => rotateToIndex(idx)}
+              aria-current={isCurrent ? 'true' : undefined}
+              className={`group flex flex-col overflow-hidden rounded-[var(--radius-sm)] border p-2 text-left transition ${
+                isCurrent
+                  ? 'border-[var(--navy-surface)] bg-[var(--ice-surface)]/45 ring-1 ring-[var(--navy-surface)]/25'
+                  : 'border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] hover:border-[var(--blue-accent)]'
+              }`}
+            >
+              {cred.previewImageUrl && (
+                <div className="mb-1.5 overflow-hidden rounded-[var(--radius-xs)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+                  <img
+                    src={cred.previewImageUrl}
+                    alt={`${cred.title} thumbnail`}
+                    loading="eager"
+                    decoding="async"
+                    className="aspect-[4/3] w-full object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+                  />
+                </div>
+              )}
+              <span className="line-clamp-2 text-xs font-semibold leading-tight text-[var(--ink-primary)]">
+                {cred.title}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
       <CarouselControls

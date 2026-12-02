@@ -4,7 +4,7 @@ import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://ronaldrexch.me',
+  site: 'https://ronaldrex-portfolio.pages.dev',
   output: 'static',
   devToolbar: {
     enabled: false,

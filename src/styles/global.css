@@ -83,6 +83,25 @@
     font-variant-numeric: tabular-nums;
   }
 
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--ice-surface);
+    color: var(--navy-surface);
+  }
+
+  input,
+  textarea {
+    caret-color: var(--blue-accent);
+  }
+
+  section[id],
+  [data-anchor-target] {
+    scroll-margin-top: 5.5rem;
+  }
+
   /* Accessible visible keyboard focus ring */
   :focus-visible {
     outline: var(--focus-ring-width) solid var(--focus-ring-color);
@@ -100,15 +119,19 @@
   html.rr-cursor-active summary {
     cursor: none !important;
   }
+
+  html.rr-cursor-active input,
+  html.rr-cursor-active textarea,
+  html.rr-cursor-active select,
+  html.rr-cursor-active dialog iframe {
+    cursor: auto !important;
+  }
 }
 
-/* Subtle engineering drafting grid background utility */
-.bg-eng-grid {
+/* Clean warm archival canvas surface utility (replaces decorative grid background) */
+.bg-eng-canvas {
   background-color: var(--bg-canvas);
-  background-image:
-    linear-gradient(to right, rgba(15, 27, 51, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 27, 51, 0.04) 1px, transparent 1px);
-  background-size: 36px 36px;
+  background-image: radial-gradient(circle at 82% 14%, rgba(158, 188, 224, 0.14), transparent 52%);
 }
 
 /* Hover-safe architectural child lift (wrapper hitbox stays stable) */

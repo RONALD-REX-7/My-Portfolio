@@ -20,7 +20,7 @@ test.describe('Phase 4 — Credentials, PDF Viewer & Cylindrical Carousel', () =
       if (msg.type() === 'error') consoleErrors.push(msg.text());
     });
 
-    await page.goto('/credentials', { waitUntil: 'load' });
+    await page.goto('/#credentials', { waitUntil: 'load' });
 
     // Four-pane AWS Global window
     const awsPanes = page.locator('#aws-window article');
@@ -43,8 +43,8 @@ test.describe('Phase 4 — Credentials, PDF Viewer & Cylindrical Carousel', () =
     // TANCAM principal feature
     const tancamSection = page.locator('#tancam-feature');
     await expect(tancamSection).toContainText('Tamil Nadu Centre of Excellence for Advanced Manufacturing (TANCAM)');
-    await expect(tancamSection).toContainText('Internship Programme — Solidworks Design & Implementation');
-    await expect(tancamSection).toContainText('25 May 2026 – 25 June 2026');
+    await expect(tancamSection).toContainText('Internship Programme - Solidworks Design & Implementation');
+    await expect(tancamSection).toContainText('25 May 2026 - 25 June 2026');
 
     // No explicit certificate download buttons anywhere on /credentials
     await expect(
@@ -62,7 +62,7 @@ test.describe('Phase 4 — Credentials, PDF Viewer & Cylindrical Carousel', () =
   test('P4-03: 6-card 3D cylindrical carousel ordering, controls, keyboard navigation & reduced-motion', async ({
     page,
   }) => {
-    await page.goto('/credentials', { waitUntil: 'load' });
+    await page.goto('/#recognitions-carousel', { waitUntil: 'load' });
 
     const region = page.locator('#recognitions-carousel [role="region"][aria-roledescription="carousel"]');
     await region.scrollIntoViewIfNeeded();
@@ -119,17 +119,17 @@ test.describe('Phase 4 — Credentials, PDF Viewer & Cylindrical Carousel', () =
       if (msg.type() === 'error') consoleErrors.push(msg.text());
     });
 
-    await page.goto('/credentials', { waitUntil: 'load' });
+    await page.goto('/#tancam-feature', { waitUntil: 'load' });
 
     const dialog = page.locator('dialog[aria-modal="true"]');
     await expect(dialog).toHaveAttribute('data-hydrated', 'true');
 
-    const viewBtn = page.locator('#tancam-feature button[data-view-pdf]').first();
+    const viewBtn = page.locator('#tancam-feature button[data-view-pdf]').last();
     await viewBtn.scrollIntoViewIfNeeded();
     await viewBtn.click();
 
     await expect(dialog).toBeVisible();
-    await expect(dialog).toContainText('Internship Programme — Solidworks Design & Implementation');
+    await expect(dialog).toContainText('Internship Programme - Solidworks Design & Implementation');
     await expect(dialog.getByRole('link', { name: /Open in New Tab/i })).toBeVisible();
 
     const iframe = dialog.locator('iframe');

@@ -49,6 +49,15 @@ describe('Portfolio Data Integrity', () => {
       const diskPath = path.resolve(process.cwd(), 'public', decodeURIComponent(item.pdfUrl).replace(/^\//, ''));
       expect(fs.existsSync(diskPath), `Missing certificate PDF on disk: ${diskPath}`).toBe(true);
       expect(fs.statSync(diskPath).size).toBeGreaterThan(1024);
+
+      expect(item.previewImageUrl, `Missing previewImageUrl for ${item.id}`).toBeTruthy();
+      const previewDiskPath = path.resolve(
+        process.cwd(),
+        'public',
+        decodeURIComponent(item.previewImageUrl!).replace(/^\//, ''),
+      );
+      expect(fs.existsSync(previewDiskPath), `Missing certificate preview image: ${previewDiskPath}`).toBe(true);
+      expect(fs.statSync(previewDiskPath).size).toBeGreaterThan(4096);
     }
   });
 

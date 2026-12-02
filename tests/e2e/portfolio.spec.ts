@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const PRIMARY_ROUTES = ['/', '/about', '/projects', '/projects/sih26025', '/credentials'];
+const PRIMARY_ROUTES = ['/', '/projects/sih26025', '/projects/lumaguard', '/projects/quartzsentry', '/projects/embeddedlab-os'];
 
 test.describe('Portfolio Core Journeys & Responsive Checks', () => {
   for (const route of PRIMARY_ROUTES) {
@@ -15,8 +15,8 @@ test.describe('Portfolio Core Journeys & Responsive Checks', () => {
       await page.goto(route, { waitUntil: 'load' });
       await expect(page.locator('main h1')).toBeVisible();
 
-      // Ensure 4 primary route links + 1 restrained Resume download link exist in header
-      const navLinks = page.locator('header nav a[href^="/"]:not([download])');
+      // Ensure 4 primary anchor links + 1 restrained Resume download link exist in header
+      const navLinks = page.locator('header nav a[href^="/#"]:not([download])');
       await expect(navLinks).toHaveCount(4);
       await expect(page.locator('header nav a[download]')).toHaveCount(1);
 
@@ -63,6 +63,6 @@ test.describe('Portfolio Core Journeys & Responsive Checks', () => {
   test('respects prefers-reduced-motion on hero visual', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/', { waitUntil: 'load' });
-    await expect(page.locator('svg[aria-label*="engineering"]')).toBeVisible();
+    await expect(page.locator('#telemetry-fallback-svg')).toBeVisible();
   });
 });

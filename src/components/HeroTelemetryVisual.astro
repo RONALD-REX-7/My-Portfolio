@@ -1,9 +1,10 @@
 ---
 /**
- * Signature Homepage Engineering Visual Stage:
- * - Immediate SSR SVG schematic ensures instant LCP/FCP and reduced-motion/mobile resilience
- * - Lazily upgrades on wide viewports (>= 768px) with a bespoke WebGL2 Connected Systems Core
- * - Layer controls highlight Silicon, Cloud/IoT, and Edge AI trajectories interactively
+ * Signature 3D Identity Stage: Sculpted Crystal-Glass RR Monogram
+ * - Immediate SSR faceted architectural SVG RR monogram (zero CLS, instant LCP/FCP)
+ * - Mounts interactive WebGL2 crystal-glass extruded RR prism on viewports >= 768px
+ *   with smooth hover/pointer tilt and domain focus accents (Silicon, Cloud/IoT, Edge AI)
+ * - Cleanly preserves SVG presentation on mobile (< 768px) and prefers-reduced-motion
  */
 ---
 
@@ -11,58 +12,82 @@
   id="hero-telemetry-stage"
   class="group relative overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] shadow-[var(--shadow-md)]"
 >
-  <div class="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5 font-mono text-[11px] text-[var(--ink-secondary)]">
+  <div class="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5 font-mono text-xs text-[var(--ink-secondary)]">
     <span class="inline-flex min-w-0 items-center gap-2 font-semibold text-[var(--ink-primary)]">
       <span class="h-2 w-2 shrink-0 rounded-full bg-[var(--blue-accent)]" aria-hidden="true" />
-      <span id="telemetry-mode-label" class="truncate">Connected Systems Schematic · SVG</span>
+      <span id="telemetry-mode-label" class="whitespace-nowrap">RR Monogram - SVG</span>
     </span>
-    <span class="shrink-0 text-[var(--copper-ink)]">MCU → IoT → Edge</span>
+    <span class="shrink-0 whitespace-nowrap text-[var(--copper-ink)]">MCU - Cloud - Edge</span>
   </div>
 
   <div
     id="telemetry-viewport"
-    data-cursor-label="Click Pulse"
-    class="relative aspect-[5/4] w-full overflow-hidden bg-[var(--bg-surface)]"
+    data-cursor-label="Inspect RR"
+    class="relative aspect-[5/4] w-full overflow-hidden bg-gradient-to-br from-[#F7F7F4] via-[#ECEEF2] to-[#E4EEF8]/55"
   >
-    <!-- Immediate SSR engineering schematic (fallback & mobile/reduced-motion view) -->
+    <!-- Immediate SSR Faceted Crystal RR Monogram SVG Fallback (Mobile / Reduced-Motion / Pre-WebGL2) -->
     <svg
       id="telemetry-fallback-svg"
       viewBox="0 0 420 336"
       class="absolute inset-0 h-full w-full transition-opacity duration-300"
       role="img"
-      aria-label="Connected engineering systems, cloud IoT, and edge AI signal architecture diagram"
+      aria-label="Sculptural RR engineering monogram connecting embedded systems, cloud IoT, and edge AI"
     >
       <defs>
-        <pattern id="drafting-grid-hero" width="24" height="24" patternUnits="userSpaceOnUse">
-          <circle cx="2" cy="2" r="1.1" fill="#0F1B33" opacity="0.16" />
-        </pattern>
+        <linearGradient id="rr-navy-core" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1A2B4C" />
+          <stop offset="100%" stop-color="#0F1B33" />
+        </linearGradient>
+        <linearGradient id="rr-crystal-face" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#E4EEF8" />
+          <stop offset="52%" stop-color="#9EBCE0" />
+          <stop offset="100%" stop-color="#1E4E8C" />
+        </linearGradient>
+        <linearGradient id="rr-copper-edge" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#E8A88C" />
+          <stop offset="100%" stop-color="#B25D3D" />
+        </linearGradient>
+        <radialGradient id="rr-stage-glow" cx="50%" cy="46%" r="54%">
+          <stop offset="0%" stop-color="#9EBCE0" stop-opacity="0.34" />
+          <stop offset="70%" stop-color="#E4EEF8" stop-opacity="0.12" />
+          <stop offset="100%" stop-color="#ECEEF2" stop-opacity="0" />
+        </radialGradient>
       </defs>
-      <rect width="420" height="336" fill="#ECEEF2" />
-      <rect width="420" height="336" fill="url(#drafting-grid-hero)" />
 
-      <!-- Orbital trajectories -->
-      <circle cx="210" cy="168" r="112" fill="none" stroke="#B25D3D" stroke-width="1.25" stroke-dasharray="5 5" opacity="0.85" />
-      <ellipse cx="210" cy="168" rx="108" ry="52" transform="rotate(-24 210 168)" fill="none" stroke="#1E4E8C" stroke-width="1.35" opacity="0.72" />
-      <ellipse cx="210" cy="168" rx="96" ry="44" transform="rotate(28 210 168)" fill="none" stroke="#0F1B33" stroke-width="1.1" opacity="0.35" />
+      <rect width="420" height="336" fill="transparent" />
+      <circle cx="210" cy="156" r="142" fill="url(#rr-stage-glow)" />
 
-      <!-- Geodesic signal lattice -->
-      <polygon
-        points="210,64 300,116 300,220 210,272 120,220 120,116"
-        fill="#E4EEF8"
-        fill-opacity="0.52"
-        stroke="#0F1B33"
-        stroke-width="1.5"
-      />
-      <polygon points="210,104 268,168 210,232 152,168" fill="none" stroke="#1E4E8C" stroke-width="1.6" />
-      <line x1="120" y1="116" x2="300" y2="220" stroke="#0F1B33" stroke-opacity="0.22" stroke-width="1" />
-      <line x1="300" y1="116" x2="120" y2="220" stroke="#0F1B33" stroke-opacity="0.22" stroke-width="1" />
+      <!-- Base Architectural Plinth -->
+      <polygon points="104,268 316,268 302,254 118,254" fill="url(#rr-navy-core)" opacity="0.92" />
+      <line x1="118" y1="254" x2="302" y2="254" stroke="#9EBCE0" stroke-width="1.2" opacity="0.7" />
 
-      <!-- Core, Cloud & Edge packet pins -->
-      <circle cx="210" cy="168" r="7.5" fill="#0F1B33" />
-      <circle cx="210" cy="64" r="4.5" fill="#B25D3D" />
-      <circle cx="300" cy="116" r="4.5" fill="#1E4E8C" />
-      <circle cx="120" cy="220" r="4.5" fill="#1E4E8C" />
-      <circle cx="268" cy="168" r="3.5" fill="#B25D3D" />
+      <!-- Rear Architectural Navy R -->
+      <g transform="translate(116, 62)">
+        <polygon points="0,0 76,0 96,20 96,74 74,94 24,94 24,174 0,174" fill="url(#rr-navy-core)" stroke="#0F1B33" stroke-width="1.4" />
+        <polygon points="24,22 70,22 72,72 24,72" fill="#ECEEF2" opacity="0.88" />
+        <polygon points="44,94 68,94 98,174 72,174" fill="#1A2B4C" stroke="#0F1B33" stroke-width="1.2" />
+      </g>
+
+      <!-- Front Faceted Crystal-Blue R with Copper Edge Inlay -->
+      <g transform="translate(184, 78)">
+        <polygon
+          points="0,0 82,0 104,22 104,76 80,96 26,96 26,174 0,174"
+          fill="url(#rr-crystal-face)"
+          fill-opacity="0.93"
+          stroke="#1E4E8C"
+          stroke-width="1.6"
+        />
+        <polygon points="26,22 76,22 78,74 26,74" fill="#F7F7F4" fill-opacity="0.82" stroke="#1E4E8C" stroke-width="1.1" />
+        <!-- Crystal diagonal specular highlight facet -->
+        <polygon points="0,0 38,0 26,174 0,174" fill="#FFFFFF" fill-opacity="0.28" />
+        <!-- Brushed Copper Diagonal Leg Accent -->
+        <polygon
+          points="44,96 70,96 104,174 76,174"
+          fill="url(#rr-copper-edge)"
+          stroke="#7C321A"
+          stroke-width="1.3"
+        />
+      </g>
     </svg>
 
     <div
@@ -72,8 +97,8 @@
   </div>
 
   <figcaption
-    class="grid grid-cols-3 divide-x divide-[var(--border-subtle)] border-t border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] font-mono text-[11px]"
-    aria-label="Inspect system architecture layers"
+    class="grid grid-cols-3 divide-x divide-[var(--border-subtle)] border-t border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] font-mono text-xs"
+    aria-label="Inspect system architecture focus"
   >
     <button
       type="button"
@@ -82,7 +107,7 @@
       class="px-3 py-2.5 text-left transition-colors hover:bg-[var(--bg-surface)] aria-[pressed=true]:bg-[var(--ice-surface)]"
     >
       <span class="block font-semibold text-[var(--ink-primary)]">01 · Silicon</span>
-      <span class="mt-0.5 block text-[var(--ink-muted)]">ATmega / ESP32-S3</span>
+      <span class="mt-0.5 block text-[var(--ink-secondary)]">ATmega / ESP32</span>
     </button>
     <button
       type="button"
@@ -91,7 +116,7 @@
       class="px-3 py-2.5 text-left transition-colors hover:bg-[var(--bg-surface)] aria-[pressed=true]:bg-[var(--ice-surface)]"
     >
       <span class="block font-semibold text-[var(--ink-primary)]">02 · Cloud/IoT</span>
-      <span class="mt-0.5 block text-[var(--ink-muted)]">AWS &amp; LoRa Links</span>
+      <span class="mt-0.5 block text-[var(--ink-secondary)]">AWS &amp; LoRa</span>
     </button>
     <button
       type="button"
@@ -100,102 +125,107 @@
       class="px-3 py-2.5 text-left transition-colors hover:bg-[var(--bg-surface)] aria-[pressed=true]:bg-[var(--ice-surface)]"
     >
       <span class="block font-semibold text-[var(--ink-primary)]">03 · Edge AI</span>
-      <span class="mt-0.5 block text-[var(--ink-muted)]">EWMA / TinyML</span>
+      <span class="mt-0.5 block text-[var(--ink-secondary)]">EWMA / TinyML</span>
     </button>
   </figcaption>
 </figure>
 
 <script>
-  import type { TelemetryEngineHandle, TelemetryLayerIndex } from '../lib/webglTelemetryEngine';
+  import type { MonogramEngineHandle, MonogramFocusLayer } from '../lib/webglMonogramEngine';
 
   (() => {
-    const mountEl = document.getElementById('telemetry-webgl-mount');
-    const svgEl = document.getElementById('telemetry-fallback-svg');
-    const modeLabel = document.getElementById('telemetry-mode-label');
+    const stage = document.getElementById('hero-telemetry-stage');
+    const mount = document.getElementById('telemetry-webgl-mount');
+    const svg = document.getElementById('telemetry-fallback-svg');
+    const label = document.getElementById('telemetry-mode-label');
     const layerBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-telemetry-layer]'));
-    if (!mountEl || !svgEl) return;
+    if (!stage || !mount) return;
 
-    const motionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const wideMq = window.matchMedia('(min-width: 768px)');
-    let engine: TelemetryEngineHandle | null = null;
-    let selectedLayer: TelemetryLayerIndex = null;
-    let mounting = false;
+    let engine: MonogramEngineHandle | null = null;
+    let activeIdx: number | null = null;
 
-    const syncButtons = (active: TelemetryLayerIndex) => {
-      for (const btn of layerBtns) {
-        const idx = Number.parseInt(btn.getAttribute('data-telemetry-layer') ?? '-1', 10);
-        btn.setAttribute('aria-pressed', active === idx ? 'true' : 'false');
-      }
+    const layerMap: Record<number, { key: MonogramFocusLayer; label: string }> = {
+      0: { key: 'silicon', label: 'Silicon Register Focus' },
+      1: { key: 'cloud', label: 'AWS & LoRa Telemetry' },
+      2: { key: 'edge', label: 'Edge AI Signal Focus' },
     };
 
-    for (const btn of layerBtns) {
-      btn.addEventListener('mouseenter', () => {
-        if (!engine || selectedLayer !== null) return;
-        const idx = Number.parseInt(btn.getAttribute('data-telemetry-layer') ?? '-1', 10);
-        if (idx === 0 || idx === 1 || idx === 2) engine.setActiveLayer(idx);
+    const syncButtons = () => {
+      layerBtns.forEach((btn, idx) => {
+        btn.setAttribute('aria-pressed', activeIdx === idx ? 'true' : 'false');
       });
-      btn.addEventListener('mouseleave', () => {
-        if (!engine) return;
-        engine.setActiveLayer(selectedLayer);
-      });
+    };
+
+    layerBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const idx = Number.parseInt(btn.getAttribute('data-telemetry-layer') ?? '-1', 10);
-        if (idx !== 0 && idx !== 1 && idx !== 2) return;
-        selectedLayer = selectedLayer === idx ? null : idx;
-        syncButtons(selectedLayer);
-        engine?.setActiveLayer(selectedLayer);
-        engine?.triggerPulse();
+        const idx = Number(btn.getAttribute('data-telemetry-layer') || '-1');
+        activeIdx = activeIdx === idx ? null : idx;
+        syncButtons();
+
+        if (activeIdx !== null && layerMap[activeIdx]) {
+          engine?.setLayer(layerMap[activeIdx].key);
+          if (label) label.textContent = layerMap[activeIdx].label;
+        } else {
+          engine?.setLayer('overview');
+          if (label) {
+            label.textContent = engine ? 'RR Monogram - WebGL2' : 'RR Monogram - SVG';
+          }
+        }
       });
+    });
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const wideDesktop = window.matchMedia('(min-width: 768px)').matches;
+    if (reducedMotion || !wideDesktop) {
+      return;
     }
 
-    const teardown = () => {
-      if (engine) {
-        engine.destroy();
-        engine = null;
-      }
-      mountEl.style.opacity = '0';
-      svgEl.style.opacity = '1';
-      if (modeLabel) modeLabel.textContent = 'Connected Systems Schematic · SVG';
-    };
-
-    const maybeUpgrade = async () => {
-      if (motionMq.matches || !wideMq.matches) {
-        teardown();
-        return;
-      }
-      if (engine || mounting) return;
-      mounting = true;
+    const startWebgl = async () => {
+      if (mount.querySelector('canvas')) return;
       try {
         const testCanvas = document.createElement('canvas');
-        const hasGl2 = Boolean(testCanvas.getContext('webgl2'));
-        if (!hasGl2) return;
+        if (!testCanvas.getContext('webgl2')) return;
 
-        const { mountTelemetryCore } = await import('../lib/webglTelemetryEngine');
-        if (motionMq.matches || !wideMq.matches) return;
+        const { initWebglMonogramEngine } = await import('../lib/webglMonogramEngine');
+        const canvas = document.createElement('canvas');
+        canvas.className = 'h-full w-full block';
+        canvas.setAttribute('aria-hidden', 'true');
+        mount.appendChild(canvas);
 
-        engine = mountTelemetryCore(mountEl, () => {
-          mountEl.style.opacity = '1';
-          svgEl.style.opacity = '0';
-          if (modeLabel) modeLabel.textContent = 'Connected Systems Core · WebGL2';
-        });
-        if (engine && selectedLayer !== null) {
-          engine.setActiveLayer(selectedLayer);
+        engine = initWebglMonogramEngine(canvas);
+        if (!engine) {
+          canvas.remove();
+          return;
         }
-      } finally {
-        mounting = false;
+
+        mount.classList.remove('opacity-0');
+        mount.classList.add('opacity-100');
+        if (svg) svg.style.opacity = '0.06';
+        if (label && activeIdx === null) {
+          label.textContent = 'RR Monogram - WebGL2';
+        }
+      } catch {
+        // Keep accessible SVG RR monogram fallback silently on error
       }
     };
 
-    const scheduleUpgrade = () => {
-      if (typeof window.requestIdleCallback === 'function') {
-        window.requestIdleCallback(() => void maybeUpgrade(), { timeout: 600 });
-      } else {
-        globalThis.setTimeout(() => void maybeUpgrade(), 120);
-      }
-    };
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            observer.disconnect();
+            void startWebgl();
+          }
+        },
+        { threshold: 0.1 },
+      );
+      observer.observe(stage);
+    } else {
+      void startWebgl();
+    }
 
-    scheduleUpgrade();
-    motionMq.addEventListener('change', () => void maybeUpgrade());
-    wideMq.addEventListener('change', () => void maybeUpgrade());
+    window.addEventListener('pagehide', () => {
+      engine?.dispose();
+    });
   })();
 </script>

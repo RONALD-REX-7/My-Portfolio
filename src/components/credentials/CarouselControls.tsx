@@ -53,7 +53,7 @@ export function CarouselControls({
           aria-pressed={isPaused}
           aria-label={
             reducedMotion
-              ? 'Reduced motion active — automatic rotation disabled'
+              ? 'Reduced motion active - automatic rotation disabled'
               : isPaused
                 ? 'Resume automatic rotation'
                 : 'Pause automatic rotation'
@@ -97,7 +97,7 @@ export function CarouselControls({
           ))}
         </div>
 
-        <p className="font-mono text-[11px] text-[var(--ink-secondary)]" aria-live="polite">
+        <p className="font-mono text-xs text-[var(--ink-secondary)]" aria-live="polite">
           <span className="font-semibold text-[var(--ink-primary)]">
             0{activeIndex + 1}/0{total}
           </span>{' '}

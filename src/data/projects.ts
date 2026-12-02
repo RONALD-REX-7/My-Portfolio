@@ -62,7 +62,7 @@ export const PROJECTS: Project[] = [
     tagline: 'AI-Enabled Mine Subsidence Monitoring & Early-Warning System (Ministry of Coal)',
     category: 'IoT · Edge TinyML · Statutory Operations',
     context: 'Smart India Hackathon 2026 · Ministry of Coal / Coal India Limited (DGMS CMR 2017 Reg 112 & 114)',
-    maturityStage: 'Stage 2–3: Firmware Implemented & Software Prototype',
+    maturityStage: 'Stage 2-3: Firmware Implemented & Software Prototype',
     maturityBadgeType: 'prototype-simulated',
     role: 'System Architecture, Firmware & Web Prototype Lead',
     objective:
@@ -285,7 +285,7 @@ export const PROJECTS: Project[] = [
     maturityBadgeType: 'software-tested',
     role: 'Simulation & Frontend Developer (Team METRYPHOR)',
     objective:
-      'Demonstrate multimodal early-precursor modeling—temperature rate-of-rise (dT/dt), electrochemical impedance (Nyquist curves), acoustic micro-crack bursts, and off-gas VOCs—to address voltage masking and thermistor lag.',
+      'Demonstrate multimodal early-precursor modeling - temperature rate-of-rise (dT/dt), electrochemical impedance (Nyquist curves), acoustic micro-crack bursts, and off-gas VOCs - to address voltage masking and thermistor lag.',
     problemDefinition:
       'Conventional battery management systems rely heavily on bulk pack voltage and surface thermistors, which often register critical excursion only after internal exothermic reactions, cell venting, or thermal runaway have already started.',
     objectives: [
@@ -337,7 +337,7 @@ export const PROJECTS: Project[] = [
         name: '16-Cell Synthetic Engine',
         interfaceOrModule: 'src/simulation.ts',
         detail: 'Simulates cell voltages, thermal drift, EIS Rohm/Rct, acoustic RMS, and H2/VOC ppm.',
-        status: 'Stage 2–3: Software demonstrator',
+        status: 'Stage 2-3: Software demonstrator',
       },
       {
         name: 'EIS Nyquist & Trend Views',
@@ -385,7 +385,7 @@ export const PROJECTS: Project[] = [
     problemDefinition:
       'Undergraduate students learning GPIO, timers, ADC quantization, and asynchronous UART frequently face limited oscilloscope/hardware availability, fragile breadboard wiring errors, and invisible internal register transitions.',
     objectives: [
-      'Provide four deterministic browser laboratories covering GPIO (16-pin matrix), PWM (carrier frequency & duty oscilloscope), 8–16 bit SAR ADC quantization, and UART framing/baud mismatch diagnostics.',
+      'Provide four deterministic browser laboratories covering GPIO (16-pin matrix), PWM (carrier frequency & duty oscilloscope), 8-16 bit SAR ADC quantization, and UART framing/baud mismatch diagnostics.',
       'Validate student solutions via pure mathematical state validators backed by automated Vitest regression suites.',
       'Deliver optional contextual concept hints with offline deterministic fallback when no AI API key is configured.',
     ],
@@ -438,19 +438,19 @@ export const PROJECTS: Project[] = [
       {
         name: 'PWM Waveform & Duty Analyzer',
         interfaceOrModule: 'lib/simulator/pwm.ts',
-        detail: '100 Hz – 10 kHz carrier, dynamic SVG oscilloscope, t_high and V_avg calculations.',
+        detail: '100 Hz - 10 kHz carrier, dynamic SVG oscilloscope, t_high and V_avg calculations.',
         status: 'Stage 3: Tested in Vitest',
       },
       {
         name: 'SAR ADC Quantizer & Gauge',
         interfaceOrModule: 'lib/simulator/adc.ts',
-        detail: '8–16 bit resolution, reference scaling, DEC/HEX/BIN readout, LSB size & saturation.',
+        detail: '8-16 bit resolution, reference scaling, DEC/HEX/BIN readout, LSB size & saturation.',
         status: 'Stage 3: Tested in Vitest',
       },
       {
         name: 'UART Frame & AI Tutor',
         interfaceOrModule: 'lib/simulator/uart.ts + /api/ai',
-        detail: '9600–115200 bps TX/RX frame check, Gemini 2.5 Flash hints + deterministic offline fallback.',
+        detail: '9600-115200 bps TX/RX frame check, Gemini 2.5 Flash hints + deterministic offline fallback.',
         status: 'Stage 3: Tested in Vitest + Live App',
       },
     ],

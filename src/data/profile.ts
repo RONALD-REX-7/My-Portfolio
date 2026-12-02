@@ -16,7 +16,7 @@ export const SITE_META = {
   email: 'ronaldrexch@gmail.com',
   linkedinUrl: 'https://www.linkedin.com/in/ron-rex',
   expectedGraduation: 'May 2028',
-  domainTarget: 'ronaldrexch.me',
+  domainTarget: 'ronaldrex-portfolio.pages.dev',
 } as const;
 
 export const PUBLIC_PROFILES: PublicProfile[] = [
@@ -58,8 +58,9 @@ export const PUBLIC_PROFILES: PublicProfile[] = [
   },
   {
     label: 'AWS Builder Center',
-    handle: 'Pending public profile link',
-    status: 'pending',
+    url: 'https://builder.aws.com/community/ronaldrex',
+    handle: 'community/ronaldrex',
+    status: 'active',
   },
 ];
 
@@ -80,7 +81,7 @@ export const EDUCATION = {
   ],
   schooling: {
     institution: "St. Bede's Anglo-Indian Boys Higher Secondary School, Chennai",
-    years: '2017 – 2024',
+    years: '2017 - 2024',
     details: 'Class XII (2024): 85.17% · Class X (2022): 82.2% · TN State Board',
   },
   // CGPA and phone number intentionally omitted per privacy rules
@@ -94,7 +95,7 @@ export const TECHNICAL_PROGRAMS = [
     date: 'September 2026',
   },
   {
-    title: 'NIELIT Calicut — VLSI for Beginners (C2S SMART Lab Project)',
+    title: 'NIELIT Calicut - VLSI for Beginners (C2S SMART Lab Project)',
     detail: 'Completed introductory structured VLSI & digital design training track.',
     date: '2026',
   },
@@ -109,13 +110,13 @@ export const TECHNICAL_PROGRAMS = [
 export const INTERNSHIP = {
   organisation: 'Tamil Nadu Centre of Excellence for Advanced Manufacturing (TANCAM)',
   location: 'TANCAM Spoke Centre at S.A. Engineering College, Chennai, India',
-  dates: '25 May 2026 – 25 June 2026',
+  dates: '25 May 2026 - 25 June 2026',
   role: 'Engineering Intern: SOLIDWORKS CAD & Product Design (SAEC Industry Collaboration)',
   programClassification: 'Undergraduate Industry-Aligned Internship & Student Project Exhibition',
   softwareExposure: ['SOLIDWORKS'],
   teamContext: '4-member team (Team METRYPHOR)',
   teamProject:
-    'ECHO VISION — AI assistive smart glasses concept combining multi-directional ToF sensors, smartphone AI camera assistance, bone conduction audio, and haptic alerts',
+    'ECHO VISION - AI assistive smart glasses concept combining multi-directional ToF sensors, smartphone AI camera assistance, bone conduction audio, and haptic alerts',
   verifiedContributions: [
     'Applied SOLIDWORKS mechanical modeling, design tolerances, and iterative product prototyping workflows during the 1-month internship',
     'Collaborated in Team METRYPHOR on system concept engineering, enclosure geometry planning, and technical documentation',
@@ -165,7 +166,7 @@ export const TECHNICAL_CAPABILITIES: CapabilityGroup[] = [
       {
         title: 'EmbeddedLab OS (169+ Vitest)',
         href: '/projects/embeddedlab-os',
-        usageNote: 'Deterministic register/timing models for GPIO pull-ups, Timer1 PWM, 8–16 bit SAR ADC, UART framing.',
+        usageNote: 'Deterministic register/timing models for GPIO pull-ups, Timer1 PWM, 8-16 bit SAR ADC, UART framing.',
       },
       {
         title: 'MINE GUARD (SIH26025)',
@@ -175,7 +176,7 @@ export const TECHNICAL_CAPABILITIES: CapabilityGroup[] = [
     ],
     courseworkAndCredentials: [
       'B.E. ECE Coursework: Embedded Systems & Microcontrollers, Digital System Design, VLSI',
-      'C - Programming Course (Hands-On) — July 2026',
+      'C - Programming Course (Hands-On) - July 2026',
     ],
     foundationalPractice: [
       'Breadboard prototyping on ESP32-S3 (N16R8), Arduino Uno R3, and Arduino Nano V3.0 (rails, pull-ups, servos, relays, 16x2 LCD)',
@@ -212,7 +213,7 @@ export const TECHNICAL_CAPABILITIES: CapabilityGroup[] = [
       },
     ],
     courseworkAndCredentials: [
-      'AWS Certified Solutions Architect – Associate & Developer – Associate (August 2026)',
+      'AWS Certified Solutions Architect - Associate & Developer - Associate (August 2026)',
       'AWS Certified Cloud Practitioner (August 2026) & NPTEL Cloud Computing: Elite + Silver (October 2026)',
       'B.E. ECE Coursework: IoT-Based System Design & IoT Processors',
     ],
@@ -245,8 +246,8 @@ export const TECHNICAL_CAPABILITIES: CapabilityGroup[] = [
       },
     ],
     courseworkAndCredentials: [
-      'AWS Certified AI Practitioner (August 2026) & AI Fundamentals — IBM SkillsBuild (May 2026)',
-      'Signal Processing Essentials in MATLAB — MathWorks (October 2026)',
+      'AWS Certified AI Practitioner (August 2026) & AI Fundamentals - IBM SkillsBuild (May 2026)',
+      'Signal Processing Essentials in MATLAB - MathWorks (October 2026)',
       'B.E. ECE Coursework: Digital Signal Processing, Signals & Systems, Prompt Engineering',
     ],
     foundationalPractice: [

@@ -1,67 +1,123 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Container from '../components/ui/Container.astro';
-import SectionHeading from '../components/ui/SectionHeading.astro';
-import ButtonLink from '../components/ui/ButtonLink.astro';
 import Badge from '../components/ui/Badge.astro';
+import Tag from '../components/ui/Tag.astro';
+import ButtonLink from '../components/ui/ButtonLink.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
 import HeroTelemetryVisual from '../components/HeroTelemetryVisual.astro';
-import { SITE_META, EDUCATION, TECHNICAL_CAPABILITIES, INTERNSHIP, RESUME_DOCUMENT } from '../data/profile';
+import AboutDomainArchitecture from '../components/AboutDomainArchitecture.astro';
+import CertificateFrame from '../components/credentials/CertificateFrame.astro';
+import CredentialMetadata from '../components/credentials/CredentialMetadata.astro';
+import VerificationLinks from '../components/credentials/VerificationLinks.astro';
+import InternshipFeature from '../components/credentials/InternshipFeature.astro';
+import { CylindricalCertificateCarousel } from '../components/credentials/CylindricalCertificateCarousel';
+import { CertificatePdfViewerModal } from '../components/credentials/CertificatePdfViewerModal';
+import {
+  ABOUT_NARRATIVE,
+  EDUCATION,
+  INTERNSHIP,
+  PROFESSIONAL_DOCUMENTS,
+  PUBLIC_PROFILES,
+  RESUME_DOCUMENT,
+  SITE_META,
+  TECHNICAL_CAPABILITIES,
+  TECHNICAL_PROGRAMS,
+} from '../data/profile';
 import { PROJECTS } from '../data/projects';
-import { AWS_CERTIFICATIONS } from '../data/credentials';
-import { ArrowRight, Award, Download, ExternalLink, GraduationCap } from 'lucide-react';
+import {
+  AWS_CERTIFICATIONS,
+  CAROUSEL_CREDENTIALS,
+  NPTEL_CREDENTIALS,
+  TANCAM_CREDENTIAL,
+} from '../data/credentials';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Award,
+  CheckCircle2,
+  Download,
+  ExternalLink,
+  Eye,
+  FileText,
+  GraduationCap,
+  ShieldCheck,
+} from 'lucide-react';
+
+const featuredMeta = PROJECTS.map((p) => {
+  const imageMedia = p.media.find((m) => m.src.startsWith('/images/'));
+  return {
+    slug: p.slug,
+    number: p.number,
+    title: p.title,
+    tagline: p.tagline,
+    category: p.category,
+    maturityStage: p.maturityStage,
+    maturityBadgeType: p.maturityBadgeType,
+    objective: p.objective,
+    role: p.role,
+    technologies: p.technologies,
+    repoUrl: p.repoUrl,
+    demoUrl: p.demoUrl,
+    metrics: p.metrics.slice(0, 2),
+    previewImage: imageMedia ?? null,
+  };
+});
+
+const benchTestedCount = PROJECTS.filter((p) => p.maturityBadgeType === 'bench-tested').length;
+const simCount = PROJECTS.length - benchTestedCount;
+const activeProfiles = PUBLIC_PROFILES.filter((p) => p.status === 'active' && p.url);
 ---
 
 <BaseLayout
-  title={`${SITE_META.displayName} — Embedded Systems, Cloud/IoT & Edge AI Portfolio`}
-  description="Engineering portfolio of RONALD REX C H, Electronics and Communication Engineering undergraduate in Chennai developing capabilities in Embedded Systems, Cloud Computing, IoT, and Edge AI / TinyML."
+  title={`${SITE_META.displayName} - Embedded Systems, Cloud/IoT & Edge AI Portfolio`}
+  description="ECE undergraduate (expected May 2028) engineering portfolio: Embedded Systems, AWS Cloud & IoT telemetry, Edge AI / TinyML prototypes, 4 verified project case studies, and 13 credentials."
 >
-  <!-- 01 · Hero First Viewport -->
-  <section class="bg-eng-grid border-b border-[var(--border-subtle)] py-12 sm:py-16 lg:py-20">
+  <!-- 1. HERO / FIRST VIEWPORT -->
+  <section id="home" class="bg-eng-canvas border-b border-[var(--border-subtle)] py-9 sm:py-14 lg:py-18">
     <Container>
       <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
         <div class="space-y-6 lg:col-span-7">
-          <div class="inline-flex max-w-full flex-wrap items-center gap-x-2.5 gap-y-1 rounded-[var(--radius-sm)] border border-[var(--ice-border)] bg-[var(--ice-surface)] px-3 py-1.5 font-mono text-[11px] font-medium text-[var(--ink-primary)] sm:text-xs">
-            <span class="inline-flex items-center gap-1.5">
-              <span class="h-2 w-2 shrink-0 rounded-full bg-[var(--blue-accent)]" aria-hidden="true" />
-              <span>Electronics &amp; Communication Engineering</span>
-            </span>
-            <span aria-hidden="true" class="text-[var(--ink-muted)]">·</span>
+          <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-[var(--ice-border)] bg-[var(--ice-surface)] px-3.5 py-1.5 font-mono text-xs font-medium text-[var(--blue-ink)]">
+            <span class="h-1.5 w-1.5 rounded-full bg-[var(--blue-accent)]" aria-hidden="true" />
+            <span>Electronics &amp; Communication Engineering</span>
+            <span aria-hidden="true">-</span>
             <span>Expected {SITE_META.expectedGraduation}</span>
-            <span aria-hidden="true" class="text-[var(--ink-muted)]">·</span>
+            <span aria-hidden="true">-</span>
             <span>Chennai</span>
           </div>
 
           <div class="space-y-3">
-            <h1 class="text-[length:var(--text-display)] font-bold leading-[var(--leading-tight)] tracking-[var(--tracking-display)] text-[var(--ink-primary)]">
+            <h1 class="text-4xl font-extrabold tracking-[var(--tracking-display)] text-[var(--ink-primary)] sm:text-5xl lg:text-6xl">
               {SITE_META.displayName}
             </h1>
-            <p class="max-w-2xl text-xl font-semibold leading-[var(--leading-snug)] tracking-tight text-[var(--ink-primary)] sm:text-2xl">
+            <p class="max-w-2xl text-xl font-semibold tracking-tight text-[var(--ink-primary)] sm:text-2xl">
               Deterministic embedded firmware, cloud telemetry &amp; edge AI systems.
             </p>
           </div>
 
-          <p class="max-w-xl text-sm leading-[var(--leading-relaxed)] text-[var(--ink-secondary)] sm:text-base">
-            ECE undergraduate architecting connected pipelines from ATmega328P &amp; ESP32-S3 firmware to AWS cloud backhaul and lightweight TinyML anomaly detection—documenting bench-tested prototypes strictly apart from simulations.
+          <p class="max-w-[62ch] text-base leading-relaxed text-[var(--ink-secondary)]">
+            ECE undergraduate architecting connected pipelines from ATmega328P and ESP32-S3 registers to AWS cloud infrastructure and TinyML anomaly models, documenting bench hardware strictly apart from software simulations.
           </p>
 
-          <!-- Scannable Proof Rail -->
+          <!-- Calibrated factual proof strip (readable >= 12px UI text) -->
           <div class="grid max-w-xl grid-cols-3 divide-x divide-[var(--border-subtle)] border-y border-[var(--border-subtle)] py-3.5">
             <div class="pr-3">
-              <p class="font-mono text-lg font-bold tabular-nums text-[var(--ink-primary)] sm:text-xl">4 AWS</p>
-              <p class="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">Global Certs</p>
+              <p class="font-mono text-base font-bold tabular-nums text-[var(--ink-primary)] sm:text-lg">4 AWS</p>
+              <p class="mt-0.5 font-mono text-xs uppercase tracking-wider text-[var(--ink-muted)]">Global Certs</p>
             </div>
             <div class="px-3">
-              <p class="font-mono text-lg font-bold tabular-nums text-[var(--status-verified-ink)] sm:text-xl">Stage 4</p>
-              <p class="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">Bench Hardware</p>
+              <p class="font-mono text-base font-bold tabular-nums text-[var(--status-verified-ink)] sm:text-lg">Stage 4</p>
+              <p class="mt-0.5 font-mono text-xs uppercase tracking-wider text-[var(--ink-muted)]">Bench Hardware</p>
             </div>
             <div class="pl-3">
-              <p class="font-mono text-lg font-bold tabular-nums text-[var(--blue-accent)] sm:text-xl">4 Builds</p>
-              <p class="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">Full Case Studies</p>
+              <p class="font-mono text-base font-bold tabular-nums text-[var(--blue-accent)] sm:text-lg">4 Builds</p>
+              <p class="mt-0.5 font-mono text-xs uppercase tracking-wider text-[var(--ink-muted)]">Case Studies</p>
             </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-3 pt-1">
-            <ButtonLink href="/projects" variant="primary" cursorLabel="Work">
+            <ButtonLink href="#projects" variant="primary" cursorLabel="Projects">
               Explore Projects
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </ButtonLink>
@@ -70,21 +126,28 @@ import { ArrowRight, Award, Download, ExternalLink, GraduationCap } from 'lucide
               download={RESUME_DOCUMENT.filename}
               variant="secondary"
               cursorLabel="PDF"
-              ariaLabel={`Download Resume (${RESUME_DOCUMENT.filename})`}
             >
               <Download className="h-4 w-4 text-[var(--blue-accent)]" aria-hidden="true" />
               Download Resume
             </ButtonLink>
-            <ButtonLink href="/about" variant="ghost" cursorLabel="Profile">
-              About &amp; Background
-            </ButtonLink>
-            <a
-              href="#contact"
-              data-magnetic
-              data-cursor-label="Email"
-              class="inline-flex items-center px-3 py-2.5 text-sm font-semibold text-[var(--copper-ink)] underline underline-offset-4 transition-colors hover:text-[var(--ink-primary)]"
+            <button
+              type="button"
+              data-view-pdf
+              data-pdf-url={RESUME_DOCUMENT.href}
+              data-pdf-title={RESUME_DOCUMENT.title}
+              data-pdf-issuer={`${SITE_META.displayName} - ${RESUME_DOCUMENT.subtitle}`}
+              data-cursor-label="View"
+              class="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--blue-accent)] hover:text-[var(--blue-accent)]"
             >
-              Get in Touch
+              <Eye className="h-4 w-4 text-[var(--blue-accent)]" aria-hidden="true" />
+              View Resume Online
+            </button>
+            <a
+              href="#about"
+              data-magnetic
+              class="px-2 py-2 text-sm font-semibold text-[var(--blue-accent)] underline underline-offset-4 hover:text-[var(--blue-accent-hover)]"
+            >
+              About
             </a>
           </div>
         </div>
@@ -96,244 +159,171 @@ import { ArrowRight, Award, Download, ExternalLink, GraduationCap } from 'lucide
     </Container>
   </section>
 
-  <!-- 02 · Verified Cloud & Systems Ledger -->
-  <section
-    aria-labelledby="snapshot-heading"
-    data-reveal
-    class="border-b border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] py-16 sm:py-20"
-  >
+  <!-- 2. ABOUT & CONNECTED ENGINEERING DIRECTION -->
+  <section id="about" aria-labelledby="about-heading" class="py-16 sm:py-20">
     <Container>
       <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-        <div class="space-y-6 lg:col-span-5">
+        <div class="space-y-5 lg:col-span-7">
           <SectionHeading
-            id="snapshot-heading"
-            eyebrow="Professional Snapshot"
-            title="Verified Cloud & Systems Foundation"
-            lead="Undergraduate ECE training backed by four active AWS Global Certifications earned in August 2026 and strict separation between bench tests and simulations."
+            id="about-heading"
+            title={ABOUT_NARRATIVE.headline}
+            lead="Electronics and Communication Engineering undergraduate, expected May 2028."
           />
 
-          <dl class="grid grid-cols-2 gap-6 border-t border-[var(--border-subtle)] pt-5">
-            <div>
-              <dt class="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">AWS Global</dt>
-              <dd class="mt-1 font-mono text-2xl font-bold tabular-nums text-[var(--ink-primary)]">4 Active</dd>
-              <dd class="mt-0.5 text-xs text-[var(--ink-secondary)]">Foundational &amp; Associate</dd>
-            </div>
-            <div>
-              <dt class="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">Verified Builds</dt>
-              <dd class="mt-1 font-mono text-2xl font-bold tabular-nums text-[var(--ink-primary)]">4 Systems</dd>
-              <dd class="mt-0.5 text-xs text-[var(--ink-secondary)]">MCU · Cloud · Edge · Sim</dd>
-            </div>
-          </dl>
-
-          <div>
-            <a
-              href="/credentials"
-              data-magnetic
-              data-cursor-label="13 PDFs"
-              class="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--blue-accent)] hover:underline"
-            >
-              Inspect all 13 verified credentials
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-
-        <div class="lg:col-span-7">
-          <div class="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--navy-surface-soft)] bg-[var(--navy-surface)] p-6 text-[var(--ink-on-navy)] shadow-[var(--shadow-md)] sm:p-7">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-4">
-              <div class="flex items-center gap-2">
-                <Award className="h-4 w-4 text-[var(--copper-on-navy)]" aria-hidden="true" />
-                <span class="font-mono text-xs font-semibold uppercase tracking-[var(--tracking-wide)] text-[var(--ice-surface)]">
-                  Amazon Web Services · August 2026
-                </span>
-              </div>
-              <span class="font-mono text-[11px] text-[var(--copper-on-navy)]">Credly Verified</span>
-            </div>
-
-            <ul class="mt-2 divide-y divide-white/10">
-              {AWS_CERTIFICATIONS.map((cert, i) => (
-                <li class="flex flex-wrap items-center justify-between gap-3 py-3.5 first:pt-2 last:pb-1">
-                  <div class="flex items-baseline gap-3">
-                    <span class="font-mono text-[11px] font-semibold text-[var(--copper-on-navy)]">
-                      0{i + 1}
-                    </span>
-                    <div>
-                      <p class="text-sm font-semibold text-[var(--ink-on-navy)]">{cert.title}</p>
-                      <p class="mt-0.5 font-mono text-[11px] text-[var(--ice-surface)]/80">
-                        {cert.issuer} · {cert.date}
-                      </p>
-                    </div>
-                  </div>
-                  {cert.verificationUrl && (
-                    <a
-                      href={cert.verificationUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-cursor-label="Credly"
-                      class="inline-flex shrink-0 items-center gap-1 rounded-[var(--radius-xs)] border border-white/25 px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--ink-on-navy)] transition-colors hover:border-[var(--copper-on-navy)] hover:bg-white/10"
-                    >
-                      Verify
-                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                    </a>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
-    </Container>
-  </section>
-
-  <!-- 03 · Technical Direction Architectural Matrix (De-boxed Hairline Rows) -->
-  <section aria-labelledby="direction-heading" data-reveal class="py-16 sm:py-24">
-    <Container>
-      <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
-        <div class="space-y-4 lg:col-span-4">
-          <SectionHeading
-            id="direction-heading"
-            eyebrow="Technical Direction"
-            title="One Connected Systems Stack"
-            lead="Embedded Systems, Cloud Computing & IoT, and Edge AI / TinyML are developed as interconnected layers rather than isolated tracks."
-          />
-          <p class="text-xs leading-relaxed text-[var(--ink-muted)]">
-            Each layer distinguishes current practiced stack items from capabilities actively being explored.
-          </p>
-          <div class="pt-2">
-            <a
-              href="/about"
-              data-magnetic
-              class="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--blue-accent)] hover:underline"
-            >
-              Read full engineering background
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-
-        <div class="lg:col-span-8">
-          <div class="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
-            {TECHNICAL_CAPABILITIES.map((area, idx) => (
-              <div class="surface-lift-trigger py-6 first:pt-5 last:pb-5">
-                <div class="surface-lift-inner grid gap-5 md:grid-cols-12 md:items-start">
-                  <div class="space-y-2 md:col-span-5">
-                    <p class="font-mono text-[11px] font-semibold uppercase tracking-[var(--tracking-wide)] text-[var(--copper-ink)]">
-                      Layer 0{idx + 1}
-                    </p>
-                    <h3 class="text-xl font-bold text-[var(--ink-primary)]">{area.domain}</h3>
-                    <p class="text-xs leading-relaxed text-[var(--ink-secondary)]">{area.summary}</p>
-                  </div>
-
-                  <div class="space-y-4 border-t border-[var(--border-subtle)] pt-4 md:col-span-7 md:border-l md:border-t-0 md:pl-6 md:pt-0">
-                    <div>
-                      <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-primary)]">
-                        Demonstrated Capabilities
-                      </p>
-                      <div class="mt-2 flex flex-wrap gap-1.5">
-                        {area.currentCapabilities.map((item) => (
-                          <span class="rounded-[var(--radius-xs)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-2.5 py-1 font-mono text-[11px] text-[var(--ink-primary)]">
-                            {item}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div>
-                      <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--copper-ink)]">
-                        Currently Exploring
-                      </p>
-                      <p class="mt-1 text-xs text-[var(--ink-secondary)]">{area.exploring.join(' · ')}</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+          <div class="space-y-3.5 max-w-[65ch] text-base leading-relaxed text-[var(--ink-secondary)]">
+            {ABOUT_NARRATIVE.paragraphs.map((paragraph) => (
+              <p>{paragraph}</p>
             ))}
           </div>
+
+          <div class="space-y-2.5 pt-2">
+            <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+              Spoken Languages &amp; Verified Profiles
+            </p>
+            <div class="flex flex-wrap gap-2">
+              {ABOUT_NARRATIVE.languages.map((lang) => (
+                <Tag>{lang}</Tag>
+              ))}
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2">
+              {activeProfiles.map((profile) => (
+                <a
+                  href={profile.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-magnetic
+                  data-cursor-label="External"
+                  class="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--blue-accent)] hover:text-[var(--blue-accent)]"
+                >
+                  <span>{profile.label}</span>
+                  <ExternalLink className="h-3 w-3 text-[var(--ink-muted)]" aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-5 lg:col-span-5">
+          <AboutDomainArchitecture />
+          <div class="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] p-4">
+            <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--copper-ink)]">
+              Engineering Boundary Standard
+            </p>
+            <p class="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+              Physical breadboard prototypes, deterministic software simulations, and coursework are tagged distinctly so hardware integration maturity is never overstated.
+            </p>
+          </div>
         </div>
       </div>
     </Container>
   </section>
 
-  <!-- 04 · Featured Projects Exhibition Grid (Single-Border Exhibition Plates) -->
-  <section aria-labelledby="projects-heading" data-reveal class="border-y border-[var(--border-subtle)] bg-[var(--bg-surface)] py-16 sm:py-24">
+  <!-- 3. ENGINEERING DIRECTION / TECHNICAL CAPABILITIES -->
+  <section
+    id="capabilities"
+    aria-labelledby="capabilities-heading"
+    class="border-y border-[var(--border-subtle)] bg-[var(--bg-surface)] py-16 sm:py-20"
+  >
     <Container>
-      <div class="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div class="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <SectionHeading
-          id="projects-heading"
-          eyebrow="Featured Projects"
-          title="Shortlisted Systems & Demonstrators"
-          lead="Four engineering builds spanning bench-tested ATmega328P hardware, ESP32-S3 IoT firmware, thermal-runaway simulation, and browser peripheral labs."
+          id="capabilities-heading"
+          title="Technical Capabilities Matrix"
+          lead="Organized strictly by evidence basis - connecting firmware, cloud architecture, and signal intelligence."
         />
-        <a
-          href="/projects"
-          data-magnetic
-          class="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[var(--blue-accent)] hover:underline"
-        >
-          All 4 case studies
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </a>
+
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter capability evidence">
+          <button
+            type="button"
+            data-cap-filter="all"
+            aria-pressed="true"
+            class="rounded-[var(--radius-sm)] border border-[var(--navy-surface)] bg-[var(--navy-surface)] px-3.5 py-2 font-mono text-xs font-semibold text-[var(--ink-on-navy)]"
+          >
+            All Views
+          </button>
+          <button
+            type="button"
+            data-cap-filter="projects"
+            aria-pressed="false"
+            class="rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-3.5 py-2 font-mono text-xs font-semibold text-[var(--ink-secondary)] hover:border-[var(--blue-accent)] hover:text-[var(--ink-primary)]"
+          >
+            Project-Backed
+          </button>
+          <button
+            type="button"
+            data-cap-filter="credentials"
+            aria-pressed="false"
+            class="rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-3.5 py-2 font-mono text-xs font-semibold text-[var(--ink-secondary)] hover:border-[var(--blue-accent)] hover:text-[var(--ink-primary)]"
+          >
+            Certs &amp; Coursework
+          </button>
+        </div>
       </div>
 
-      <div class="grid gap-[1px] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--border-subtle)] md:grid-cols-2">
-        {PROJECTS.map((project, index) => (
-          <article class="surface-lift-trigger flex flex-col justify-between bg-[var(--bg-surface-elevated)] p-6 transition-colors hover:bg-[var(--bg-canvas)] sm:p-8">
-            <div class="surface-lift-inner space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]">
+        {TECHNICAL_CAPABILITIES.map((group) => (
+          <article id={group.id} class="p-6 sm:p-7">
+            <div class="grid gap-6 lg:grid-cols-12">
+              <div class="space-y-3 lg:col-span-4">
                 <span class="font-mono text-xs font-semibold text-[var(--copper-ink)]">
-                  0{index + 1} · {project.category}
+                  Layer {group.number}
                 </span>
-                <Badge tone={project.maturityBadgeType === 'bench-tested' ? 'verified' : 'simulated'}>
-                  {project.maturityStage}
-                </Badge>
+                <h3 class="text-xl font-bold tracking-tight text-[var(--ink-primary)]">{group.domain}</h3>
+                <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">{group.summary}</p>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  {group.currentCapabilities.map((item) => (
+                    <Tag>{item}</Tag>
+                  ))}
+                </div>
               </div>
 
-              <div>
-                <h3 class="text-xl font-bold text-[var(--ink-primary)] sm:text-2xl">
-                  <a href={`/projects/${project.slug}`} data-cursor-label="Case Study" class="hover:text-[var(--blue-accent)]">
-                    {project.title}
-                  </a>
-                </h3>
-                <p class="mt-1 text-sm font-medium text-[var(--ink-secondary)]">{project.tagline}</p>
-              </div>
+              <div class="grid gap-6 sm:grid-cols-2 lg:col-span-8">
+                <div data-cap-block="projects" class="space-y-2.5">
+                  <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--blue-accent)]">
+                    Applied in Case Studies
+                  </p>
+                  <ul class="space-y-2">
+                    {group.projectApplications.map((proj) => (
+                      <li class="rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
+                        <a
+                          href={proj.href}
+                          data-cursor-label="Case Study"
+                          class="text-sm font-semibold text-[var(--ink-primary)] hover:text-[var(--blue-accent)] hover:underline"
+                        >
+                          {proj.title}
+                        </a>
+                        <p class="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">{proj.usageNote}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-              <p class="text-sm leading-relaxed text-[var(--ink-muted)]">{project.objective}</p>
-
-              <div class="border-t border-[var(--border-subtle)] pt-3">
-                <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
-                  System Pipeline
-                </p>
-                <p class="mt-1 font-mono text-[11px] leading-relaxed text-[var(--ink-primary)]">
-                  {project.diagramNodes.map((n) => n.label).join(' → ')}
-                </p>
-              </div>
-            </div>
-
-            <div class="mt-6 space-y-4 border-t border-[var(--border-subtle)] pt-4">
-              <div class="flex flex-wrap gap-1.5">
-                {project.technologies.slice(0, 4).map((tech) => (
-                  <span class="rounded-[var(--radius-xs)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink-secondary)]">
-                    {tech}
-                  </span>
-                ))}
-              </div>
-              <div class="flex items-center justify-between text-xs font-semibold">
-                <a
-                  href={`/projects/${project.slug}`}
-                  data-cursor-label="Case Study"
-                  class="inline-flex items-center gap-1.5 text-[var(--navy-surface)] hover:text-[var(--blue-accent)]"
-                >
-                  Architecture &amp; Evidence
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-                <a
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1 text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
-                >
-                  GitHub
-                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                </a>
+                <div data-cap-block="credentials" class="space-y-2.5">
+                  <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+                    Credentials, Lab Practice &amp; Next Focus
+                  </p>
+                  <ul class="space-y-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                    {group.courseworkAndCredentials.map((cred) => (
+                      <li class="flex items-start gap-2">
+                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--status-verified-ink)]" aria-hidden="true" />
+                        <span>{cred}</span>
+                      </li>
+                    ))}
+                    {group.foundationalPractice.map((practiceItem) => (
+                      <li class="flex items-start gap-2 text-[var(--ink-muted)]">
+                        <span class="font-mono font-bold text-[var(--copper-ink)]" aria-hidden="true">-</span>
+                        <span>{practiceItem}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div class="flex flex-wrap gap-1.5 pt-1">
+                    {group.exploring.map((nextItem) => (
+                      <span class="rounded-[var(--radius-xs)] bg-[var(--ice-surface)] px-2.5 py-1 font-mono text-xs text-[var(--blue-ink)]">
+                        Next: {nextItem}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
           </article>
@@ -342,95 +332,653 @@ import { ArrowRight, Award, Download, ExternalLink, GraduationCap } from 'lucide
     </Container>
   </section>
 
-  <!-- 05 · Academic & Verified Milestones -->
-  <section aria-labelledby="education-achievements-heading" data-reveal class="py-16 sm:py-24">
+  <!-- 4. PROJECTS & CASE STUDY SHOWCASE -->
+  <section id="projects" aria-labelledby="projects-heading" class="py-16 sm:py-20">
     <Container>
-      <div class="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div class="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <SectionHeading
-          id="education-achievements-heading"
-          eyebrow="Academic & Verified Milestones"
-          title="Education, Internship & Recognition"
+          id="projects-heading"
+          title="Shortlisted Systems & Case Studies"
+          lead="Hardware bench verification distinguished cleanly from software prototypes - open any standalone case study for architecture diagrams and test matrices."
         />
-        <a
-          href="/credentials"
-          data-magnetic
-          class="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[var(--blue-accent)] hover:underline"
-        >
-          View all credentials
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </a>
+
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by verification maturity">
+          <button
+            type="button"
+            data-project-filter="all"
+            aria-pressed="true"
+            class="rounded-[var(--radius-sm)] border border-[var(--navy-surface)] bg-[var(--navy-surface)] px-3.5 py-2 font-mono text-xs font-semibold text-[var(--ink-on-navy)]"
+          >
+            All Systems ({PROJECTS.length})
+          </button>
+          <button
+            type="button"
+            data-project-filter="bench-tested"
+            aria-pressed="false"
+            class="rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-3.5 py-2 font-mono text-xs font-semibold text-[var(--ink-secondary)] hover:border-[var(--blue-accent)] hover:text-[var(--ink-primary)]"
+          >
+            Bench Tested ({benchTestedCount})
+          </button>
+          <button
+            type="button"
+            data-project-filter="software-tested"
+            aria-pressed="false"
+            class="rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-3.5 py-2 font-mono text-xs font-semibold text-[var(--ink-secondary)] hover:border-[var(--blue-accent)] hover:text-[var(--ink-primary)]"
+          >
+            Software &amp; Sim ({simCount})
+          </button>
+        </div>
       </div>
 
-      <div class="grid gap-8 lg:grid-cols-12">
-        <div class="flex flex-col justify-between rounded-[var(--radius-lg)] border border-[var(--ice-border)] bg-[var(--ice-surface)]/55 p-6 lg:col-span-5 sm:p-8">
-          <div>
-            <div class="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[var(--tracking-wide)] text-[var(--blue-accent)]">
-              <GraduationCap className="h-4 w-4" aria-hidden="true" />
-              <span>Academic Foundation</span>
-            </div>
-            <h3 class="mt-4 text-xl font-bold text-[var(--ink-primary)] sm:text-2xl">
-              {EDUCATION.degree} in {EDUCATION.branch}
-            </h3>
-            <p class="mt-2 text-sm font-semibold text-[var(--ink-secondary)]">
-              {EDUCATION.institution}, Chennai, Tamil Nadu
-            </p>
-            <p class="mt-3 font-mono text-xs font-semibold text-[var(--copper-ink)]">
-              Expected {EDUCATION.expectedGraduation}
-            </p>
-          </div>
+      <div class="grid gap-6 md:grid-cols-2">
+        {featuredMeta.map((proj) => (
+          <article
+            data-project-card
+            data-maturity={proj.maturityBadgeType}
+            class="surface-lift-trigger flex flex-col justify-between"
+          >
+            <div class="surface-lift-inner flex h-full flex-col justify-between rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] p-6 shadow-[var(--shadow-xs)] hover:border-[var(--blue-accent)]/60 hover:shadow-[var(--shadow-md)]">
+              <div class="space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-xs font-bold text-[var(--copper-ink)]">
+                    {proj.number} - {proj.category}
+                  </span>
+                  <Badge tone={proj.maturityBadgeType === 'bench-tested' ? 'verified' : 'simulated'}>
+                    {proj.maturityStage}
+                  </Badge>
+                </div>
 
-          <div class="mt-8 border-t border-[var(--ice-border)] pt-4">
-            <a
-              href="/about"
-              data-magnetic
-              class="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--blue-accent)] hover:underline"
-            >
-              View schooling &amp; profile details
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-          </div>
-        </div>
+                {proj.previewImage ? (
+                  <a
+                    href={`/projects/${proj.slug}`}
+                    class="block overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-surface)]"
+                  >
+                    <img
+                      src={proj.previewImage.src}
+                      alt={proj.previewImage.alt}
+                      loading="lazy"
+                      class="aspect-[16/9] w-full object-cover transition-transform duration-300 hover:scale-[1.02]"
+                    />
+                  </a>
+                ) : (
+                  <a
+                    href={`/projects/${proj.slug}`}
+                    class="flex aspect-[16/9] flex-col justify-between overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--navy-surface)] p-5 text-[var(--ink-on-navy)] transition-colors hover:border-[var(--blue-accent)]"
+                  >
+                    <div class="flex items-center justify-between gap-2 font-mono text-xs text-[var(--copper-on-navy)]">
+                      <span>CASE STUDY {proj.number}</span>
+                      <span>ARCHITECTURE SUMMARY</span>
+                    </div>
+                    <p class="font-mono text-xs leading-relaxed text-[var(--ice-surface)]">
+                      {proj.slug === 'sih26025'
+                        ? 'ESP32-S3 + FreeRTOS -> SX1262 LoRa -> Next.js Zod API -> Supabase RLS -> 5-Tier Risk Matrix'
+                        : '16-Cell Li-ion Engine -> Thermal dT/dt + EIS Nyquist + Acoustic RMS + H2 VOC -> Severity UI'}
+                    </p>
+                  </a>
+                )}
 
-        <div class="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)] lg:col-span-7">
-          <div class="py-5 first:pt-2">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <Badge tone="simulated">Internship · TANCAM</Badge>
-              <span class="font-mono text-xs text-[var(--ink-muted)]">May 2026 – Jun 2026</span>
-            </div>
-            <h3 class="mt-2.5 text-lg font-bold text-[var(--ink-primary)]">
-              {INTERNSHIP.role}
-            </h3>
-            <p class="mt-1 text-sm font-medium text-[var(--ink-secondary)]">
-              {INTERNSHIP.organisation}
-            </p>
-            <p class="mt-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">
-              {INTERNSHIP.teamContext} on {INTERNSHIP.teamProject}.
-            </p>
-          </div>
+                <div class="space-y-2">
+                  <h3 class="text-2xl font-bold tracking-tight text-[var(--ink-primary)]">
+                    <a
+                      href={`/projects/${proj.slug}`}
+                      data-cursor-label="Open Case Study"
+                      class="hover:text-[var(--blue-accent)] hover:underline"
+                    >
+                      {proj.title}
+                    </a>
+                  </h3>
+                  <p class="text-xs font-mono text-[var(--ink-muted)]">{proj.tagline}</p>
+                  <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">{proj.objective}</p>
+                </div>
 
-          <div class="grid gap-6 py-5 sm:grid-cols-2">
-            <div>
-              <Badge tone="accent">Winner · Mar 2026</Badge>
-              <h3 class="mt-2.5 text-base font-bold text-[var(--ink-primary)]">
-                Winner, AI Jailbreak — TECHNOZAREE&apos;26 National Level Symposium
-              </h3>
-              <p class="mt-1 text-xs text-[var(--ink-secondary)]">
-                SRMIST Vadapalani, Chennai
-              </p>
-            </div>
+                <dl class="grid grid-cols-2 gap-3 border-y border-[var(--border-subtle)] py-3 text-xs">
+                  {proj.metrics.map((m) => (
+                    <div>
+                      <dt class="font-mono text-xs text-[var(--ink-muted)]">{m.label}</dt>
+                      <dd class="mt-0.5 font-mono font-bold text-[var(--ink-primary)]">{m.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
 
-            <div>
-              <Badge tone="accent">Runner-up · Oct 2026</Badge>
-              <h3 class="mt-2.5 text-base font-bold text-[var(--ink-primary)]">
-                Runner-up, BIS World Standards Day 2026 — Project: QUARTZSENTRY
-              </h3>
-              <p class="mt-1 text-xs text-[var(--ink-secondary)]">
-                Bureau of Indian Standards (BIS)
-              </p>
+              <div class="mt-5 space-y-4">
+                <div class="flex flex-wrap gap-1.5">
+                  {proj.technologies.slice(0, 4).map((tech) => (
+                    <Tag>{tech}</Tag>
+                  ))}
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-4">
+                  <a
+                    href={`/projects/${proj.slug}`}
+                    data-magnetic
+                    data-cursor-label="Read Case Study"
+                    class="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--blue-accent)] hover:underline"
+                  >
+                    Read Full Case Study
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                  <div class="flex items-center gap-3 font-mono text-xs text-[var(--ink-muted)]">
+                    <a
+                      href={proj.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1 hover:text-[var(--ink-primary)] hover:underline"
+                    >
+                      GitHub
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                    {proj.demoUrl && (
+                      <a
+                        href={proj.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1 hover:text-[var(--ink-primary)] hover:underline"
+                      >
+                        Live Demo
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
+          </article>
+        ))}
       </div>
     </Container>
   </section>
+
+  <!-- 5. EDUCATION & PRACTICAL EXPERIENCE -->
+  <section
+    id="education"
+    aria-labelledby="education-heading"
+    class="border-y border-[var(--border-subtle)] bg-[var(--bg-surface)] py-16 sm:py-20"
+  >
+    <Container>
+      <div class="mb-8">
+        <SectionHeading
+          id="education-heading"
+          title="Education & Practical Experience"
+          lead="Academic ECE progression paired with industry-aligned engineering practice."
+        />
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-12">
+        <article class="flex flex-col justify-between rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] p-6 lg:col-span-6">
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[var(--blue-accent)]">
+                <GraduationCap className="h-4 w-4" aria-hidden="true" />
+                {EDUCATION.statusNote}
+              </span>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-bold text-[var(--ink-primary)]">
+                {EDUCATION.degree} in {EDUCATION.branch}
+              </h3>
+              <p class="mt-1 text-sm font-medium text-[var(--ink-secondary)]">
+                {EDUCATION.institution} - {EDUCATION.location}
+              </p>
+            </div>
+
+            <div class="space-y-2">
+              <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+                Relevant ECE Coursework
+              </p>
+              <div class="flex flex-wrap gap-1.5">
+                {EDUCATION.coursework.map((course) => (
+                  <Tag>{course}</Tag>
+                ))}
+              </div>
+            </div>
+
+            <div class="space-y-2 border-t border-[var(--border-subtle)] pt-3">
+              {TECHNICAL_PROGRAMS.map((prog) => (
+                <div class="text-xs leading-relaxed text-[var(--ink-secondary)]">
+                  <span class="font-semibold text-[var(--ink-primary)]">{prog.title}</span>
+                  <span class="font-mono text-[var(--ink-muted)]"> ({prog.date})</span>
+                  <span> - {prog.detail}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="mt-5 border-t border-[var(--border-subtle)] pt-3 text-xs text-[var(--ink-muted)]">
+            Schooling: {EDUCATION.schooling.institution} ({EDUCATION.schooling.years}) - {EDUCATION.schooling.details}
+          </div>
+        </article>
+
+        <article class="flex flex-col justify-between rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] p-6 lg:col-span-6">
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-xs font-semibold text-[var(--copper-ink)]">Practical Experience</span>
+              <span class="font-mono text-xs text-[var(--ink-muted)]">{INTERNSHIP.dates}</span>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-bold text-[var(--ink-primary)]">{INTERNSHIP.organisation}</h3>
+              <p class="mt-1 text-sm font-medium text-[var(--ink-secondary)]">{INTERNSHIP.role}</p>
+            </div>
+
+            <div class="rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+              <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+                {INTERNSHIP.teamContext}
+              </p>
+              <p class="mt-1 text-sm font-medium text-[var(--ink-primary)]">{INTERNSHIP.teamProject}</p>
+            </div>
+
+            <ul class="space-y-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
+              {INTERNSHIP.verifiedContributions.map((item) => (
+                <li class="flex items-start gap-2">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--blue-accent)]" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3">
+            <span class="text-xs text-[var(--ink-muted)]">{INTERNSHIP.location}</span>
+            <a
+              href="#tancam-feature"
+              class="inline-flex items-center gap-1 font-mono text-xs font-semibold text-[var(--blue-accent)] hover:underline"
+            >
+              Inspect TANCAM Certificate
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </div>
+        </article>
+      </div>
+    </Container>
+  </section>
+
+  <!-- 6. CREDENTIALS, RESUME/CV DOCUMENTS & VERIFIED ACHIEVEMENTS -->
+  <section id="credentials" aria-labelledby="credentials-heading" class="py-16 sm:py-20">
+    <Container class="space-y-16">
+      <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <SectionHeading
+          id="credentials-heading"
+          title="Credentials, Recognitions & Documents"
+          lead="Unmodified Resume and Curriculum Vitae support online viewing and PDF downloads; all 13 verified certificates open directly in the accessible PDF viewer."
+        />
+
+        <div class="flex flex-wrap gap-2 font-mono text-xs">
+          <a href="#professional-documents" class="rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-3 py-1.5 hover:border-[var(--blue-accent)]">
+            00 Documents (2)
+          </a>
+          <a href="#aws-window" class="rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-3 py-1.5 hover:border-[var(--blue-accent)]">
+            01 AWS Global (4)
+          </a>
+          <a href="#nptel-diagonal" class="rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-3 py-1.5 hover:border-[var(--blue-accent)]">
+            02 NPTEL (2)
+          </a>
+          <a href="#tancam-feature" class="rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-3 py-1.5 hover:border-[var(--blue-accent)]">
+            03 TANCAM (1)
+          </a>
+          <a href="#recognitions-carousel" class="rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-3 py-1.5 hover:border-[var(--blue-accent)]">
+            04 Recognitions (6)
+          </a>
+        </div>
+      </div>
+
+      <!-- 00. Resume & Curriculum Vitae -->
+      <div id="professional-documents" aria-labelledby="documents-heading" class="space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
+          <div>
+            <h3 id="documents-heading" class="text-xl font-bold text-[var(--ink-primary)] sm:text-2xl">
+              00 - Professional Documents (Resume &amp; CV)
+            </h3>
+            <p class="mt-1 text-sm text-[var(--ink-secondary)]">
+              View online directly inside the document reader or download the original unmodified PDF files.
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1 font-mono text-xs font-medium text-[var(--ink-secondary)]">
+            <FileText className="h-3.5 w-3.5 text-[var(--blue-accent)]" aria-hidden="true" />
+            2 Original PDFs
+          </span>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-2">
+          {PROFESSIONAL_DOCUMENTS.map((doc, idx) => (
+            <CertificateFrame tone="elevated" class="flex flex-col justify-between gap-5">
+              <div class="space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--copper-ink)]">
+                    0{idx + 1} - {doc.subtitle}
+                  </span>
+                  <span class="inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--ice-border)] bg-[var(--ice-surface)] px-2.5 py-0.5 font-mono text-xs font-semibold text-[var(--blue-ink)]">
+                    <FileText className="h-3 w-3" aria-hidden="true" />
+                    {doc.format}
+                  </span>
+                </div>
+
+                <div>
+                  <h4 class="text-xl font-bold text-[var(--ink-primary)]">{doc.title}</h4>
+                  <p class="mt-0.5 font-mono text-xs text-[var(--ink-muted)]">{doc.filename}</p>
+                </div>
+
+                <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">{doc.description}</p>
+              </div>
+
+              <div class="space-y-4">
+                <dl class="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-3 text-xs">
+                  <div>
+                    <dt class="sr-only">Document summary</dt>
+                    <dd class="font-mono font-medium text-[var(--ink-secondary)]">{doc.sizeLabel}</dd>
+                  </div>
+                  <div>
+                    <dt class="sr-only">Integrity verification</dt>
+                    <dd class="font-mono text-[var(--ink-muted)]">Original unmodified PDF</dd>
+                  </div>
+                </dl>
+
+                <div class="flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    data-view-pdf
+                    data-pdf-url={doc.href}
+                    data-pdf-title={doc.title}
+                    data-pdf-issuer={`${SITE_META.displayName} - ${doc.filename}`}
+                    data-cursor-label="View PDF"
+                    class="inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--blue-accent)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs font-semibold text-[var(--blue-accent)] transition-colors hover:bg-[var(--ice-surface)]"
+                  >
+                    <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                    View Online
+                  </button>
+                  <a
+                    href={doc.href}
+                    download={doc.filename}
+                    data-magnetic
+                    data-cursor-label="Download"
+                    aria-label={`${doc.ctaLabel} (${doc.filename})`}
+                    class="inline-flex items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--navy-surface)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-on-navy)] transition-colors hover:bg-[var(--blue-accent)]"
+                  >
+                    <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                    {doc.ctaLabel}
+                  </a>
+                </div>
+              </div>
+            </CertificateFrame>
+          ))}
+        </div>
+      </div>
+
+      <!-- 01. AWS Global Certifications (Four-Pane Architectural Window Frame) -->
+      <div id="aws-window" aria-labelledby="aws-heading" class="space-y-6">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h3 id="aws-heading" class="text-xl font-bold text-[var(--ink-primary)] sm:text-2xl">
+              01 - Amazon Web Services Global Certifications
+            </h3>
+            <p class="mt-1 text-sm text-[var(--ink-secondary)]">
+              Four active AWS Global Certifications earned in August 2026 across Foundational and Associate tracks - kept cleanly distinct from digital badge collections.
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-[var(--ice-border)] bg-[var(--ice-surface)] px-3 py-1 font-mono text-xs font-semibold text-[var(--blue-ink)]">
+            <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+            4 Active Certifications
+          </span>
+        </div>
+
+        <div class="rounded-[var(--radius-lg)] border-2 border-[var(--navy-surface)] bg-[var(--navy-surface)] p-4 shadow-[var(--shadow-md)] sm:p-6">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-3 font-mono text-xs text-[var(--ice-surface)]">
+            <span class="flex items-center gap-2 font-semibold uppercase tracking-wider">
+              <Award className="h-4 w-4 text-[var(--copper-on-navy)]" aria-hidden="true" />
+              Amazon Web Services - August 2026
+            </span>
+            <span class="text-[var(--copper-on-navy)]">Valid Aug 2026 - Aug 2029</span>
+          </div>
+
+          <div class="grid gap-4 md:grid-cols-2">
+            {AWS_CERTIFICATIONS.map((cert, index) => (
+              <CertificateFrame tone="elevated" class="flex flex-col justify-between gap-4">
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-xs font-semibold text-[var(--copper-ink)]">
+                      0{index + 1} - {cert.distinction}
+                    </span>
+                    <Badge tone="verified">Active 2026-2029</Badge>
+                  </div>
+
+                  {cert.previewImageUrl && (
+                    <button
+                      type="button"
+                      data-view-pdf
+                      data-pdf-url={cert.pdfUrl}
+                      data-pdf-title={cert.title}
+                      data-pdf-issuer={cert.issuer}
+                      data-verify-url={cert.verificationUrl}
+                      data-secondary-url={cert.secondaryVerificationUrl}
+                      data-secondary-label={cert.secondaryVerificationLabel}
+                      data-cursor-label="Inspect PDF"
+                      class="group block w-full overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[#1B2534] text-left transition hover:border-[var(--blue-accent)]"
+                    >
+                      <img
+                        src={cert.previewImageUrl}
+                        alt={`${cert.title} certificate preview`}
+                        loading="lazy"
+                        class="aspect-[1100/852] w-full object-contain transition-transform duration-300 group-hover:scale-[1.015]"
+                      />
+                    </button>
+                  )}
+
+                  <h4 class="text-lg font-bold text-[var(--ink-primary)]">{cert.title}</h4>
+                  <p class="text-xs leading-relaxed text-[var(--ink-secondary)]">{cert.note}</p>
+                </div>
+
+                <div class="space-y-4">
+                  <CredentialMetadata
+                    issuer={cert.issuer}
+                    date={cert.date}
+                    expiryDate={cert.expiryDate}
+                    credentialId={cert.credentialId}
+                  />
+                  <div class="border-t border-[var(--border-subtle)] pt-3">
+                    <VerificationLinks credential={cert} />
+                  </div>
+                </div>
+              </CertificateFrame>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- 02. NPTEL Elite Credentials (Opposing Diagonal Composition) -->
+      <div id="nptel-diagonal" aria-labelledby="nptel-heading" class="space-y-6">
+        <div>
+          <h3 id="nptel-heading" class="text-xl font-bold text-[var(--ink-primary)] sm:text-2xl">
+            02 - NPTEL / SWAYAM Technical Coursework
+          </h3>
+          <p class="mt-1 text-sm text-[var(--ink-secondary)]">
+            Proctored university certifications from IIT Kharagpur and IIT Madras with decoded QR verification URLs.
+          </p>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-12">
+          {NPTEL_CREDENTIALS[0] && (
+            <div class="lg:col-span-6">
+              <CertificateFrame tone="elevated" class="flex h-full flex-col justify-between gap-4 border-[var(--ice-border)]">
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <Badge tone="verified">{NPTEL_CREDENTIALS[0].distinction}</Badge>
+                    <span class="font-mono text-xs font-bold text-[var(--blue-accent)]">IIT Kharagpur</span>
+                  </div>
+                  {NPTEL_CREDENTIALS[0].previewImageUrl && (
+                    <button
+                      type="button"
+                      data-view-pdf
+                      data-pdf-url={NPTEL_CREDENTIALS[0].pdfUrl}
+                      data-pdf-title={NPTEL_CREDENTIALS[0].title}
+                      data-pdf-issuer={NPTEL_CREDENTIALS[0].issuer}
+                      data-verify-url={NPTEL_CREDENTIALS[0].verificationUrl}
+                      data-cursor-label="Inspect PDF"
+                      class="group block w-full overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-left transition hover:border-[var(--blue-accent)]"
+                    >
+                      <img
+                        src={NPTEL_CREDENTIALS[0].previewImageUrl}
+                        alt={`${NPTEL_CREDENTIALS[0].title} certificate preview`}
+                        loading="lazy"
+                        class="aspect-[1100/780] w-full object-contain transition-transform duration-300 group-hover:scale-[1.015]"
+                      />
+                    </button>
+                  )}
+                  <h4 class="text-xl font-bold text-[var(--ink-primary)]">{NPTEL_CREDENTIALS[0].title}</h4>
+                  <p class="text-sm text-[var(--ink-secondary)]">{NPTEL_CREDENTIALS[0].note}</p>
+                </div>
+                <div class="space-y-4">
+                  <CredentialMetadata
+                    issuer={NPTEL_CREDENTIALS[0].issuer}
+                    date={NPTEL_CREDENTIALS[0].date}
+                    credentialId={NPTEL_CREDENTIALS[0].credentialId}
+                  />
+                  <VerificationLinks credential={NPTEL_CREDENTIALS[0]} />
+                </div>
+              </CertificateFrame>
+            </div>
+          )}
+
+          <div class="hidden items-center justify-center lg:col-span-1 lg:flex" aria-hidden="true">
+            <div class="h-full w-px bg-gradient-to-b from-[var(--blue-accent)] via-[var(--border-strong)] to-[var(--copper-accent)]" />
+          </div>
+
+          {NPTEL_CREDENTIALS[1] && (
+            <div class="lg:col-span-5 lg:mt-6">
+              <CertificateFrame tone="navy" class="flex h-full flex-col justify-between gap-4">
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="rounded-full border border-[var(--copper-on-navy)]/50 bg-white/10 px-3 py-1 font-mono text-xs font-semibold text-[var(--copper-on-navy)]">
+                      {NPTEL_CREDENTIALS[1].distinction}
+                    </span>
+                    <span class="font-mono text-xs font-bold text-[var(--ice-surface)]">IIT Madras</span>
+                  </div>
+                  {NPTEL_CREDENTIALS[1].previewImageUrl && (
+                    <button
+                      type="button"
+                      data-view-pdf
+                      data-pdf-url={NPTEL_CREDENTIALS[1].pdfUrl}
+                      data-pdf-title={NPTEL_CREDENTIALS[1].title}
+                      data-pdf-issuer={NPTEL_CREDENTIALS[1].issuer}
+                      data-verify-url={NPTEL_CREDENTIALS[1].verificationUrl}
+                      data-cursor-label="Inspect PDF"
+                      class="group block w-full overflow-hidden rounded-[var(--radius-sm)] border border-white/15 bg-white text-left transition hover:border-[var(--copper-on-navy)]"
+                    >
+                      <img
+                        src={NPTEL_CREDENTIALS[1].previewImageUrl}
+                        alt={`${NPTEL_CREDENTIALS[1].title} certificate preview`}
+                        loading="lazy"
+                        class="aspect-[1100/789] w-full object-contain transition-transform duration-300 group-hover:scale-[1.015]"
+                      />
+                    </button>
+                  )}
+                  <h4 class="text-xl font-bold text-[var(--ink-on-navy)]">{NPTEL_CREDENTIALS[1].title}</h4>
+                  <p class="text-sm text-[var(--ice-surface)]/85">{NPTEL_CREDENTIALS[1].note}</p>
+                </div>
+                <div class="space-y-4">
+                  <CredentialMetadata
+                    issuer={NPTEL_CREDENTIALS[1].issuer}
+                    date={NPTEL_CREDENTIALS[1].date}
+                    credentialId={NPTEL_CREDENTIALS[1].credentialId}
+                    onDark={true}
+                  />
+                  <VerificationLinks credential={NPTEL_CREDENTIALS[1]} onDark={true} />
+                </div>
+              </CertificateFrame>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <!-- 03. TANCAM Principal Internship Feature -->
+      <div id="tancam-feature" aria-labelledby="tancam-heading" class="space-y-6">
+        <div>
+          <h3 id="tancam-heading" class="text-xl font-bold text-[var(--ink-primary)] sm:text-2xl">
+            03 - TANCAM Industrial Internship Credential
+          </h3>
+          <p class="mt-1 text-sm text-[var(--ink-secondary)]">
+            Verified internship completion at the TANCAM Spoke Centre, S.A. Engineering College.
+          </p>
+        </div>
+        <InternshipFeature credential={TANCAM_CREDENTIAL} />
+      </div>
+
+      <!-- 04. Recognitions, AWS Badges & Additional Credentials (CSS 3D Cylindrical Showcase) -->
+      <div id="recognitions-carousel" aria-labelledby="carousel-heading" class="space-y-6">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h3 id="carousel-heading" class="text-xl font-bold text-[var(--ink-primary)] sm:text-2xl">
+              04 - Recognitions, AWS Badges &amp; Coursework Showcase
+            </h3>
+            <p class="mt-1 max-w-3xl text-sm text-[var(--ink-secondary)]">
+              Verified competition awards, the 8-badge AWS digital collection, participation records, Pearson MePro, and SkillRack coursework.
+            </p>
+          </div>
+          <span class="font-mono text-xs font-semibold text-[var(--ink-muted)]">
+            6 Certificates - CSS 3D Cylinder
+          </span>
+        </div>
+
+        <CylindricalCertificateCarousel client:visible credentials={CAROUSEL_CREDENTIALS} />
+      </div>
+    </Container>
+  </section>
+
+  <!-- Single Shared Accessible Modal Reader for Resume, CV & All 13 View-Only Certificates -->
+  <CertificatePdfViewerModal client:load />
 </BaseLayout>
+
+<script>
+  (() => {
+    // Capability filter toggle
+    const capBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-cap-filter]'));
+    const projectBlocks = Array.from(document.querySelectorAll<HTMLElement>('[data-cap-block="projects"]'));
+    const credBlocks = Array.from(document.querySelectorAll<HTMLElement>('[data-cap-block="credentials"]'));
+
+    capBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-cap-filter') || 'all';
+        capBtns.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.className = active
+            ? 'rounded-[var(--radius-sm)] border border-[var(--navy-surface)] bg-[var(--navy-surface)] px-3.5 py-2 font-mono text-xs font-semibold text-[var(--ink-on-navy)]'
+            : 'rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-3.5 py-2 font-mono text-xs font-semibold text-[var(--ink-secondary)] hover:border-[var(--blue-accent)] hover:text-[var(--ink-primary)]';
+        });
+
+        projectBlocks.forEach((el) => {
+          el.classList.toggle('hidden', filter === 'credentials');
+        });
+        credBlocks.forEach((el) => {
+          el.classList.toggle('hidden', filter === 'projects');
+        });
+      });
+    });
+
+    // Project maturity filter toggle
+    const projBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-project-filter]'));
+    const projCards = Array.from(document.querySelectorAll<HTMLElement>('[data-project-card]'));
+
+    projBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-project-filter') || 'all';
+        projBtns.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.className = active
+            ? 'rounded-[var(--radius-sm)] border border-[var(--navy-surface)] bg-[var(--navy-surface)] px-3.5 py-2 font-mono text-xs font-semibold text-[var(--ink-on-navy)]'
+            : 'rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-3.5 py-2 font-mono text-xs font-semibold text-[var(--ink-secondary)] hover:border-[var(--blue-accent)] hover:text-[var(--ink-primary)]';
+        });
+
+        projCards.forEach((card) => {
+          const maturity = card.getAttribute('data-maturity');
+          const show =
+            filter === 'all' ||
+            (filter === 'bench-tested' && maturity === 'bench-tested') ||
+            (filter === 'software-tested' && maturity !== 'bench-tested');
+          card.classList.toggle('hidden', !show);
+        });
+      });
+    });
+  })();
+</script>

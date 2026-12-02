@@ -3,18 +3,15 @@ import { PROFESSIONAL_DOCUMENTS, RESUME_DOCUMENT, CV_DOCUMENT } from '../../src/
 
 const ROUTES_TO_CHECK = [
   '/',
-  '/about',
-  '/projects',
   '/projects/sih26025',
   '/projects/lumaguard',
   '/projects/quartzsentry',
   '/projects/embeddedlab-os',
-  '/credentials',
 ] as const;
 
 const ALLOWED_DOWNLOAD_URLS = new Set(PROFESSIONAL_DOCUMENTS.map((d) => d.href));
 
-test.describe('Phase 6 — Resume & CV Integration & Strict Download Policy', () => {
+test.describe('Phase 6 - Resume & CV Integration & Strict Download Policy', () => {
   test('P6-01: Both public PDF assets resolve HTTP 200 with valid PDF bytes and exact lengths', async ({
     request,
   }) => {
@@ -29,7 +26,7 @@ test.describe('Phase 6 — Resume & CV Integration & Strict Download Policy', ()
     }
   });
 
-  test('P6-02: Homepage hero Download Resume action triggers real PDF download without exposing CV', async ({
+  test('P6-02: Homepage hero Download Resume and View Resume Online actions work without exposing CV in hero', async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -39,19 +36,20 @@ test.describe('Phase 6 — Resume & CV Integration & Strict Download Policy', ()
 
     await page.goto('/', { waitUntil: 'load' });
 
-    const heroSection = page.locator('main section').first();
+    const heroSection = page.locator('#home');
     const resumeBtn = heroSection.getByRole('link', { name: /download resume/i });
     await expect(resumeBtn).toBeVisible();
     await expect(resumeBtn).toHaveAttribute('href', RESUME_DOCUMENT.href);
     await expect(resumeBtn).toHaveAttribute('download', RESUME_DOCUMENT.filename);
 
-    // Homepage must not expose CV download
-    await expect(page.locator(`a[href="${CV_DOCUMENT.href}"]`)).toHaveCount(0);
+    // Hero must not expose CV download; CV lives in #professional-documents
+    await expect(heroSection.locator(`a[href="${CV_DOCUMENT.href}"]`)).toHaveCount(0);
     await expect(heroSection.getByRole('link', { name: /download cv|curriculum vitae/i })).toHaveCount(0);
+    await expect(heroSection.getByRole('button', { name: /view resume online/i })).toBeVisible();
 
     // Explore Projects & About links stay visible
     await expect(heroSection.getByRole('link', { name: /explore projects/i })).toBeVisible();
-    await expect(heroSection.getByRole('link', { name: /about & background/i })).toBeVisible();
+    await expect(heroSection.getByRole('link', { name: /^about$/i })).toBeVisible();
 
     const downloadPromise = page.waitForEvent('download');
     await resumeBtn.click();
@@ -67,7 +65,7 @@ test.describe('Phase 6 — Resume & CV Integration & Strict Download Policy', ()
     const viewport = page.viewportSize();
     expect(viewport).not.toBeNull();
 
-    for (const route of ['/', '/about', '/projects', '/credentials', '/projects/sih26025']) {
+    for (const route of ['/', '/projects/sih26025', '/projects/lumaguard']) {
       await page.goto(route, { waitUntil: 'load' });
 
       if (viewport && viewport.width < 768) {
@@ -81,7 +79,7 @@ test.describe('Phase 6 — Resume & CV Integration & Strict Download Policy', ()
       await expect(navResume).toHaveAttribute('href', RESUME_DOCUMENT.href);
       await expect(navResume).toHaveAttribute('download', RESUME_DOCUMENT.filename);
 
-      if (route === '/about') {
+      if (route === '/projects/sih26025') {
         const downloadPromise = page.waitForEvent('download');
         await navResume.click();
         const download = await downloadPromise;
@@ -90,14 +88,16 @@ test.describe('Phase 6 — Resume & CV Integration & Strict Download Policy', ()
     }
   });
 
-  test('P6-04: Credentials Professional Documents section displays Resume first + CV and preserves viewer-only certificates', async ({
+  test('P6-04: Credentials Professional Documents section displays View Online + Download for Resume & CV and preserves viewer-only certificates', async ({
     page,
   }) => {
-    await page.goto('/credentials', { waitUntil: 'load' });
+    await page.goto('/#professional-documents', { waitUntil: 'load' });
 
     const docsSection = page.locator('#professional-documents');
+    await docsSection.scrollIntoViewIfNeeded();
     await expect(docsSection).toBeVisible();
     await expect(docsSection).toContainText('Professional Documents');
+    await expect(docsSection.getByRole('button', { name: /view online/i })).toHaveCount(2);
     await expect(docsSection).toContainText(RESUME_DOCUMENT.filename);
     await expect(docsSection).toContainText(CV_DOCUMENT.filename);
     await expect(docsSection).toContainText(RESUME_DOCUMENT.sizeLabel);
