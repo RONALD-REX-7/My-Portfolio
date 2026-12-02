@@ -61,7 +61,7 @@ npm audit             # Full dependency vulnerability check
 npm audit --omit=dev  # Production dependency audit
 ```
 
-## Deployment Governance & Pending Authorization Steps
-1. **GitHub Publication & Protections:** Create private repository `RONALD-REX-7/my-portfolio` (`main` default branch), push verified commits, and enable Dependabot/branch safeguards.
-2. **Cloudflare Pages Previews (`*.pages.dev`):** Connect `RONALD-REX-7/my-portfolio` via Cloudflare's native Git integration with non-production previews enabled, automatic production deployments **disabled**, and free Cloudflare Web Analytics active (see [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)).
-3. **Contact Delivery Activation:** Finalize the owner-confirmed FormSubmit recipient configuration, update CSP rules cleanly, and verify live inbox activation.
+## Deployment Architecture & Governance
+1. **Private GitHub Repository & Protections:** Source is hosted in private repository [`RONALD-REX-7/my-portfolio`](https://github.com/RONALD-REX-7/my-portfolio) (`main` default branch protected by active ruleset `protect-main`, Dependency Graph, Dependabot Alerts, Malware Alerts, and Dependabot Security Updates).
+2. **Cloudflare Pages Previews (`*.ronaldrex-portfolio.pages.dev`):** Connected via the Cloudflare Workers & Pages GitHub App scoped solely to `my-portfolio` (`npm run build` -> `dist/client`), with preview deployments enabled on non-production branches (`preview/phase7-launch`), automatic production deployments **disabled** on `main`, and free cookie-less Cloudflare Web Analytics configured via `PUBLIC_CF_ANALYTICS_TOKEN` (see [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)).
+3. **Contact Delivery (`FormSubmit`):** Contact form progressively submits via HTML `POST` or AJAX JSON to the activated FormSubmit masked alias (`PUBLIC_FORMSUBMIT_TARGET`, defaulting to `ronaldrexch@gmail.com` when unset), protected by `_honey`, duplicate-submission locking, and strict `public/_headers` CSP.
