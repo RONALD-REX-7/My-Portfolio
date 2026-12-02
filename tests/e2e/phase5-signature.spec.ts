@@ -31,7 +31,7 @@ test.describe('Phase 5 — Signature Intro, WebGL2 Telemetry Core, Cursor & Edit
 
     const stage = page.locator('#hero-telemetry-stage');
     await expect(stage).toBeVisible();
-    await expect(stage.locator('svg[aria-label*="engineering"]')).toBeAttached();
+    await expect(stage.locator('#telemetry-fallback-svg')).toBeAttached();
 
     // Interactive architectural layer buttons work across all viewports
     const siliconBtn = stage.getByRole('button', { name: /01 · Silicon/i });
@@ -73,7 +73,7 @@ test.describe('Phase 5 — Signature Intro, WebGL2 Telemetry Core, Cursor & Edit
     const page = await context.newPage();
 
     try {
-      for (const route of ['/', '/projects', '/projects/sih26025', '/about', '/credentials']) {
+      for (const route of ['/', '/projects/sih26025', '/projects/lumaguard', '/projects/quartzsentry', '/projects/embeddedlab-os']) {
         await page.goto(`http://127.0.0.1:4321${route}`, { waitUntil: 'load' });
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,

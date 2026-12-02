@@ -245,7 +245,7 @@ export function ContactForm({ recipientEmail, formSubmitTarget }: ContactFormPro
       <p className="flex items-start gap-2 text-xs leading-relaxed text-[var(--ink-muted)]">
         <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--blue-accent)]" aria-hidden="true" />
         <span>
-          Submissions are delivered via FormSubmit directly to {recipientEmail} for inquiry replies only—never shared or tracked across external marketing lists.
+          Submissions are delivered via FormSubmit directly to {recipientEmail} for inquiry replies only - never shared or tracked across external marketing lists.
         </span>
       </p>
 

@@ -3,11 +3,11 @@ import { PROJECTS } from '../data/projects';
 
 export const prerender = true;
 
-const BASE_URL = 'https://ronaldrexch.me';
+const BASE_URL = 'https://ronaldrex-portfolio.pages.dev';
 
 export const GET: APIRoute = () => {
-  const staticRoutes = ['', '/about', '/projects', '/credentials'];
-  const projectRoutes = PROJECTS.map((p) => `/projects/${p.slug}`);
+  const staticRoutes = [''];
+  const projectRoutes = PROJECTS.map((p) => `/projects/${p.slug}/`);
   const allRoutes = [...staticRoutes, ...projectRoutes];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

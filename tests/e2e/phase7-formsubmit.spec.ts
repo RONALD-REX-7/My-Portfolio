@@ -11,7 +11,10 @@ test.describe('Phase 7 — FormSubmit Contact Form & CSP Verification', () => {
     const form = contact.locator('form[data-hydrated="true"]');
     await expect(form).toBeVisible();
     await expect(form).toHaveAttribute('method', /post/i);
-    await expect(form).toHaveAttribute('action', 'https://formsubmit.co/ronaldrexch@gmail.com');
+    await expect(form).toHaveAttribute(
+      'action',
+      /^https:\/\/formsubmit\.co\/(ronaldrexch@gmail\.com|99cf63248af830fb03a917997d03a47f)$/,
+    );
 
     // Required inputs + hidden FormSubmit metadata & honeypot
     await expect(form.locator('input[name="name"][required]')).toBeVisible();

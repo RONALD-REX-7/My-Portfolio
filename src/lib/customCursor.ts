@@ -1,251 +1,236 @@
 /**
- * Lightweight desktop-only custom pointer cursor + magnetic pull micro-physics.
- * - Strict optical guard: enabled only when hover:hover + pointer:fine + no reduced-motion.
- * - Keeps native cursor untouched until mouse movement confirms fine pointer usage.
- * - Automatically yields on touch interaction or keyboard focus navigation.
+ * Classic Crystal-Blue Arrow Cursor Controller:
+ * - Strictly desktop fine pointers ((hover: hover) and (pointer: fine))
+ * - Disabled automatically on prefers-reduced-motion: reduce and touch input
+ * - Faceted crystal sapphire/ice SVG arrow silhouette with translucent glow,
+ *   5-node kinetic photon trail while moving, and zero continuous idle motion
  */
 
 export function initCustomCursor(): () => void {
-  const canUseCursor =
-    window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
-    !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (typeof window === 'undefined' || typeof document === 'undefined') {
+    return () => {};
+  }
 
-  if (!canUseCursor) return () => {};
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (prefersReduced || !finePointer) {
+    return () => {};
+  }
 
-  const dot = document.createElement('div');
-  const ring = document.createElement('div');
-  const label = document.createElement('span');
+  const root = document.documentElement;
+  if (document.getElementById('rr-cursor-layer')) {
+    return () => {};
+  }
 
-  dot.setAttribute('aria-hidden', 'true');
-  ring.setAttribute('aria-hidden', 'true');
+  const overlay = document.createElement('div');
+  overlay.id = 'rr-cursor-layer';
+  overlay.setAttribute('aria-hidden', 'true');
+  overlay.style.cssText =
+    'position:fixed;inset:0;pointer-events:none;z-index:var(--z-cursor,95);overflow:hidden;opacity:0;transition:opacity 180ms ease;';
 
-  Object.assign(dot.style, {
-    position: 'fixed',
-    top: '0',
-    left: '0',
-    width: '6px',
-    height: '6px',
-    borderRadius: '9999px',
-    backgroundColor: '#7C321A',
-    pointerEvents: 'none',
-    zIndex: 'var(--z-cursor, 95)',
-    opacity: '0',
-    transform: 'translate3d(-100px, -100px, 0)',
-    transition: 'opacity 180ms ease, background-color 180ms ease, scale 150ms ease',
-    willChange: 'transform',
-  });
+  // 5-node kinetic light trail behind pointer motion (fades cleanly when stationary)
+  const TRAIL_COUNT = 5;
+  const trailNodes: { el: HTMLSpanElement; x: number; y: number }[] = [];
+  for (let i = 0; i < TRAIL_COUNT; i++) {
+    const mote = document.createElement('span');
+    const size = Math.max(3, 6 - i * 0.7);
+    mote.style.cssText = `position:fixed;top:0;left:0;width:${size}px;height:${size}px;border-radius:9999px;background:radial-gradient(circle, rgba(228,238,248,0.95) 0%, rgba(158,188,224,0.65) 55%, rgba(30,78,140,0) 100%);box-shadow:0 0 8px rgba(30,78,140,0.35);pointer-events:none;opacity:0;will-change:transform,opacity;`;
+    overlay.appendChild(mote);
+    trailNodes.push({ el: mote, x: -100, y: -100 });
+  }
 
-  Object.assign(ring.style, {
-    position: 'fixed',
-    top: '0',
-    left: '0',
-    width: '34px',
-    height: '34px',
-    marginLeft: '-17px',
-    marginTop: '-17px',
-    borderRadius: '9999px',
-    border: '1.5px solid rgba(30, 78, 140, 0.72)',
-    backgroundColor: 'rgba(247, 247, 244, 0.04)',
-    pointerEvents: 'none',
-    zIndex: 'var(--z-cursor, 95)',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    opacity: '0',
-    transform: 'translate3d(-100px, -100px, 0)',
-    transition: 'opacity 180ms ease, width 220ms cubic-bezier(0.16, 1, 0.3, 1), height 220ms cubic-bezier(0.16, 1, 0.3, 1), margin 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease, background-color 180ms ease, border-radius 220ms ease',
-    willChange: 'transform',
-  });
+  // Classic Arrow SVG Silhouette (tip anchored precisely at (2, 2))
+  const arrowWrapper = document.createElement('div');
+  arrowWrapper.style.cssText =
+    'position:fixed;top:0;left:0;width:28px;height:28px;pointer-events:none;will-change:transform,filter;filter:drop-shadow(0 2px 6px rgba(30,78,140,0.34));transition:filter 160ms ease;';
+  arrowWrapper.innerHTML = `
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="rr-cursor-left" x1="2" y1="2" x2="14" y2="24" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+          <stop offset="45%" stop-color="#E4EEF8" stop-opacity="0.94"/>
+          <stop offset="100%" stop-color="#9EBCE0" stop-opacity="0.92"/>
+        </linearGradient>
+        <linearGradient id="rr-cursor-right" x1="2" y1="2" x2="22" y2="18" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#9EBCE0" stop-opacity="0.92"/>
+          <stop offset="100%" stop-color="#1E4E8C" stop-opacity="0.94"/>
+        </linearGradient>
+      </defs>
+      <!-- Outer crystal glow silhouette -->
+      <path d="M2.5 2.5L22.5 13.8L13.7 15.8L9.6 24.4L2.5 2.5Z" fill="#E4EEF8" fill-opacity="0.22"/>
+      <!-- Left illuminated crystal facet -->
+      <polygon points="2.5,2.5 9.6,24.4 12.2,14.6" fill="url(#rr-cursor-left)"/>
+      <!-- Right deep sapphire bevel facet -->
+      <polygon points="2.5,2.5 22.5,13.8 13.7,15.8 12.2,14.6" fill="url(#rr-cursor-right)"/>
+      <!-- Lower prism chamfer -->
+      <polygon points="12.2,14.6 13.7,15.8 9.6,24.4" fill="#163A6B" fill-opacity="0.9"/>
+      <!-- Crisp structural ink edge + center specular spline -->
+      <path d="M2.5 2.5L22.5 13.8L13.7 15.8L9.6 24.4L2.5 2.5Z" stroke="#0F1B33" stroke-width="1.25" stroke-linejoin="round"/>
+      <line x1="2.9" y1="3.1" x2="12.2" y2="14.6" stroke="#FFFFFF" stroke-width="0.95" stroke-opacity="0.82"/>
+    </svg>
+  `;
 
-  Object.assign(label.style, {
-    fontFamily: 'var(--font-mono)',
-    fontSize: '9px',
-    fontWeight: '600',
-    letterSpacing: '0.06em',
-    textTransform: 'uppercase',
-    color: '#F7F7F4',
-    whiteSpace: 'nowrap',
-    opacity: '0',
-    transition: 'opacity 140ms ease',
-  });
+  const badge = document.createElement('div');
+  badge.style.cssText =
+    'position:fixed;top:0;left:0;padding:3px 9px;border-radius:9999px;background:#0F1B33;color:#F7F7F4;border:1px solid rgba(158,188,224,0.45);font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap;opacity:0;pointer-events:none;box-shadow:0 4px 14px rgba(15,27,51,0.22);transition:opacity 140ms ease,transform 160ms ease;will-change:transform,opacity;';
 
-  ring.appendChild(label);
-  document.body.appendChild(ring);
-  document.body.appendChild(dot);
+  overlay.appendChild(arrowWrapper);
+  overlay.appendChild(badge);
+  document.body.appendChild(overlay);
 
-  let targetX = -100;
-  let targetY = -100;
-  let ringX = -100;
-  let ringY = -100;
-  let dotX = -100;
-  let dotY = -100;
-  let visible = false;
+  let mouseX = -100;
+  let mouseY = -100;
+  let arrowX = -100;
+  let arrowY = -100;
+  let active = false;
+  let hovering = false;
   let pressed = false;
-  let activeMagnet: HTMLElement | null = null;
+  let speedEnergy = 0;
   let rafId = 0;
+  let idleFrames = 0;
+  let currentLabel = '';
 
-  const setRingVisual = (mode: 'default' | 'interactive' | 'badge', text = '') => {
-    if (mode === 'badge' && text) {
-      ring.style.width = 'auto';
-      ring.style.minWidth = '54px';
-      ring.style.height = '24px';
-      ring.style.padding = '0 9px';
-      ring.style.marginLeft = '-27px';
-      ring.style.marginTop = '-12px';
-      ring.style.borderRadius = '6px';
-      ring.style.backgroundColor = '#0F1B33';
-      ring.style.borderColor = '#1E4E8C';
-      label.textContent = text;
-      label.style.opacity = '1';
-      dot.style.opacity = '0';
-      return;
-    }
+  const interactiveSelector = 'a, button, summary, [role="button"], [data-magnetic], [data-cursor-label]';
+  const nativeCursorSelector = 'input, textarea, select, option, iframe';
 
-    ring.style.minWidth = '';
-    ring.style.padding = '0';
-    ring.style.borderRadius = '9999px';
-    label.style.opacity = '0';
-    dot.style.opacity = visible ? '1' : '0';
-
-    if (mode === 'interactive') {
-      ring.style.width = '44px';
-      ring.style.height = '44px';
-      ring.style.marginLeft = '-22px';
-      ring.style.marginTop = '-22px';
-      ring.style.borderColor = '#B25D3D';
-      ring.style.backgroundColor = 'rgba(178, 93, 61, 0.08)';
+  const setActive = (state: boolean) => {
+    if (active === state) return;
+    active = state;
+    if (state) {
+      root.classList.add('rr-cursor-active');
+      overlay.style.opacity = '1';
     } else {
-      ring.style.width = '34px';
-      ring.style.height = '34px';
-      ring.style.marginLeft = '-17px';
-      ring.style.marginTop = '-17px';
-      ring.style.borderColor = 'rgba(30, 78, 140, 0.72)';
-      ring.style.backgroundColor = 'rgba(247, 247, 244, 0.04)';
+      root.classList.remove('rr-cursor-active');
+      overlay.style.opacity = '0';
     }
   };
 
-  const resetMagnet = () => {
-    if (activeMagnet) {
-      activeMagnet.style.transform = '';
-      activeMagnet = null;
+  const ensureLoop = () => {
+    if (!rafId) {
+      rafId = requestAnimationFrame(tick);
     }
   };
 
   const tick = () => {
-    ringX += (targetX - ringX) * 0.17;
-    ringY += (targetY - ringY) * 0.17;
-    dotX += (targetX - dotX) * 0.52;
-    dotY += (targetY - dotY) * 0.52;
+    rafId = 0;
+    const dx = mouseX - arrowX;
+    const dy = mouseY - arrowY;
+    arrowX += dx * 0.42;
+    arrowY += dy * 0.42;
 
-    const scale = pressed ? ' scale(0.84)' : '';
-    ring.style.transform = `translate3d(${ringX.toFixed(1)}px, ${ringY.toFixed(1)}px, 0)${scale}`;
-    dot.style.transform = `translate3d(${(dotX - 3).toFixed(1)}px, ${(dotY - 3).toFixed(1)}px, 0)`;
+    speedEnergy = Math.min(1, speedEnergy * 0.84);
 
-    const distSq = (targetX - ringX) ** 2 + (targetY - ringY) ** 2 + (targetX - dotX) ** 2 + (targetY - dotY) ** 2;
-    if (distSq > 0.08) {
-      rafId = requestAnimationFrame(tick);
+    const scale = pressed ? 0.88 : hovering ? 1.09 : 1.0;
+    const tilt = pressed ? -8 : hovering ? -3 : 0;
+    arrowWrapper.style.transform = `translate3d(${arrowX - 2}px, ${arrowY - 2}px, 0) scale(${scale}) rotate(${tilt}deg)`;
+
+    const glowAlpha = hovering ? 0.62 : 0.34 + speedEnergy * 0.32;
+    const glowSpread = hovering ? 10 : 6 + speedEnergy * 6;
+    arrowWrapper.style.filter = `drop-shadow(0 0 ${glowSpread.toFixed(1)}px rgba(30, 78, 140, ${glowAlpha.toFixed(2)}))`;
+
+    // Update kinetic light trail nodes smoothly toward arrow tip
+    let leadX = arrowX + 5;
+    let leadY = arrowY + 7;
+    for (let i = 0; i < TRAIL_COUNT; i++) {
+      const node = trailNodes[i];
+      const followRate = Math.max(0.18, 0.46 - i * 0.06);
+      node.x += (leadX - node.x) * followRate;
+      node.y += (leadY - node.y) * followRate;
+      const nodeOpacity = active && speedEnergy > 0.03 ? speedEnergy * (0.68 - i * 0.12) : 0;
+      node.el.style.opacity = nodeOpacity.toFixed(3);
+      node.el.style.transform = `translate3d(${node.x}px, ${node.y}px, 0)`;
+      leadX = node.x;
+      leadY = node.y;
+    }
+
+    if (currentLabel) {
+      badge.style.transform = `translate3d(${arrowX + 20}px, ${arrowY + 20}px, 0)`;
+      badge.style.opacity = active ? '1' : '0';
     } else {
-      rafId = 0;
+      badge.style.opacity = '0';
+    }
+
+    const stillMoving = Math.abs(dx) > 0.25 || Math.abs(dy) > 0.25 || speedEnergy > 0.03;
+    if (stillMoving) {
+      idleFrames = 0;
+      ensureLoop();
+    } else if (idleFrames < 2) {
+      idleFrames += 1;
+      ensureLoop();
     }
   };
 
-  const scheduleTick = () => {
-    if (rafId === 0) rafId = requestAnimationFrame(tick);
-  };
-
-  const onPointerMove = (e: PointerEvent) => {
-    if (e.pointerType !== 'mouse') {
-      visible = false;
-      document.documentElement.classList.remove('rr-cursor-active');
-      ring.style.opacity = '0';
-      dot.style.opacity = '0';
-      resetMagnet();
+  const onMouseMove = (event: MouseEvent) => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (target && (target.closest(nativeCursorSelector) || (target instanceof HTMLElement && target.isContentEditable))) {
+      setActive(false);
       return;
     }
 
-    if (!visible) {
-      visible = true;
-      ringX = e.clientX;
-      ringY = e.clientY;
-      dotX = e.clientX;
-      dotY = e.clientY;
-      ring.style.opacity = '1';
-      dot.style.opacity = '1';
-      document.documentElement.classList.add('rr-cursor-active');
+    const stepDist = active ? Math.hypot(event.clientX - mouseX, event.clientY - mouseY) : 0;
+    mouseX = event.clientX;
+    mouseY = event.clientY;
+    if (!active) {
+      arrowX = mouseX;
+      arrowY = mouseY;
+      for (const node of trailNodes) {
+        node.x = mouseX;
+        node.y = mouseY;
+      }
+      setActive(true);
+    } else if (stepDist > 1.5) {
+      speedEnergy = Math.min(1, speedEnergy + Math.min(0.45, stepDist / 45));
     }
 
-    targetX = e.clientX;
-    targetY = e.clientY;
-
-    if (activeMagnet) {
-      const rect = activeMagnet.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      const dx = Math.max(-5.5, Math.min(5.5, (e.clientX - cx) * 0.14));
-      const dy = Math.max(-4.5, Math.min(4.5, (e.clientY - cy) * 0.14));
-      activeMagnet.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+    const interactive = target?.closest(interactiveSelector);
+    hovering = Boolean(interactive);
+    const nextLabel = interactive?.getAttribute('data-cursor-label')?.trim() || '';
+    if (nextLabel !== currentLabel) {
+      currentLabel = nextLabel;
+      badge.textContent = nextLabel;
     }
 
-    scheduleTick();
+    ensureLoop();
   };
 
-  const onPointerOver = (e: PointerEvent) => {
-    if (e.pointerType !== 'mouse') return;
-    const el = e.target;
-    if (!(el instanceof Element)) return;
-
-    const badgeTarget = el.closest<HTMLElement>('[data-cursor-label]');
-    const magnetTarget = el.closest<HTMLElement>('[data-magnetic]');
-    const interactive = el.closest<HTMLElement>('a, button, summary, [role="button"], input, textarea');
-
-    if (magnetTarget !== activeMagnet) {
-      resetMagnet();
-      if (magnetTarget) activeMagnet = magnetTarget;
-    }
-
-    if (badgeTarget) {
-      setRingVisual('badge', badgeTarget.getAttribute('data-cursor-label') || 'Inspect');
-    } else if (interactive && !interactive.matches('input, textarea')) {
-      setRingVisual('interactive');
-    } else {
-      setRingVisual('default');
-    }
-  };
-
-  const onPointerDown = (e: PointerEvent) => {
-    if (e.pointerType !== 'mouse') return;
+  const onMouseDown = () => {
+    if (!active) return;
     pressed = true;
-    scheduleTick();
+    speedEnergy = Math.max(speedEnergy, 0.35);
+    ensureLoop();
   };
 
-  const onPointerUp = () => {
+  const onMouseUp = () => {
     pressed = false;
-    scheduleTick();
+    ensureLoop();
   };
 
-  const onWindowLeave = () => {
-    visible = false;
-    ring.style.opacity = '0';
-    dot.style.opacity = '0';
-    resetMagnet();
+  const onMouseLeave = () => {
+    setActive(false);
+    hovering = false;
+    currentLabel = '';
+    speedEnergy = 0;
+    ensureLoop();
   };
 
-  document.addEventListener('pointermove', onPointerMove, { passive: true });
-  document.addEventListener('pointerover', onPointerOver, { passive: true });
-  document.addEventListener('pointerdown', onPointerDown, { passive: true });
-  document.addEventListener('pointerup', onPointerUp, { passive: true });
-  document.addEventListener('mouseleave', onWindowLeave);
+  const onTouchStart = () => {
+    setActive(false);
+  };
+
+  document.addEventListener('mousemove', onMouseMove, { passive: true });
+  document.addEventListener('mousedown', onMouseDown, { passive: true });
+  document.addEventListener('mouseup', onMouseUp, { passive: true });
+  document.documentElement.addEventListener('mouseleave', onMouseLeave);
+  window.addEventListener('touchstart', onTouchStart, { passive: true });
 
   return () => {
     cancelAnimationFrame(rafId);
-    resetMagnet();
-    document.documentElement.classList.remove('rr-cursor-active');
-    document.removeEventListener('pointermove', onPointerMove);
-    document.removeEventListener('pointerover', onPointerOver);
-    document.removeEventListener('pointerdown', onPointerDown);
-    document.removeEventListener('pointerup', onPointerUp);
-    document.removeEventListener('mouseleave', onWindowLeave);
-    ring.remove();
-    dot.remove();
+    document.removeEventListener('mousemove', onMouseMove);
+    document.removeEventListener('mousedown', onMouseDown);
+    document.removeEventListener('mouseup', onMouseUp);
+    document.documentElement.removeEventListener('mouseleave', onMouseLeave);
+    window.removeEventListener('touchstart', onTouchStart);
+    root.classList.remove('rr-cursor-active');
+    overlay.remove();
   };
 }

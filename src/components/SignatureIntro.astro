@@ -1,55 +1,67 @@
 ---
 /**
- * Signature first-visit architectural introduction curtain.
- * - Shows strictly once per browser session on the homepage (`/`)
- * - Automatically bypassed under prefers-reduced-motion, repeat loads, or failed JS
- * - Non-blocking: underlying SSR HTML stays intact and accessible
+ * Signature Session Intro Curtain (~1.65s):
+ * - Runs once per browser session on direct root '/' entry
+ * - Bypasses immediately on return navigations, hash anchor deep links (/#...),
+ *   standalone case study routes (/projects/...), and prefers-reduced-motion
+ * - Features crystal/navy RR crest reveal, registration rule, display name, and Skip button
  */
 ---
 
 <div
   id="rr-signature-intro"
-  aria-hidden="true"
-  class="pointer-events-none fixed inset-0 z-[var(--z-intro)] hidden flex-col justify-between bg-[var(--bg-canvas)] px-6 py-8 sm:px-12 sm:py-10"
+  role="region"
+  aria-label="Portfolio introduction sequence"
+  style="background-color:#F7F7F4;"
+  class="fixed inset-0 z-[var(--z-intro)] flex items-center justify-center bg-[var(--bg-canvas)] px-6 transition-opacity duration-500 ease-out"
 >
-  <div class="mx-auto flex w-full max-w-[var(--container-max)] items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
-    <span>RONALD REX C H · ARCHIVE</span>
-    <span class="text-[var(--copper-ink)]">CAL // 01</span>
-  </div>
+  <button
+    id="rr-intro-skip"
+    type="button"
+    class="fixed right-6 top-6 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-3.5 py-2 font-mono text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--blue-accent)] hover:text-[var(--blue-accent)]"
+  >
+    Skip Intro
+  </button>
 
-  <div class="mx-auto w-full max-w-[var(--container-max)] space-y-5">
+  <div class="w-full max-w-md space-y-5 text-center sm:text-left">
+    <div class="flex items-center justify-center gap-3 sm:justify-start">
+      <div
+        class="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--blue-accent)]/40 bg-gradient-to-br from-[#0F1B33] via-[#1A2B4C] to-[#1E4E8C] font-mono text-sm font-bold tracking-[0.08em] text-[#E4EEF8] shadow-[var(--shadow-sm)]"
+        style="animation: rr-word-rise 520ms var(--ease-expo) forwards;"
+        aria-hidden="true"
+      >
+        RR
+      </div>
+      <span
+        class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[var(--copper-ink)] opacity-0"
+        style="animation: rr-word-rise 500ms var(--ease-expo) 90ms forwards;"
+      >
+        Engineering Portfolio
+      </span>
+    </div>
+
     <div class="h-[2px] w-full overflow-hidden bg-[var(--border-subtle)]">
       <div
-        id="rr-intro-line"
-        class="h-full w-full origin-left bg-gradient-to-r from-[var(--navy-surface)] via-[var(--blue-accent)] to-[var(--copper-accent)]"
-        style="transform: scaleX(0)"
+        class="h-full w-full bg-gradient-to-r from-[var(--navy-surface)] via-[var(--blue-accent)] to-[var(--copper-accent)]"
+        style="animation: rr-line-scan 920ms var(--ease-expo) forwards;"
       />
     </div>
 
-    <div class="overflow-hidden">
+    <div class="overflow-hidden py-0.5">
       <p
-        id="rr-intro-name"
-        class="text-3xl font-bold tracking-[var(--tracking-display)] text-[var(--ink-primary)] sm:text-5xl md:text-6xl"
-        style="opacity: 0; transform: translate3d(0, 22px, 0)"
+        class="text-2xl font-bold tracking-[var(--tracking-display)] text-[var(--ink-primary)] opacity-0 sm:text-4xl"
+        style="animation: rr-word-rise 580ms var(--ease-expo) 220ms forwards;"
       >
         RONALD REX C H
       </p>
     </div>
 
-    <div class="overflow-hidden">
-      <p
-        id="rr-intro-sub"
-        class="font-mono text-xs uppercase tracking-[0.12em] text-[var(--blue-accent)] sm:text-sm"
-        style="opacity: 0; transform: translate3d(0, 14px, 0)"
-      >
-        Embedded Systems · Cloud &amp; IoT · Edge AI / TinyML
-      </p>
-    </div>
-  </div>
-
-  <div class="mx-auto flex w-full max-w-[var(--container-max)] items-center justify-between font-mono text-[11px] text-[var(--ink-muted)]">
-    <span>S.A. Engineering College · Chennai</span>
-    <span>B.E. ECE · 2028</span>
+    <p
+      class="font-mono text-xs text-[var(--ink-secondary)] opacity-0"
+      style="animation: rr-word-rise 480ms var(--ease-expo) 420ms forwards;"
+    >
+      ECE Undergraduate - Embedded Systems, Cloud/IoT &amp; Edge AI
+    </p>
   </div>
 </div>
 
@@ -58,59 +70,59 @@
     const el = document.getElementById('rr-signature-intro');
     if (!el) return;
 
-    const isHome = window.location.pathname === '/' || window.location.pathname === '/index.html';
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let alreadyPlayed = false;
+    const skipBtn = document.getElementById('rr-intro-skip');
+    const seenKey = 'rr_intro_seen';
+    const path = window.location.pathname || '/';
+    const hasHash = Boolean(window.location.hash && window.location.hash.length > 1);
+    const isRootEntry = path === '/' || path === '/index.html';
+
+    const reducedMotion =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let alreadySeen = false;
     try {
-      alreadyPlayed = sessionStorage.getItem('rr_intro_seen') === '1';
+      alreadySeen = sessionStorage.getItem(seenKey) === '1';
+      if (!alreadySeen) sessionStorage.setItem(seenKey, '1');
     } catch {
-      alreadyPlayed = true;
+      alreadySeen = false;
     }
 
-    if (!isHome || reduced || alreadyPlayed) {
+    // Immediate unmount when returning in session, reduced motion, deep-hash link, or /projects/* case study
+    if (alreadySeen || reducedMotion || hasHash || !isRootEntry) {
       el.remove();
       return;
     }
 
-    try {
-      sessionStorage.setItem('rr_intro_seen', '1');
-    } catch {
-      // Ignore storage access errors in private contexts
-    }
+    let dismissed = false;
+    let timerA = 0;
+    let timerB = 0;
 
-    el.classList.remove('hidden');
-    el.classList.add('flex');
-    el.setAttribute('data-intro-active', 'true');
+    const dismissNow = () => {
+      if (dismissed) return;
+      dismissed = true;
+      window.clearTimeout(timerA);
+      window.clearTimeout(timerB);
+      el.style.opacity = '0';
+      el.style.pointerEvents = 'none';
+      window.setTimeout(() => el.remove(), 420);
+    };
 
-    const line = document.getElementById('rr-intro-line');
-    const name = document.getElementById('rr-intro-name');
-    const sub = document.getElementById('rr-intro-sub');
-
-    requestAnimationFrame(() => {
-      if (line) {
-        line.style.transition = 'transform 460ms cubic-bezier(0.16, 1, 0.3, 1)';
-        line.style.transform = 'scaleX(1)';
-      }
-      if (name) {
-        name.style.transition = 'opacity 420ms cubic-bezier(0.16, 1, 0.3, 1) 80ms, transform 460ms cubic-bezier(0.16, 1, 0.3, 1) 80ms';
-        name.style.opacity = '1';
-        name.style.transform = 'translate3d(0, 0, 0)';
-      }
-      if (sub) {
-        sub.style.transition = 'opacity 380ms cubic-bezier(0.16, 1, 0.3, 1) 170ms, transform 420ms cubic-bezier(0.16, 1, 0.3, 1) 170ms';
-        sub.style.opacity = '1';
-        sub.style.transform = 'translate3d(0, 0, 0)';
+    skipBtn?.addEventListener('click', dismissNow);
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        dismissNow();
       }
     });
 
-    window.setTimeout(() => {
-      el.style.transition = 'transform 520ms cubic-bezier(0.16, 1, 0.3, 1), opacity 420ms ease';
-      el.style.transform = 'translate3d(0, -100%, 0)';
-      el.style.opacity = '0.96';
-    }, 620);
+    // ~1.65s signature sequence total including fade
+    timerA = window.setTimeout(() => {
+      dismissNow();
+    }, 1550);
 
-    window.setTimeout(() => {
-      el.remove();
-    }, 1160);
+    // Hard fail-safe ensuring SSR content is never blocked
+    timerB = window.setTimeout(() => {
+      if (el.isConnected) el.remove();
+    }, 2400);
   })();
 </script>

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Personal engineering portfolio for RONALD REX C H — Embedded Systems, Cloud Computing, IoT & Edge AI/TinyML.",
+  "description": "Personal engineering portfolio for RONALD REX C H - Embedded Systems, Cloud Computing, IoT & Edge AI/TinyML.",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

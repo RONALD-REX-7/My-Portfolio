@@ -1,23 +1,22 @@
 ---
-import { SITE_META } from '../data/profile';
+import { PUBLIC_PROFILES, SITE_META } from '../data/profile';
 import { ContactForm } from './ContactForm';
 import { Mail, ExternalLink, MapPin, ArrowRight } from 'lucide-react';
 
 const formSubmitTarget = import.meta.env.PUBLIC_FORMSUBMIT_TARGET || SITE_META.email;
+const awsBuilderProfile = PUBLIC_PROFILES.find((p) => p.label === 'AWS Builder Center' && p.url);
+const githubProfile = PUBLIC_PROFILES.find((p) => p.label === 'GitHub' && p.url);
 ---
 
 <section
   id="contact"
   aria-labelledby="contact-heading"
-  class="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] py-16 sm:py-24"
+  class="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] py-14 sm:py-20"
 >
   <div class="mx-auto max-w-[var(--container-max)] px-5 sm:px-8">
     <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
       <div class="space-y-6 lg:col-span-5">
         <div class="space-y-2.5">
-          <p class="font-mono text-xs font-semibold uppercase tracking-[var(--tracking-wide)] text-[var(--copper-ink)]">
-            Connect
-          </p>
           <h2 id="contact-heading" class="text-3xl font-bold tracking-[var(--tracking-tight)] text-[var(--ink-primary)] sm:text-4xl">
             Start a technical conversation.
           </h2>
@@ -30,7 +29,7 @@ const formSubmitTarget = import.meta.env.PUBLIC_FORMSUBMIT_TARGET || SITE_META.e
           <div class="flex items-start gap-3 p-4">
             <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[var(--blue-accent)]" aria-hidden="true" />
             <div>
-              <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">Direct Email</p>
+              <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">Direct Email</p>
               <a
                 href={`mailto:${SITE_META.email}`}
                 data-magnetic
@@ -43,7 +42,7 @@ const formSubmitTarget = import.meta.env.PUBLIC_FORMSUBMIT_TARGET || SITE_META.e
           <div class="flex items-start gap-3 p-4">
             <ExternalLink className="mt-0.5 h-4 w-4 shrink-0 text-[var(--blue-accent)]" aria-hidden="true" />
             <div>
-              <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">LinkedIn</p>
+              <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">LinkedIn</p>
               <a
                 href={SITE_META.linkedinUrl}
                 target="_blank"
@@ -55,21 +54,55 @@ const formSubmitTarget = import.meta.env.PUBLIC_FORMSUBMIT_TARGET || SITE_META.e
               </a>
             </div>
           </div>
+          {awsBuilderProfile?.url && (
+            <div class="flex items-start gap-3 p-4">
+              <ExternalLink className="mt-0.5 h-4 w-4 shrink-0 text-[var(--blue-accent)]" aria-hidden="true" />
+              <div>
+                <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">AWS Builder Center</p>
+                <a
+                  href={awsBuilderProfile.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-magnetic
+                  class="mt-0.5 inline-block text-sm font-semibold text-[var(--blue-accent)] underline underline-offset-4 hover:text-[var(--blue-accent-hover)]"
+                >
+                  AWS Builder Center ({awsBuilderProfile.handle})
+                </a>
+              </div>
+            </div>
+          )}
+          {githubProfile?.url && (
+            <div class="flex items-start gap-3 p-4">
+              <ExternalLink className="mt-0.5 h-4 w-4 shrink-0 text-[var(--blue-accent)]" aria-hidden="true" />
+              <div>
+                <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">GitHub</p>
+                <a
+                  href={githubProfile.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-magnetic
+                  class="mt-0.5 inline-block text-sm font-semibold text-[var(--blue-accent)] underline underline-offset-4 hover:text-[var(--blue-accent-hover)]"
+                >
+                  github.com/RONALD-REX-7
+                </a>
+              </div>
+            </div>
+          )}
           <div class="flex items-start gap-3 p-4">
             <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--copper-ink)]" aria-hidden="true" />
             <div>
-              <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">Location</p>
+              <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">Location</p>
               <p class="mt-0.5 text-sm font-medium text-[var(--ink-primary)]">{SITE_META.location}</p>
             </div>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-4 pt-1 text-xs font-semibold">
-          <a href="/projects" class="inline-flex items-center gap-1 text-[var(--ink-primary)] hover:text-[var(--blue-accent)] hover:underline">
+          <a href="/#projects" class="inline-flex items-center gap-1 text-[var(--ink-primary)] hover:text-[var(--blue-accent)] hover:underline">
             Explore Projects
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
-          <a href="/credentials" class="inline-flex items-center gap-1 text-[var(--ink-primary)] hover:text-[var(--blue-accent)] hover:underline">
+          <a href="/#credentials" class="inline-flex items-center gap-1 text-[var(--ink-primary)] hover:text-[var(--blue-accent)] hover:underline">
             View Credentials
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>

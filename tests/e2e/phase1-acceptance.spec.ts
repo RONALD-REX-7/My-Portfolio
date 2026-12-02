@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page, Request, Response } from '@playwright/test';
 
-const PRIMARY_ROUTES = ['/', '/about', '/projects', '/credentials'] as const;
+const PRIMARY_ROUTES = ['/', '/projects/sih26025'] as const;
 const PROJECT_SPECS = [
   {
     slug: 'sih26025',
@@ -39,13 +39,10 @@ const PROJECT_SPECS = [
 
 const ALL_HTML_ROUTES = [
   '/',
-  '/about',
-  '/projects',
   '/projects/sih26025',
   '/projects/lumaguard',
   '/projects/quartzsentry',
   '/projects/embeddedlab-os',
-  '/credentials',
 ] as const;
 
 const AWS_CERT_CASES = [
@@ -74,6 +71,8 @@ const AWS_CERT_CASES = [
 const ALLOWED_CONTACT_HREFS = new Set([
   'mailto:ronaldrexch@gmail.com',
   'https://www.linkedin.com/in/ron-rex',
+  'https://builder.aws.com/community/ronaldrex',
+  'https://github.com/RONALD-REX-7',
 ]);
 
 interface RuntimeTelemetry {
@@ -561,8 +560,8 @@ async function assertR4ComplianceOnCurrentPage(page: Page, route: string): Promi
     if (/\/certificates\//i.test(action.href)) {
       expect(action.hasDownload, `${route}: Certificate PDF must never carry download attribute`).toBe(false);
     }
-    if (route !== '/credentials') {
-      expect(action.href, `${route}: CV download forbidden outside /credentials`).not.toMatch(/RONALD%20REX%20CV\.pdf/i);
+    if (route !== '/') {
+      expect(action.href, `${route}: CV download forbidden outside /#credentials`).not.toMatch(/RONALD%20REX%20CV\.pdf/i);
     }
   }
   expect(audit.bodyText, `${route}: Resume/CV placeholder text forbidden`).not.toMatch(
@@ -604,12 +603,12 @@ test.describe('Tier 1 — Core Feature Coverage (R1–R4)', () => {
       await expect(page.locator('main')).toBeVisible();
     }
 
-    // Verify sitemap.xml resolves 200 and includes all 8 HTML routes
+    // Verify sitemap.xml resolves 200 and includes / and all 4 case studies
     const sitemapResponse = await page.request.get('/sitemap.xml');
     expect(sitemapResponse.status()).toBe(200);
     const sitemapText = await sitemapResponse.text();
     for (const route of ALL_HTML_ROUTES) {
-      const escapedRoute = route === '/' ? '<loc>[^<]+/</loc>' : `${route}</loc>`;
+      const escapedRoute = route === '/' ? '<loc>[^<]+/</loc>' : `${route}/?</loc>`;
       expect(sitemapText, `sitemap.xml missing ${route}`).toMatch(new RegExp(escapedRoute));
     }
 
@@ -639,7 +638,9 @@ test.describe('Tier 1 — Core Feature Coverage (R1–R4)', () => {
         continue;
       }
 
-      expect(href, `External href must be https:// (${href})`).toMatch(/^https:\/\//i);
+      expect(href, `External href must be https:// or verified SkillRack (${href})`).toMatch(
+        /^(https:\/\/|http:\/\/www\.skillrack\.com\/)/i,
+      );
     }
 
     for (const internalPath of internalPaths) {
@@ -655,15 +656,12 @@ test.describe('Tier 1 — Core Feature Coverage (R1–R4)', () => {
     assertCleanTelemetry(telemetry, 'T1-01');
   });
 
-  test('T1-02: Global navigation preserves 4 primary links, brand identity, and active indicator', async ({
+  test('T1-02: Global navigation preserves 4 primary anchor links, brand identity, and active indicator', async ({
     page,
   }) => {
     const routesToCheck = [
-      { route: '/', activeHref: '/' },
-      { route: '/about', activeHref: '/about' },
-      { route: '/projects', activeHref: '/projects' },
-      { route: '/credentials', activeHref: '/credentials' },
-      { route: '/projects/sih26025', activeHref: '/projects' },
+      { route: '/', activeHref: '/#home' },
+      { route: '/projects/sih26025', activeHref: '/#projects' },
     ] as const;
 
     for (const item of routesToCheck) {
@@ -671,26 +669,26 @@ test.describe('Tier 1 — Core Feature Coverage (R1–R4)', () => {
       const header = page.locator('header');
       await expect(header).toBeVisible();
 
-      const brandLink = header.locator('a[href="/"]').first();
+      const brandLink = header.locator('a[href="/#home"]').first();
       await expect(brandLink).toBeVisible();
       const headerText = await header.innerText();
       expect(headerText).toContain('RR');
       expect(headerText).toContain('RONALD REX C H');
 
-      const primaryLinks = page.locator('header nav a[href^="/"]:not([download])');
+      const primaryLinks = page.locator('header nav a[href^="/#"]:not([download])');
       await expect(primaryLinks).toHaveCount(4);
 
       const hrefs = await primaryLinks.evaluateAll((els) =>
         els.map((el) => el.getAttribute('href') ?? ''),
       );
-      expect(hrefs).toEqual(['/', '/about', '/projects', '/credentials']);
+      expect(hrefs).toEqual(['/#home', '/#about', '/#projects', '/#credentials']);
 
       const navResumeLink = page.locator('header nav a[download]').first();
       await expect(navResumeLink).toHaveAttribute('href', '/documents/RONALD%20REX%20RESUME.pdf');
       await expect(navResumeLink).toHaveAttribute('download', 'RONALD REX RESUME.pdf');
 
       const activeLink = page.locator(`header nav a[href="${item.activeHref}"]`);
-      await expect(activeLink).toHaveAttribute('aria-current', 'page');
+      await expect(activeLink).toHaveAttribute('aria-current', 'location');
     }
   });
 
@@ -826,15 +824,15 @@ test.describe('Tier 1 — Core Feature Coverage (R1–R4)', () => {
     expect(mainText).toMatch(/IoT/i);
     expect(mainText).toMatch(/Edge AI/i);
     expect(mainText).toMatch(/TinyML/i);
-    expect(mainText).toMatch(/exploring/i);
+    expect(mainText).toMatch(/exploring|Next:/i);
 
     // Avoid generic cliches specified in R3
     expect(mainText).not.toMatch(/Passionate about technology/i);
     expect(mainText).not.toMatch(/Turning ideas into reality/i);
 
-    // Hero/homepage CTAs to /projects and /about
-    await expect(main.locator('a[href="/projects"]').first()).toBeVisible();
-    await expect(main.locator('a[href="/about"]').first()).toBeVisible();
+    // Hero/homepage anchor CTAs to #projects and #about
+    await expect(main.locator('a[href="#projects"]').first()).toBeVisible();
+    await expect(main.locator('a[href="#about"]').first()).toBeVisible();
 
     // All 4 AWS certifications & Aug(ust) 2026
     for (const cert of AWS_CERT_CASES) {
@@ -914,7 +912,7 @@ test.describe('Tier 1 — Core Feature Coverage (R1–R4)', () => {
       }
     }
 
-    const credResponse = await page.goto('/credentials', { waitUntil: 'load' });
+    const credResponse = await page.goto('/#credentials', { waitUntil: 'load' });
     expect(credResponse?.status()).toBe(200);
 
     for (const cert of AWS_CERT_CASES) {
@@ -928,7 +926,7 @@ test.describe('Tier 1 — Core Feature Coverage (R1–R4)', () => {
 });
 
 test.describe('Tier 2 — Boundary, Contrast, Reduced-Motion & R4 Negative Guards', () => {
-  test('T2-01: Zero horizontal overflow across all 8 HTML routes and 5 viewports', async ({ page }) => {
+  test('T2-01: Zero horizontal overflow across HTML routes and 5 viewports', async ({ page }) => {
     const viewport = page.viewportSize();
     expect(viewport).not.toBeNull();
 
@@ -975,7 +973,7 @@ test.describe('Tier 2 — Boundary, Contrast, Reduced-Motion & R4 Negative Guard
 
     // Hover & focus contrast checks on primary interactive links and submit button
     await page.goto('/', { waitUntil: 'load' });
-    const primaryCta = page.locator('main a[href="/projects"]').first();
+    const primaryCta = page.locator('main a[href="#projects"]').first();
     await primaryCta.scrollIntoViewIfNeeded();
     await primaryCta.hover();
     const hoveredCtaContrast = await auditSingleElementContrast(primaryCta);
@@ -985,7 +983,7 @@ test.describe('Tier 2 — Boundary, Contrast, Reduced-Motion & R4 Negative Guard
     }
 
     if (viewport && viewport.width >= 768) {
-      const navLink = page.locator('header nav a[href="/about"]').first();
+      const navLink = page.locator('header nav a[href="/#about"]').first();
       await navLink.hover();
       const hoveredNavContrast = await auditSingleElementContrast(navLink);
       expect(hoveredNavContrast).not.toBeNull();
@@ -1023,7 +1021,7 @@ test.describe('Tier 2 — Boundary, Contrast, Reduced-Motion & R4 Negative Guard
     );
     expect(matchesReduced).toBe(true);
 
-    const heroSvg = page.locator('svg[aria-label*="engineering"]').first();
+    const heroSvg = page.locator('#telemetry-fallback-svg').first();
     await expect(heroSvg).toBeVisible();
     const box = await heroSvg.boundingBox();
     expect(box).not.toBeNull();
@@ -1032,7 +1030,7 @@ test.describe('Tier 2 — Boundary, Contrast, Reduced-Motion & R4 Negative Guard
       expect(box.height).toBeGreaterThan(100);
     }
 
-    const transitionDurationSec = await page.locator('main a[href="/projects"]').first().evaluate((el) => {
+    const transitionDurationSec = await page.locator('main a[href="#projects"]').first().evaluate((el) => {
       const raw = getComputedStyle(el).transitionDuration;
       if (raw.endsWith('ms')) return Number.parseFloat(raw) / 1000;
       if (raw.endsWith('s')) return Number.parseFloat(raw);
@@ -1044,7 +1042,7 @@ test.describe('Tier 2 — Boundary, Contrast, Reduced-Motion & R4 Negative Guard
     if (viewport && viewport.width < 768) {
       await page.emulateMedia({ reducedMotion: 'no-preference' });
       await page.goto('/', { waitUntil: 'load' });
-      const mobileSvg = page.locator('svg[aria-label*="engineering"]').first();
+      const mobileSvg = page.locator('#telemetry-fallback-svg').first();
       await expect(mobileSvg).toBeVisible();
       const mobileBox = await mobileSvg.boundingBox();
       expect(mobileBox).not.toBeNull();
@@ -1113,8 +1111,8 @@ test.describe('Tier 2 — Boundary, Contrast, Reduced-Motion & R4 Negative Guard
     await expect(menuToggle).toHaveAttribute('aria-expanded', 'true');
 
     const drawer = await getMobileMenuContainer(page, menuToggle);
-    for (const expectedPath of ['/', '/about', '/projects', '/credentials', '#contact']) {
-      const link = drawer.locator(`a[href="${expectedPath}"], a[href="/${expectedPath}"]`).filter({
+    for (const expectedPath of ['/#home', '/#about', '/#projects', '/#credentials', '#contact']) {
+      const link = drawer.locator(`a[href="${expectedPath}"]`).filter({
         visible: true,
       });
       expect(
@@ -1127,14 +1125,14 @@ test.describe('Tier 2 — Boundary, Contrast, Reduced-Motion & R4 Negative Guard
     await expect(menuToggle).toHaveAttribute('aria-expanded', 'false');
     await expect(menuToggle).toBeFocused();
 
-    // Re-open and navigate to /projects via mobile drawer
+    // Re-open and navigate to #projects via mobile drawer
     await menuToggle.click();
     await expect(menuToggle).toHaveAttribute('aria-expanded', 'true');
-    const projectsDrawerLink = drawer.locator('a[href="/projects"]').filter({ visible: true }).first();
+    const projectsDrawerLink = drawer.locator('a[href="/#projects"]').filter({ visible: true }).first();
     await projectsDrawerLink.click();
 
-    await expect(page).toHaveURL(/\/projects\/?$/);
-    await expect(page.locator('main h1')).toBeVisible();
+    await expect(page).toHaveURL(/\/#projects$/);
+    await expect(page.locator('#projects')).toBeVisible();
     const toggleAfterNav = await getMobileMenuToggle(page);
     await expect(toggleAfterNav).toHaveAttribute('aria-expanded', 'false');
   });
@@ -1142,7 +1140,7 @@ test.describe('Tier 2 — Boundary, Contrast, Reduced-Motion & R4 Negative Guard
   test('T2-06: R4 Negative Guard — Zero prohibited specialisations and non-Phase-1 sections', async ({
     page,
   }) => {
-    const routesToScan = ['/', '/about', '/projects', '/projects/sih26025', '/credentials'] as const;
+    const routesToScan = ALL_HTML_ROUTES;
     for (const route of routesToScan) {
       await page.goto(route, { waitUntil: 'load' });
       await settleScrollReveals(page);
@@ -1211,7 +1209,7 @@ test.describe('Tier 2 — Boundary, Contrast, Reduced-Motion & R4 Negative Guard
 });
 
 test.describe('Tier 3 — Cross-Feature Combinations', () => {
-  test('T3-01: Homepage CTA -> Projects -> QUARTZSENTRY detail -> Evidence boundary -> Back to Projects', async ({
+  test('T3-01: Homepage CTA -> #projects -> QUARTZSENTRY detail -> Evidence boundary -> Back to Projects', async ({
     page,
   }) => {
     const viewport = page.viewportSize();
@@ -1222,12 +1220,8 @@ test.describe('Tier 3 — Cross-Feature Combinations', () => {
     const telemetry = attachRuntimeTelemetry(page);
 
     await page.goto('/', { waitUntil: 'load' });
-    await page.locator('main a[href="/projects"]').first().click();
-    await expect(page).toHaveURL(/\/projects\/?$/);
-    await expect(page.locator('header nav a[href="/projects"]')).toHaveAttribute(
-      'aria-current',
-      'page',
-    );
+    await page.locator('main a[href="#projects"]').first().click();
+    await expect(page).toHaveURL(/\/#projects$/);
 
     await page.locator('main a[href="/projects/quartzsentry"]').first().click();
     await expect(page).toHaveURL(/\/projects\/quartzsentry\/?$/);
@@ -1243,8 +1237,8 @@ test.describe('Tier 3 — Cross-Feature Combinations', () => {
       page.locator('main a[href^="https://quartzsentry-prototype.vercel.app"]').first(),
     ).toBeVisible();
 
-    await page.locator('main a[href="/projects"]').first().click();
-    await expect(page).toHaveURL(/\/projects\/?$/);
+    await page.locator('main a[href="/#projects"]').first().click();
+    await expect(page).toHaveURL(/\/#projects$/);
 
     const hasOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
@@ -1296,7 +1290,7 @@ test.describe('Tier 3 — Cross-Feature Combinations', () => {
     assertCleanTelemetry(telemetry, 'T3-02');
   });
 
-  test('T3-03: About CTA -> /about Education/TANCAM/Profiles -> /credentials Credly + contrast + R4', async ({
+  test('T3-03: About anchor -> Education/TANCAM/Profiles -> Credentials Credly + contrast + R4', async ({
     page,
   }) => {
     const viewport = page.viewportSize();
@@ -1307,9 +1301,8 @@ test.describe('Tier 3 — Cross-Feature Combinations', () => {
     const telemetry = attachRuntimeTelemetry(page);
 
     await page.goto('/', { waitUntil: 'load' });
-    await page.locator('main a[href="/about"]').first().click();
-    await expect(page).toHaveURL(/\/about\/?$/);
-    await expect(page.locator('header nav a[href="/about"]')).toHaveAttribute('aria-current', 'page');
+    await page.locator('main a[href="#about"]').first().click();
+    await expect(page).toHaveURL(/\/#about$/);
 
     const aboutText = await page.locator('main').innerText();
     expect(aboutText).toContain('May 2028');
@@ -1323,23 +1316,20 @@ test.describe('Tier 3 — Cross-Feature Combinations', () => {
       'https://www.credly.com/users/ronaldrex',
       'http://www.skillrack.com/profile/540874/67b541ed6b50db634aa2f9e1d7a420fc284203a8',
       'https://skillsprofile.skillbuilder.aws/user/ron',
+      'https://builder.aws.com/community/ronaldrex',
     ]) {
       await expect(page.locator(`main a[href="${profileUrl}"]`).first()).toBeVisible();
     }
 
-    await page.locator('header nav a[href="/credentials"]').first().click();
-    await expect(page).toHaveURL(/\/credentials\/?$/);
-    await expect(page.locator('header nav a[href="/credentials"]')).toHaveAttribute(
-      'aria-current',
-      'page',
-    );
+    await page.locator('header nav a[href="/#credentials"]').first().click();
+    await expect(page).toHaveURL(/\/#credentials$/);
 
     for (const cert of AWS_CERT_CASES) {
       await expect(page.locator(`main a[href="${cert.credlyUrl}"]`).first()).toBeVisible();
     }
 
     await settleScrollReveals(page);
-    await assertR4ComplianceOnCurrentPage(page, '/credentials');
+    await assertR4ComplianceOnCurrentPage(page, '/');
     const contrastViolations = await auditContrastOnPage(page);
     expect(contrastViolations).toEqual([]);
     assertCleanTelemetry(telemetry, 'T3-03');
@@ -1349,7 +1339,7 @@ test.describe('Tier 3 — Cross-Feature Combinations', () => {
     const viewport = page.viewportSize();
     test.skip(!viewport || viewport.width < 768, 'Desktop/tablet header #contact test runs at >=768px');
 
-    for (const route of ['/about', '/credentials'] as const) {
+    for (const route of ['/projects/sih26025', '/projects/lumaguard'] as const) {
       await page.goto(route, { waitUntil: 'load' });
       const headerContact = page.locator('header a[href$="#contact"]').first();
       await expect(headerContact).toBeVisible();
@@ -1370,7 +1360,7 @@ test.describe('Tier 3 — Cross-Feature Combinations', () => {
 });
 
 test.describe('Tier 4 — Real-World Application Scenarios', () => {
-  test('T4-01: Recruiter / Engineering Reviewer complete multi-page audit journey', async ({
+  test('T4-01: Recruiter / Engineering Reviewer complete audit journey', async ({
     page,
   }) => {
     const viewport = page.viewportSize();
@@ -1390,23 +1380,18 @@ test.describe('Tier 4 — Real-World Application Scenarios', () => {
       expect(homeMainText).toMatch(cert.pattern);
     }
 
+    // Navigate anchors on homepage
+    await page.locator('header nav a[href="/#about"]').first().click();
+    await expect(page).toHaveURL(/\/#about$/);
+    await page.locator('header nav a[href="/#credentials"]').first().click();
+    await expect(page).toHaveURL(/\/#credentials$/);
+
     // Drill into MINE GUARD (SIH26025)
     await page.locator('main a[href="/projects/sih26025"]').first().click();
     await expect(page).toHaveURL(/\/projects\/sih26025\/?$/);
     await expect(page.locator('main h1')).toContainText('MINE GUARD (SIH26025)');
     expect(await page.locator('main').innerText()).toMatch(/Evidence\s*(&|and)\s*Reality Boundary/i);
     await assertR4ComplianceOnCurrentPage(page, '/projects/sih26025');
-
-    // Navigate to About & Credentials via header nav
-    await page.locator('header nav a[href="/about"]').first().click();
-    await expect(page).toHaveURL(/\/about\/?$/);
-    await expect(page.locator('main h1')).toBeVisible();
-    await assertR4ComplianceOnCurrentPage(page, '/about');
-
-    await page.locator('header nav a[href="/credentials"]').first().click();
-    await expect(page).toHaveURL(/\/credentials\/?$/);
-    await expect(page.locator('main h1')).toBeVisible();
-    await assertR4ComplianceOnCurrentPage(page, '/credentials');
 
     // Jump to closing #contact and validate form feedback
     await page.locator('header a[href$="#contact"]').first().click();
@@ -1426,13 +1411,13 @@ test.describe('Tier 4 — Real-World Application Scenarios', () => {
     const telemetry = attachRuntimeTelemetry(page);
     await page.goto('/', { waitUntil: 'load' });
 
-    // Open mobile drawer and go to Projects
+    // Open mobile drawer and go to #projects
     let toggle = await getMobileMenuToggle(page);
     await expect(toggle).toBeVisible();
     await toggle.click();
     let drawer = await getMobileMenuContainer(page, toggle);
-    await drawer.locator('a[href="/projects"]').filter({ visible: true }).first().click();
-    await expect(page).toHaveURL(/\/projects\/?$/);
+    await drawer.locator('a[href="/#projects"]').filter({ visible: true }).first().click();
+    await expect(page).toHaveURL(/\/#projects$/);
 
     // Open LumaGuard case study and verify Stage 4 + no fabricated demo button
     await page.locator('main a[href="/projects/lumaguard"]').first().click();

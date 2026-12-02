@@ -39,23 +39,23 @@ const { project, prevProject, nextProject } = Astro.props;
 ---
 
 <BaseLayout
-  title={`${project.title} — ${SITE_META.displayName}`}
+  title={`${project.title} - ${SITE_META.displayName}`}
   description={project.tagline}
 >
   <!-- Case Study Hero & Breadcrumbs -->
-  <section class="bg-eng-grid border-b border-[var(--border-subtle)] py-12 sm:py-16">
+  <section class="bg-eng-canvas border-b border-[var(--border-subtle)] py-12 sm:py-16">
     <Container>
       <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 font-mono text-xs text-[var(--ink-muted)]">
-        <a href="/" class="hover:text-[var(--blue-accent)] hover:underline">Home</a>
+        <a href="/#home" class="hover:text-[var(--blue-accent)] hover:underline">Home</a>
         <span aria-hidden="true">/</span>
-        <a href="/projects" class="hover:text-[var(--blue-accent)] hover:underline">Projects</a>
+        <a href="/#projects" class="hover:text-[var(--blue-accent)] hover:underline">Projects</a>
         <span aria-hidden="true">/</span>
         <span class="font-semibold text-[var(--ink-primary)]" aria-current="page">{project.title}</span>
       </nav>
 
       <div class="mt-5 flex flex-wrap items-center justify-between gap-4">
         <a
-          href="/projects"
+          href="/#projects"
           class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--blue-accent)] hover:underline"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
@@ -98,9 +98,9 @@ const { project, prevProject, nextProject } = Astro.props;
       <dl class="mt-10 grid divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/85 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
         {project.metrics.map((metric) => (
           <div class="px-4 py-3.5">
-            <dt class="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">{metric.label}</dt>
+            <dt class="font-mono text-xs uppercase tracking-wider text-[var(--ink-muted)]">{metric.label}</dt>
             <dd class="mt-1 font-mono text-sm font-bold tabular-nums text-[var(--ink-primary)]">{metric.value}</dd>
-            <dd class="mt-0.5 text-[11px] text-[var(--ink-secondary)]">{metric.basis}</dd>
+            <dd class="mt-0.5 text-xs text-[var(--ink-secondary)]">{metric.basis}</dd>
           </div>
         ))}
       </dl>
@@ -174,10 +174,7 @@ const { project, prevProject, nextProject } = Astro.props;
         <div class="space-y-12 lg:col-span-8">
           <!-- 01 · Problem Definition & Objectives -->
           <section id="problem-objectives" class="scroll-mt-24">
-            <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--copper-ink)]">
-              01 · Problem Definition &amp; Objectives
-            </p>
-            <h2 class="mt-2 text-2xl font-bold text-[var(--ink-primary)]">Engineering Problem</h2>
+            <h2 class="text-2xl font-bold text-[var(--ink-primary)]">Engineering Problem</h2>
             <p class="mt-3 max-w-[68ch] text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
               {project.problemDefinition}
             </p>
@@ -185,7 +182,7 @@ const { project, prevProject, nextProject } = Astro.props;
             <h3 class="mt-6 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--ink-primary)]">
               Intended Outcomes
             </h3>
-            <ul class="mt-3 space-y-2.5 text-sm text-[var(--ink-secondary)]">
+            <ul class="mt-3 max-w-[68ch] space-y-2.5 text-sm text-[var(--ink-secondary)]">
               {project.objectives.map((goal) => (
                 <li class="flex items-start gap-2.5">
                   <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--blue-accent)]" aria-hidden="true" />
@@ -198,10 +195,7 @@ const { project, prevProject, nextProject } = Astro.props;
           <!-- 02 · System Architecture & Verified Diagram -->
           <section id="system-architecture" class="scroll-mt-24 space-y-6 border-t border-[var(--border-subtle)] pt-10">
             <div>
-              <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--copper-ink)]">
-                02 · System Architecture
-              </p>
-              <h2 class="mt-2 text-2xl font-bold text-[var(--ink-primary)]">Architecture &amp; Signal Flow</h2>
+              <h2 class="text-2xl font-bold text-[var(--ink-primary)]">Architecture &amp; Signal Flow</h2>
               <p class="mt-3 max-w-[68ch] text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
                 {project.architectureSummary}
               </p>
@@ -214,12 +208,12 @@ const { project, prevProject, nextProject } = Astro.props;
                 <div class="bg-[var(--bg-surface-elevated)] p-4 sm:p-5">
                   <div class="flex flex-wrap items-center justify-between gap-1.5">
                     <p class="text-sm font-bold text-[var(--ink-primary)]">{sub.name}</p>
-                    <span class="font-mono text-[11px] font-semibold text-[var(--blue-accent)]">
+                    <span class="font-mono text-xs font-semibold text-[var(--blue-accent)]">
                       {sub.interfaceOrModule}
                     </span>
                   </div>
                   <p class="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">{sub.detail}</p>
-                  <p class="mt-2 font-mono text-[11px] font-medium text-[var(--copper-ink)]">{sub.status}</p>
+                  <p class="mt-2 font-mono text-xs font-medium text-[var(--copper-ink)]">{sub.status}</p>
                 </div>
               ))}
             </div>
@@ -228,11 +222,8 @@ const { project, prevProject, nextProject } = Astro.props;
           <!-- 03 · Implementation & Engineering Decisions -->
           <section id="implementation-decisions" class="scroll-mt-24 space-y-6 border-t border-[var(--border-subtle)] pt-10">
             <div>
-              <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--copper-ink)]">
-                03 · Implementation &amp; Design Rationale
-              </p>
-              <h2 class="mt-2 text-2xl font-bold text-[var(--ink-primary)]">Technical Implementation Details</h2>
-              <ul class="mt-4 space-y-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
+              <h2 class="text-2xl font-bold text-[var(--ink-primary)]">Technical Implementation Details</h2>
+              <ul class="mt-4 max-w-[68ch] space-y-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
                 {project.implementationHighlights.map((item) => (
                   <li class="flex items-start gap-2.5">
                     <Layers className="mt-1 h-4 w-4 shrink-0 text-[var(--blue-accent)]" aria-hidden="true" />
@@ -244,7 +235,7 @@ const { project, prevProject, nextProject } = Astro.props;
 
             <div class="border-t border-[var(--border-subtle)] pt-6">
               <h3 class="text-lg font-bold text-[var(--ink-primary)]">Key Engineering Decisions</h3>
-              <ul class="mt-3 space-y-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+              <ul class="mt-3 max-w-[68ch] space-y-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
                 {project.technicalDecisions.map((decision) => (
                   <li class="flex items-start gap-2.5">
                     <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--copper-accent)]" aria-hidden="true" />
@@ -258,11 +249,8 @@ const { project, prevProject, nextProject } = Astro.props;
           <!-- 04 · Verified Contributions & Engineering Challenges -->
           <section id="contributions-challenges" class="scroll-mt-24 space-y-6 border-t border-[var(--border-subtle)] pt-10">
             <div>
-              <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--copper-ink)]">
-                04 · Verified Individual Contributions
-              </p>
-              <h2 class="mt-2 text-2xl font-bold text-[var(--ink-primary)]">My Direct Engineering Work</h2>
-              <ul class="mt-4 space-y-2.5 text-sm text-[var(--ink-secondary)]">
+              <h2 class="text-2xl font-bold text-[var(--ink-primary)]">My Direct Engineering Work</h2>
+              <ul class="mt-4 max-w-[68ch] space-y-2.5 text-sm text-[var(--ink-secondary)]">
                 {project.verifiedContributions.map((item) => (
                   <li class="flex items-start gap-2.5">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-verified-ink)]" aria-hidden="true" />
@@ -274,7 +262,7 @@ const { project, prevProject, nextProject } = Astro.props;
 
             <div class="border-t border-[var(--border-subtle)] pt-6">
               <h3 class="text-lg font-bold text-[var(--ink-primary)]">Technical Challenges</h3>
-              <ul class="mt-3 space-y-2.5 text-sm text-[var(--ink-secondary)]">
+              <ul class="mt-3 max-w-[68ch] space-y-2.5 text-sm text-[var(--ink-secondary)]">
                 {project.challenges.map((challenge) => (
                   <li class="flex items-start gap-2.5">
                     <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--navy-surface)]" aria-hidden="true" />
@@ -288,11 +276,8 @@ const { project, prevProject, nextProject } = Astro.props;
           <!-- 05 · Verified Results, Visual Evidence & Future Scope -->
           <section id="results-future" class="scroll-mt-24 space-y-6 border-t border-[var(--border-subtle)] pt-10">
             <div>
-              <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--copper-ink)]">
-                05 · Verified Outcomes &amp; Future Scope
-              </p>
-              <h2 class="mt-2 text-2xl font-bold text-[var(--ink-primary)]">Verified Results &amp; Demonstrations</h2>
-              <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+              <h2 class="text-2xl font-bold text-[var(--ink-primary)]">Verified Results &amp; Demonstrations</h2>
+              <ul class="mt-4 max-w-[68ch] space-y-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
                 {project.verifiedResults.map((result) => (
                   <li class="flex items-start gap-2.5">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-verified-ink)]" aria-hidden="true" />
@@ -315,7 +300,7 @@ const { project, prevProject, nextProject } = Astro.props;
                         decoding="async"
                         class="w-full object-cover"
                       />
-                      <figcaption class="border-t border-[var(--border-subtle)] px-3 py-2 font-mono text-[11px] text-[var(--ink-secondary)]">
+                      <figcaption class="border-t border-[var(--border-subtle)] px-3 py-2 font-mono text-xs text-[var(--ink-secondary)]">
                         {item.caption}
                       </figcaption>
                     </figure>
@@ -323,7 +308,7 @@ const { project, prevProject, nextProject } = Astro.props;
                 </div>
               </div>
             ) : (
-              <div class="rounded-[var(--radius-sm)] border border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-3 text-xs leading-relaxed text-[var(--ink-secondary)]">
+              <div class="max-w-[68ch] rounded-[var(--radius-sm)] border border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-3 text-xs leading-relaxed text-[var(--ink-secondary)]">
                 <span class="font-mono font-semibold text-[var(--ink-primary)]">Visual Documentation Note: </span>
                 {project.mediaNote}
               </div>
@@ -334,7 +319,7 @@ const { project, prevProject, nextProject } = Astro.props;
                 <Compass className="h-4 w-4 text-[var(--blue-accent)]" aria-hidden="true" />
                 <h3 class="text-base font-bold">Proposed Future Scope (Not Yet Implemented)</h3>
               </div>
-              <ul class="mt-3 space-y-2 text-sm text-[var(--ink-secondary)]">
+              <ul class="mt-3 max-w-[68ch] space-y-2 text-sm text-[var(--ink-secondary)]">
                 {project.futureScope.map((item) => (
                   <li class="flex items-start gap-2.5">
                     <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--copper-accent)]" aria-hidden="true" />
@@ -357,7 +342,7 @@ const { project, prevProject, nextProject } = Astro.props;
           data-cursor-label="Previous"
           class="group rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] p-4 transition-colors hover:border-[var(--blue-accent)]"
         >
-          <span class="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+          <span class="inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wider text-[var(--ink-muted)]">
             <ArrowLeft className="h-3 w-3" aria-hidden="true" />
             Previous Case Study
           </span>
@@ -367,7 +352,7 @@ const { project, prevProject, nextProject } = Astro.props;
         </a>
 
         <a
-          href="/projects"
+          href="/#projects"
           class="flex items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--blue-accent)] hover:text-[var(--blue-accent)]"
         >
           View All 4 Projects
@@ -378,7 +363,7 @@ const { project, prevProject, nextProject } = Astro.props;
           data-cursor-label="Next"
           class="group rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] p-4 text-right transition-colors hover:border-[var(--blue-accent)]"
         >
-          <span class="inline-flex items-center justify-end gap-1 font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+          <span class="inline-flex items-center justify-end gap-1 font-mono text-xs uppercase tracking-wider text-[var(--ink-muted)]">
             Next Case Study
             <ArrowRight className="h-3 w-3" aria-hidden="true" />
           </span>

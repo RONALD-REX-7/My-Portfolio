@@ -1,0 +1,7 @@
+# Cloudflare Pages legacy route continuity redirects (strictly 301 to single-page anchors)
+/about /#about 301
+/about/ /#about 301
+/projects /#projects 301
+/projects/ /#projects 301
+/credentials /#credentials 301
+/credentials/ /#credentials 301

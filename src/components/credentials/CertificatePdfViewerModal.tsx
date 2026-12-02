@@ -220,7 +220,7 @@ export function CertificatePdfViewerModal() {
             )}
           </div>
 
-          <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5 text-[11px] text-[var(--ink-secondary)] sm:px-6">
+          <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs text-[var(--ink-secondary)] sm:px-6">
             <span className="font-mono">On mobile browsers without inline PDF plugins, select “Open in New Tab”.</span>
             {activeDoc.secondaryVerificationUrl && (
               <a
