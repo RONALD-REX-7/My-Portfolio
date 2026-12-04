@@ -230,6 +230,17 @@ export function CertificatePdfViewerModal() {
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </div>
+            ) : /\.(png|jpe?g|webp)$/i.test(activeDoc.pdfUrl) ? (
+              <div className="flex h-full w-full items-center justify-center overflow-auto p-4">
+                <img
+                  key={activeDoc.pdfUrl}
+                  src={activeDoc.pdfUrl}
+                  alt={`${activeDoc.title} certificate`}
+                  className="max-h-full max-w-full rounded-[var(--radius-sm)] object-contain shadow-[var(--shadow-sm)]"
+                  onLoad={() => setLoadState('loaded')}
+                  onError={() => setLoadState('error')}
+                />
+              </div>
             ) : (
               <iframe
                 key={activeDoc.pdfUrl}

@@ -7,8 +7,8 @@ test.describe('Phase 4 — Credentials, PDF Viewer & Cylindrical Carousel', () =
 
     for (const cred of ALL_13_CREDENTIALS) {
       const response = await request.get(cred.pdfUrl);
-      expect(response.status(), `PDF HTTP 200 expected for ${cred.title}: ${cred.pdfUrl}`).toBe(200);
-      expect(response.headers()['content-type'] ?? '').toMatch(/application\/pdf/i);
+      expect(response.status(), `Certificate asset HTTP 200 expected for ${cred.title}: ${cred.pdfUrl}`).toBe(200);
+      expect(response.headers()['content-type'] ?? '').toMatch(/image\/png|application\/pdf/i);
     }
   });
 
