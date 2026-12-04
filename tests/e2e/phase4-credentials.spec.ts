@@ -7,8 +7,8 @@ test.describe('Phase 4 — Credentials, PDF Viewer & Cylindrical Carousel', () =
 
     for (const cred of ALL_13_CREDENTIALS) {
       const response = await request.get(cred.pdfUrl);
-      expect(response.status(), `PDF HTTP 200 expected for ${cred.title}: ${cred.pdfUrl}`).toBe(200);
-      expect(response.headers()['content-type'] ?? '').toMatch(/application\/pdf/i);
+      expect(response.status(), `Certificate asset HTTP 200 expected for ${cred.title}: ${cred.pdfUrl}`).toBe(200);
+      expect(response.headers()['content-type'] ?? '').toMatch(/image\/png|application\/pdf/i);
     }
   });
 
@@ -111,7 +111,7 @@ test.describe('Phase 4 — Credentials, PDF Viewer & Cylindrical Carousel', () =
     await expect(reducedRegion.getByRole('button', { name: /reduced motion/i })).toBeDisabled();
   });
 
-  test('P4-04: Accessible universal PDF viewer modal opens, blocks scroll, restores focus on Escape', async ({
+  test('P4-04: Accessible universal document viewer modal opens, blocks scroll, restores focus on Escape', async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -132,10 +132,10 @@ test.describe('Phase 4 — Credentials, PDF Viewer & Cylindrical Carousel', () =
     await expect(dialog).toContainText('Internship Programme - Solidworks Design & Implementation');
     await expect(dialog.getByRole('link', { name: /Open in New Tab/i })).toBeVisible();
 
-    const iframe = dialog.locator('iframe');
-    await expect(iframe).toHaveAttribute(
+    const certificateImage = dialog.locator('img');
+    await expect(certificateImage).toHaveAttribute(
       'src',
-      /111924EC01135%20RONALD%20REX%20C%20H%20TANCAM%20Internship\.pdf/,
+      /111924EC01135%20RONALD%20REX%20C%20H%20TANCAM%20Internship\.png/,
     );
 
     const bodyOverflow = await page.evaluate(() => document.body.style.overflow);
