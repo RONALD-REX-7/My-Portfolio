@@ -13,12 +13,12 @@
   role="region"
   aria-label="Portfolio introduction sequence"
   style="background-color:#F7F7F4;"
-  class="fixed inset-0 z-[var(--z-intro)] flex items-center justify-center bg-[var(--bg-canvas)] px-6 transition-opacity duration-500 ease-out"
+  class="fixed inset-0 z-[var(--z-intro)] flex items-center justify-center bg-[var(--bg-canvas)] px-6 transition-opacity duration-300 ease-out"
 >
   <button
     id="rr-intro-skip"
     type="button"
-    class="fixed right-6 top-6 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-3.5 py-2 font-mono text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--blue-accent)] hover:text-[var(--blue-accent)]"
+    class="fixed bottom-6 right-6 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-3.5 py-2 font-mono text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--blue-accent)] hover:text-[var(--blue-accent)] sm:bottom-8 sm:right-8"
   >
     Skip Intro
   </button>
@@ -98,20 +98,30 @@
     let timerA = 0;
     let timerB = 0;
 
-    const dismissNow = () => {
+    const dismissNow = (event) => {
+      if (event) {
+        event.preventDefault?.();
+        event.stopPropagation?.();
+      }
       if (dismissed) return;
       dismissed = true;
       window.clearTimeout(timerA);
       window.clearTimeout(timerB);
       el.style.opacity = '0';
-      el.style.pointerEvents = 'none';
-      window.setTimeout(() => el.remove(), 420);
+      el.style.pointerEvents = 'auto';
+      window.setTimeout(() => el.remove(), 320);
     };
 
+    el.addEventListener('click', (event) => {
+      if (dismissed) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    });
     skipBtn?.addEventListener('click', dismissNow);
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') {
-        dismissNow();
+        dismissNow(event);
       }
     });
 

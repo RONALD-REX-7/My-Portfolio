@@ -12,9 +12,10 @@ import { Download } from 'lucide-react';
 interface Props {
   title: string;
   description: string;
+  noindex?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, noindex = false } = Astro.props;
 const currentPath = Astro.url.pathname;
 const productionOrigin = 'https://ronaldrex-portfolio.pages.dev';
 const canonicalUrl = new URL(currentPath, Astro.site ?? productionOrigin).toString();
@@ -73,6 +74,7 @@ function isNavActive(sectionId: string): boolean {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#F7F7F4" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -200,46 +202,92 @@ function isNavActive(sectionId: string): boolean {
           }
         });
 
-        // Scroll-spy highlight for continuous homepage anchor links
-        const sectionNavLinks = Array.from(drawer.querySelectorAll('a[data-nav-section]')).filter(
-          (el) => el.getAttribute('data-nav-section') !== 'contact',
-        );
-        const sections = sectionNavLinks
-          .map((link) => {
-            const id = link.getAttribute('data-nav-section');
-            return id ? { id, el: document.getElementById(id) } : null;
-          })
-          .filter((entry) => Boolean(entry && entry.el));
+        // Deterministic scroll-spy highlight across all continuous homepage sections
+        const initScrollSpy = () => {
+          const allNavLinks = Array.from(drawer.querySelectorAll('a[data-nav-section]'));
+          const sectionMap = [
+            { id: 'home', nav: 'home' },
+            { id: 'about', nav: 'about' },
+            { id: 'capabilities', nav: 'about' },
+            { id: 'projects', nav: 'projects' },
+            { id: 'education', nav: 'projects' },
+            { id: 'credentials', nav: 'credentials' },
+            { id: 'contact', nav: 'contact' },
+          ]
+            .map((item) => ({ ...item, el: document.getElementById(item.id) }))
+            .filter((item) => Boolean(item.el));
 
-        if (sections.length > 0 && 'IntersectionObserver' in window) {
-          const setActiveNav = (activeId) => {
-            sectionNavLinks.forEach((link) => {
-              const isCurrent = link.getAttribute('data-nav-section') === activeId;
-              if (isCurrent) {
-                link.setAttribute('aria-current', 'location');
-                link.classList.add('bg-[var(--navy-surface)]', 'text-[var(--ink-on-navy)]');
-                link.classList.remove('text-[var(--ink-secondary)]', 'hover:bg-[var(--bg-surface)]', 'hover:text-[var(--ink-primary)]');
-              } else {
-                link.removeAttribute('aria-current');
-                link.classList.remove('bg-[var(--navy-surface)]', 'text-[var(--ink-on-navy)]');
-                link.classList.add('text-[var(--ink-secondary)]', 'hover:bg-[var(--bg-surface)]', 'hover:text-[var(--ink-primary)]');
+          const regularActiveClasses = ['bg-[var(--navy-surface)]', 'text-[var(--ink-on-navy)]'];
+          const regularIdleClasses = ['text-[var(--ink-secondary)]', 'hover:bg-[var(--bg-surface)]', 'hover:text-[var(--ink-primary)]'];
+          const contactActiveClasses = ['border-[var(--navy-surface)]', 'bg-[var(--navy-surface)]', 'text-[var(--ink-on-navy)]'];
+          const contactIdleClasses = ['border-[var(--copper-accent)]/55', 'bg-[var(--copper-soft)]', 'text-[var(--copper-ink)]'];
+
+          const currentPathName = window.location.pathname || '/';
+          const onHomePage = currentPathName === '/' || currentPathName === '/index.html';
+          if (onHomePage && sectionMap.length > 0) {
+            let lastActive = '';
+            const setActiveNav = (activeId) => {
+              if (!activeId || activeId === lastActive) return;
+              lastActive = activeId;
+
+              allNavLinks.forEach((link) => {
+                const section = link.getAttribute('data-nav-section');
+                const isCurrent = section === activeId;
+                const isContact = section === 'contact';
+
+                if (isCurrent) {
+                  link.setAttribute('aria-current', 'location');
+                } else {
+                  link.removeAttribute('aria-current');
+                }
+
+                if (isContact) {
+                  link.classList.toggle(contactActiveClasses[0], isCurrent);
+                  link.classList.toggle(contactActiveClasses[1], isCurrent);
+                  link.classList.toggle(contactActiveClasses[2], isCurrent);
+                  link.classList.toggle(contactIdleClasses[0], !isCurrent);
+                  link.classList.toggle(contactIdleClasses[1], !isCurrent);
+                  link.classList.toggle(contactIdleClasses[2], !isCurrent);
+                } else {
+                  regularActiveClasses.forEach((cls) => link.classList.toggle(cls, isCurrent));
+                  regularIdleClasses.forEach((cls) => link.classList.toggle(cls, !isCurrent));
+                }
+              });
+            };
+
+            const updateActiveSection = () => {
+              const docEl = document.documentElement;
+              const atBottom = window.scrollY + window.innerHeight >= docEl.scrollHeight - 40;
+              if (atBottom && document.getElementById('contact')) {
+                setActiveNav('contact');
+                return;
               }
-            });
-          };
 
-          const navObserver = new IntersectionObserver(
-            (entries) => {
-              const visible = entries
-                .filter((entry) => entry.isIntersecting)
-                .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-              if (visible?.target?.id) {
-                setActiveNav(visible.target.id);
+              const probeY = window.scrollY + Math.min(180, window.innerHeight * 0.28);
+              let currentNav = 'home';
+
+              for (const item of sectionMap) {
+                if (!item.el) continue;
+                const top = item.el.getBoundingClientRect().top + window.scrollY;
+                if (top <= probeY) {
+                  currentNav = item.nav;
+                }
               }
-            },
-            { rootMargin: '-22% 0px -60% 0px', threshold: [0.05, 0.2, 0.5] },
-          );
 
-          sections.forEach((entry) => entry?.el && navObserver.observe(entry.el));
+              setActiveNav(currentNav);
+            };
+
+            updateActiveSection();
+            window.addEventListener('scroll', updateActiveSection, { passive: true });
+            window.addEventListener('resize', updateActiveSection, { passive: true });
+            window.addEventListener('hashchange', updateActiveSection);
+          }
+        };
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', initScrollSpy, { once: true });
+        } else {
+          initScrollSpy();
         }
       })();
     </script>

@@ -106,7 +106,7 @@ export function CarouselItem({
         backfaceVisibility: 'hidden',
         pointerEvents: isFrontFacing ? 'auto' : 'none',
       }}
-      className={`absolute left-1/2 top-0 flex h-[470px] select-none flex-col justify-between overflow-hidden rounded-[var(--radius-md)] border bg-[var(--bg-surface-elevated)] p-4 shadow-[var(--shadow-sm)] transition-[opacity,transform] duration-300 sm:h-[372px] sm:p-5 ${meta.accentClass} ${
+      className={`absolute left-1/2 top-4 flex h-[470px] select-none flex-col justify-between overflow-hidden rounded-[var(--radius-md)] border bg-[var(--bg-surface-elevated)] p-4 shadow-[var(--shadow-sm)] transition-[opacity,transform] duration-300 sm:h-[372px] sm:p-5 ${meta.accentClass} ${
         isActive
           ? 'border-[var(--navy-surface)] ring-1 ring-[var(--navy-surface)]/20 shadow-[var(--shadow-md)]'
           : 'cursor-pointer border-[var(--border-subtle)] hover:border-[var(--blue-accent)]/60'
