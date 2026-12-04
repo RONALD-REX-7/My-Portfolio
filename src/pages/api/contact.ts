@@ -127,7 +127,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
       replyTo: cleanEmail,
       subject: `[Portfolio] ${cleanSubject}`,
       text: [
-        `New inquiry via ronaldrexch.me portfolio`,
+        `New inquiry via ronaldrex-portfolio.pages.dev portfolio`,
         `Name: ${cleanName}`,
         `Email: ${cleanEmail}`,
         `Subject: ${cleanSubject}`,

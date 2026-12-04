@@ -4,7 +4,7 @@ Personal engineering portfolio for **RONALD REX C H** (B.E. Electronics & Commun
 
 ## Architecture & Tech Stack
 - **Framework:** Astro (`output: 'static'`) + React 19 (selective client islands)
-- **Typography:** Locally hosted `Inter` (`@fontsource-variable/inter`) + `IBM Plex Mono` (`@fontsource/ibm-plex-mono`) — zero third-party font requests
+- **Typography:** `Times New Roman` for headings and editorial emphasis; `Arial` for body, UI, labels, and metadata — zero third-party font requests
 - **Styling:** Tailwind CSS v4 with centralised light-theme tokens in [`src/styles/tokens.css`](src/styles/tokens.css)
 - **Motion & 3D:** Lightweight TypeScript WebGL2 telemetry engine ([`src/lib/webglTelemetryEngine.ts`](src/lib/webglTelemetryEngine.ts)) + desktop fine-pointer cursor ([`src/lib/customCursor.ts`](src/lib/customCursor.ts)) with SSR SVG schematic fallback and `prefers-reduced-motion` support
 - **Contact & Analytics:** Validated contact pipeline with Cloudflare Web Analytics (`PUBLIC_CF_ANALYTICS_TOKEN`, cookie-less free tier)

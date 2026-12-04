@@ -35,13 +35,13 @@ test.describe('Portfolio Core Journeys & Responsive Checks', () => {
       await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
       await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
 
-      // Ensure no third-party Google Fonts requests and Inter is active
+      // Ensure no third-party Google Fonts requests and the design-system fonts are active
       const fontInfo = await page.evaluate(() => ({
         bodyFont: getComputedStyle(document.body).fontFamily,
         h1Font: getComputedStyle(document.querySelector('main h1')!).fontFamily,
       }));
-      expect(fontInfo.bodyFont).toMatch(/Inter/i);
-      expect(fontInfo.h1Font).toMatch(/Inter/i);
+      expect(fontInfo.bodyFont).toMatch(/Arial/i);
+      expect(fontInfo.h1Font).toMatch(/Times New Roman/i);
 
       expect(consoleErrors).toEqual([]);
     });

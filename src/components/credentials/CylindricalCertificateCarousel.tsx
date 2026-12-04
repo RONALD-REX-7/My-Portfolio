@@ -161,11 +161,15 @@ export function CylindricalCertificateCarousel({ credentials }: CylindricalCerti
       aria-roledescription="carousel"
       aria-label="Additional credentials and recognitions cylindrical showcase"
       data-hydrated={hydrated ? 'true' : undefined}
+      data-paused={effectivePaused ? 'true' : 'false'}
+      data-hover-paused={isHovered ? 'true' : 'false'}
       tabIndex={0}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      onFocus={() => setIsFocusedWithin(true)}
-      onBlur={(e) => {
+      onPointerEnter={() => setIsHovered(true)}
+      onPointerLeave={() => setIsHovered(false)}
+      onFocusCapture={() => setIsFocusedWithin(true)}
+      onBlurCapture={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
           setIsFocusedWithin(false);
         }
@@ -209,15 +213,21 @@ export function CylindricalCertificateCarousel({ credentials }: CylindricalCerti
         <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--copper-ink)]">
           Wide 3D Cylindrical Showcase - Drag, Swipe, or Select Preview
         </p>
-        <span className="font-mono text-xs text-[var(--ink-secondary)]">
-          {effectivePaused ? (reducedMotion ? 'Static (Reduced Motion)' : 'Paused') : 'Auto-Rotating'}
+        <span data-carousel-status className="font-mono text-xs text-[var(--ink-secondary)]">
+          {reducedMotion
+            ? 'Static (Reduced Motion)'
+            : userPaused
+              ? 'Paused'
+              : effectivePaused
+                ? 'Paused (Hover)'
+                : 'Auto-Rotating'}
         </span>
       </div>
 
       {/* True CSS 3D Perspective Cylinder */}
       <div
         data-cursor-label="Drag 3D"
-        className="relative mx-auto h-[488px] w-full overflow-hidden touch-pan-y sm:h-[392px]"
+        className="relative mx-auto h-[516px] w-full overflow-hidden touch-pan-y sm:h-[420px]"
         style={{ perspective: '1650px' }}
       >
         <div

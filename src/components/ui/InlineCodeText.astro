@@ -1,0 +1,49 @@
+---
+interface Props {
+  text: string;
+  class?: string;
+}
+
+const { text, class: className = '' } = Astro.props;
+
+interface Segment {
+  isCode: boolean;
+  value: string;
+}
+
+function parseInlineCode(input: string): Segment[] {
+  const segments: Segment[] = [];
+  const pattern = /`([^`]+)`/g;
+  let lastIndex = 0;
+  let match: RegExpExecArray | null = pattern.exec(input);
+
+  while (match !== null) {
+    if (match.index > lastIndex) {
+      segments.push({ isCode: false, value: input.slice(lastIndex, match.index) });
+    }
+    segments.push({ isCode: true, value: match[1] ?? '' });
+    lastIndex = pattern.lastIndex;
+    match = pattern.exec(input);
+  }
+
+  if (lastIndex < input.length) {
+    segments.push({ isCode: false, value: input.slice(lastIndex) });
+  }
+
+  return segments.length > 0 ? segments : [{ isCode: false, value: input }];
+}
+
+const parts = parseInlineCode(text);
+---
+
+<span class={className}>{
+  parts.map((part) =>
+    part.isCode ? (
+      <code class="rounded-[var(--radius-xs)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-1.5 py-0.5 font-mono text-[0.875em] font-medium text-[var(--ink-primary)]">
+        {part.value}
+      </code>
+    ) : (
+      part.value
+    ),
+  )
+}</span>

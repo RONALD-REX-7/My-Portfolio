@@ -1,58 +1,63 @@
 /*
  * Centralised Design-System Tokens — RONALD REX C H Portfolio
- * Phase 5: Technical Editorial × Immersive Creative Technology
- * Palette: Alabaster canvas, drafting slate surfaces, slate-navy ink,
- * blueprint cobalt primary accent, restrained oxidized copper highlight.
+ * Design System V2.0: Lavender, Pure White, Pearl, Black, Royal Blue, Green & Metallic Accents
+ * Typography: Times New Roman (headings & editorial emphasis) + Arial (body, UI, labels & metadata)
  */
 :root {
-  /* 1. Colour Tokens — Surfaces (Architectural Alabaster & Drafting Slate) */
-  --bg-canvas: #F7F7F4;
-  --bg-surface: #ECEEF2;
-  --bg-surface-elevated: #FDFDFB;
+  /* 1. Colour Tokens — Surfaces (Lavender, Pearl, Opalescent & Pure White) */
+  --bg-canvas: #E4D8F2;
+  --bg-lavender-light: #DFC5FE;
+  --bg-surface: #F9F7FC;
+  --bg-surface-elevated: #FFFFFF;
+  --bg-opalescent: #E9E6F7;
   --surface-0: var(--bg-canvas);
   --surface-1: var(--bg-surface);
   --surface-2: var(--bg-surface-elevated);
   --surface-3: #FFFFFF;
-  --border-subtle: #DCE0E6;
-  --border-strong: #7B8696;
+  --border-subtle: #C7CDD6;
+  --border-strong: #8D96A5;
 
-  /* 2. Colour Tokens — Ink & Navy Surfaces */
-  --ink-primary: #0F172A;
-  --ink-secondary: #334155;
-  --ink-muted: #475569;
-  --navy-surface: #0F1B33;
-  --navy-surface-soft: #1A2B4C;
-  --ink-on-navy: #F7F7F4;
+  /* 2. Colour Tokens — Ink & Royal Blue Identity */
+  --ink-primary: #000000;
+  --ink-secondary: #1F2430;
+  --ink-muted: #4A5060;
+  --navy-surface: #1746B5;
+  --navy-surface-soft: #E9E6F7;
+  --ink-on-navy: #FFFFFF;
 
-  /* 3. Colour Tokens — Blueprint Technical Accent */
-  --ice-surface: #E4EEF8;
-  --ice-border: #9EBCE0;
-  --blue-accent: #1E4E8C;
-  --blue-accent-hover: #163A6B;
+  /* 3. Colour Tokens — Royal Blue & Opalescent Accent */
+  --ice-surface: #E9E6F7;
+  --ice-border: #C7CDD6;
+  --blue-accent: #1746B5;
+  --blue-accent-hover: #10338A;
 
-  /* 4. Colour Tokens — Highlight Accent (Oxidized Copper + semantic aliases) */
-  --copper-accent: #B25D3D;
-  --copper-soft: #F6EAE4;
-  --copper-ink: #7C321A;
-  --copper-on-navy: #E8A88C;
-  --accent-warm-ink: var(--copper-ink);
-  --rose-gold: var(--copper-accent);
-  --rose-gold-soft: var(--copper-soft);
-  --rose-gold-ink: var(--copper-ink);
-  --rose-gold-on-navy: var(--copper-on-navy);
+  /* 4. Colour Tokens — Metallic Accents (Gold, Silver, Rose Gold, Opalescent) */
+  --gold: #D6B44A;
+  --silver: #C7CDD6;
+  --rose-gold: #D99AA8;
+  --opalescent: #E9E6F7;
+  --copper-accent: #D6B44A;
+  --copper-soft: #F9F7FC;
+  --copper-ink: #1746B5;
+  --copper-on-navy: #D6B44A;
+  --accent-warm-ink: #1746B5;
+  --rose-gold-soft: #FDF2F4;
+  --rose-gold-ink: #000000;
+  --rose-gold-on-navy: #D99AA8;
 
   /* 5. Semantic Status Tokens (WCAG 2.2 AA verified) */
-  --status-verified-bg: #E3F2EA;
+  --status-verified-bg: #E6F4EC;
   --status-verified-ink: #135536;
-  --status-simulated-bg: #E4EEF8;
-  --status-simulated-ink: #17447A;
+  --status-simulated-bg: #E9E6F7;
+  --status-simulated-ink: #1746B5;
   --status-error-bg: #FCEAE8;
   --status-error-ink: #991B1B;
 
-  /* 6. Typography Tokens — Inter Variable Primary + IBM Plex Mono Technical */
-  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-display: var(--font-sans);
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  /* 6. Typography Tokens — Exclusive Times New Roman & Arial */
+  --font-serif: 'Times New Roman', Times, Georgia, serif;
+  --font-sans: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  --font-display: var(--font-serif);
+  --font-mono: var(--font-sans);
 
   /* Calibrated Architectural Type Scale */
   --text-xs: 0.75rem;      /* 12px */

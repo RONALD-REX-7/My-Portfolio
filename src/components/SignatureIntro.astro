@@ -12,13 +12,13 @@
   id="rr-signature-intro"
   role="region"
   aria-label="Portfolio introduction sequence"
-  style="background-color:#F7F7F4;"
-  class="fixed inset-0 z-[var(--z-intro)] flex items-center justify-center bg-[var(--bg-canvas)] px-6 transition-opacity duration-500 ease-out"
+  style="background-color:#DAC8EE;"
+  class="bg-eng-canvas fixed inset-0 z-[var(--z-intro)] flex items-center justify-center px-6 transition-opacity duration-300 ease-out"
 >
   <button
     id="rr-intro-skip"
     type="button"
-    class="fixed right-6 top-6 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-3.5 py-2 font-mono text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--blue-accent)] hover:text-[var(--blue-accent)]"
+    class="fixed bottom-6 right-6 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-3.5 py-2 font-mono text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--blue-accent)] hover:text-[var(--blue-accent)] sm:bottom-8 sm:right-8"
   >
     Skip Intro
   </button>
@@ -26,7 +26,7 @@
   <div class="w-full max-w-md space-y-5 text-center sm:text-left">
     <div class="flex items-center justify-center gap-3 sm:justify-start">
       <div
-        class="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--blue-accent)]/40 bg-gradient-to-br from-[#0F1B33] via-[#1A2B4C] to-[#1E4E8C] font-mono text-sm font-bold tracking-[0.08em] text-[#E4EEF8] shadow-[var(--shadow-sm)]"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-sm)] border-2 border-[var(--gold)] bg-[var(--blue-accent)] text-sm font-bold tracking-[0.08em] text-white shadow-[var(--shadow-sm)]"
         style="animation: rr-word-rise 520ms var(--ease-expo) forwards;"
         aria-hidden="true"
       >
@@ -49,7 +49,7 @@
 
     <div class="overflow-hidden py-0.5">
       <p
-        class="text-2xl font-bold tracking-[var(--tracking-display)] text-[var(--ink-primary)] opacity-0 sm:text-4xl"
+        class="font-editorial text-2xl font-bold tracking-[var(--tracking-display)] text-[var(--ink-primary)] opacity-0 sm:text-4xl"
         style="animation: rr-word-rise 580ms var(--ease-expo) 220ms forwards;"
       >
         RONALD REX C H
@@ -98,20 +98,30 @@
     let timerA = 0;
     let timerB = 0;
 
-    const dismissNow = () => {
+    const dismissNow = (event) => {
+      if (event) {
+        event.preventDefault?.();
+        event.stopPropagation?.();
+      }
       if (dismissed) return;
       dismissed = true;
       window.clearTimeout(timerA);
       window.clearTimeout(timerB);
       el.style.opacity = '0';
-      el.style.pointerEvents = 'none';
-      window.setTimeout(() => el.remove(), 420);
+      el.style.pointerEvents = 'auto';
+      window.setTimeout(() => el.remove(), 320);
     };
 
+    el.addEventListener('click', (event) => {
+      if (dismissed) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    });
     skipBtn?.addEventListener('click', dismissNow);
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') {
-        dismissNow();
+        dismissNow(event);
       }
     });
 

@@ -1,15 +1,33 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { ExternalLink, FileWarning, Loader2, X } from 'lucide-react';
 
+export type DocumentViewerKind = 'certificate' | 'resume' | 'cv';
+
 export interface PdfViewerPayload {
   title: string;
   issuer: string;
   pdfUrl: string;
+  docType?: DocumentViewerKind;
   verificationUrl?: string;
   secondaryVerificationUrl?: string;
   secondaryVerificationLabel?: string;
   triggerEl?: HTMLElement | null;
 }
+
+const DOC_TYPE_META: Record<DocumentViewerKind, { label: string; closeAriaLabel: string }> = {
+  certificate: {
+    label: 'Certificate Document Viewer',
+    closeAriaLabel: 'Close certificate viewer',
+  },
+  resume: {
+    label: 'Resume Document Viewer',
+    closeAriaLabel: 'Close resume viewer',
+  },
+  cv: {
+    label: 'Curriculum Vitae Document Viewer',
+    closeAriaLabel: 'Close CV viewer',
+  },
+};
 
 export const OPEN_CERTIFICATE_PDF_EVENT = 'portfolio:open-certificate-pdf';
 
@@ -65,6 +83,9 @@ export function CertificatePdfViewerModal() {
       const pdfUrl = trigger.getAttribute('data-pdf-url');
       const title = trigger.getAttribute('data-pdf-title');
       const issuer = trigger.getAttribute('data-pdf-issuer') ?? '';
+      const rawDocType = trigger.getAttribute('data-doc-type');
+      const docType: DocumentViewerKind =
+        rawDocType === 'resume' || rawDocType === 'cv' ? rawDocType : 'certificate';
       if (!pdfUrl || !title) return;
 
       event.preventDefault();
@@ -72,6 +93,7 @@ export function CertificatePdfViewerModal() {
         title,
         issuer,
         pdfUrl,
+        docType,
         verificationUrl: trigger.getAttribute('data-verify-url') || undefined,
         secondaryVerificationUrl: trigger.getAttribute('data-secondary-url') || undefined,
         secondaryVerificationLabel: trigger.getAttribute('data-secondary-label') || undefined,
@@ -131,7 +153,7 @@ export function CertificatePdfViewerModal() {
           <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 sm:px-6">
             <div className="min-w-0 flex-1">
               <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--copper-ink)]">
-                Certificate Document Viewer
+                {DOC_TYPE_META[activeDoc?.docType ?? 'certificate'].label}
               </p>
               <h2 id={titleId} className="truncate text-base font-bold text-[var(--ink-primary)] sm:text-lg">
                 {activeDoc.title}
@@ -166,7 +188,7 @@ export function CertificatePdfViewerModal() {
                 ref={closeBtnRef}
                 type="button"
                 onClick={closeViewer}
-                aria-label="Close certificate viewer"
+                aria-label={DOC_TYPE_META[activeDoc?.docType ?? 'certificate'].closeAriaLabel}
                 className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-canvas)]"
               >
                 <X className="h-4 w-4" aria-hidden="true" />

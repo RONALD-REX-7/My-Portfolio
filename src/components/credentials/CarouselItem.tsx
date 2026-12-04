@@ -1,6 +1,6 @@
 import type { Credential } from '../../data/credentials';
 import { dispatchOpenCertificatePdf } from './CertificatePdfViewerModal';
-import { Award, Layers, Medal, Sparkles, BookCheck, Code2, Eye, ExternalLink } from 'lucide-react';
+import { Award, Layers, Medal, Sparkles, BookCheck, Code2, ExternalLink } from 'lucide-react';
 
 interface CarouselItemProps {
   credential: Credential;
@@ -106,27 +106,45 @@ export function CarouselItem({
         backfaceVisibility: 'hidden',
         pointerEvents: isFrontFacing ? 'auto' : 'none',
       }}
-      className={`absolute left-1/2 top-0 flex h-[470px] select-none flex-col justify-between overflow-hidden rounded-[var(--radius-md)] border bg-[var(--bg-surface-elevated)] p-4 shadow-[var(--shadow-sm)] transition-[opacity,transform] duration-300 sm:h-[372px] sm:p-5 ${meta.accentClass} ${
+      className={`absolute left-1/2 top-4 flex h-[470px] select-none flex-col justify-between overflow-hidden rounded-[var(--radius-md)] border bg-[var(--bg-surface-elevated)] p-4 shadow-[var(--shadow-sm)] transition-[opacity,transform] duration-300 sm:h-[372px] sm:p-5 ${meta.accentClass} ${
         isActive
           ? 'border-[var(--navy-surface)] ring-1 ring-[var(--navy-surface)]/20 shadow-[var(--shadow-md)]'
           : 'cursor-pointer border-[var(--border-subtle)] hover:border-[var(--blue-accent)]/60'
       }`}
     >
       <div className="grid h-full min-w-0 grid-cols-1 gap-3 sm:grid-cols-12 sm:items-center sm:gap-5">
-        {/* Authentic Certificate Artwork Frame */}
-        <div className="flex min-w-0 items-center justify-center overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-1.5 sm:col-span-5 sm:h-full">
+        {/* Authentic Certificate Artwork Frame (Direct Click to Open PDF) */}
+        <button
+          type="button"
+          tabIndex={isActive ? 0 : -1}
+          data-cursor-label="Inspect PDF"
+          aria-label={`Open ${credential.title} certificate PDF`}
+          onClick={(e) => {
+            e.stopPropagation();
+            dispatchOpenCertificatePdf({
+              title: credential.title,
+              issuer: credential.issuer,
+              pdfUrl: credential.pdfUrl,
+              verificationUrl: credential.verificationUrl,
+              secondaryVerificationUrl: credential.secondaryVerificationUrl,
+              secondaryVerificationLabel: credential.secondaryVerificationLabel,
+              triggerEl: e.currentTarget,
+            });
+          }}
+          className="group flex min-w-0 items-center justify-center overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1.5 text-left transition hover:border-[var(--blue-accent)] sm:col-span-5 sm:h-full"
+        >
           {credential.previewImageUrl ? (
             <img
               src={credential.previewImageUrl}
               alt={`${credential.title} certificate preview`}
               loading="eager"
               decoding="async"
-              className="max-h-[150px] w-full object-contain sm:max-h-[296px]"
+              className="max-h-[150px] w-full object-contain transition-transform duration-300 group-hover:scale-[1.02] sm:max-h-[296px]"
             />
           ) : (
-            <span className="font-mono text-xs text-[var(--ink-muted)]">PDF Certificate</span>
+            <span className="text-xs text-[var(--ink-muted)]">PDF Certificate</span>
           )}
-        </div>
+        </button>
 
         {/* Readable Details & Direct Actions */}
         <div className="flex h-full min-w-0 flex-col justify-between sm:col-span-7">
@@ -168,43 +186,21 @@ export function CarouselItem({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                tabIndex={isActive ? 0 : -1}
-                data-cursor-label="PDF"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  dispatchOpenCertificatePdf({
-                    title: credential.title,
-                    issuer: credential.issuer,
-                    pdfUrl: credential.pdfUrl,
-                    verificationUrl: credential.verificationUrl,
-                    secondaryVerificationUrl: credential.secondaryVerificationUrl,
-                    secondaryVerificationLabel: credential.secondaryVerificationLabel,
-                    triggerEl: e.currentTarget,
-                  });
-                }}
-                className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] bg-[var(--navy-surface)] px-3 py-1.5 font-mono text-xs font-semibold text-[var(--ink-on-navy)] transition-colors hover:bg-[var(--blue-accent)]"
-              >
-                <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>View Certificate</span>
-              </button>
-
-              {credential.verificationUrl && (
+            {credential.verificationUrl && (
+              <div className="flex flex-wrap items-center gap-2">
                 <a
                   href={credential.verificationUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   tabIndex={isActive ? 0 : -1}
                   onClick={(e) => e.stopPropagation()}
-                  className="inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-2.5 py-1.5 font-mono text-xs font-semibold text-[var(--blue-accent)] hover:border-[var(--blue-accent)]"
+                  className="inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs font-semibold text-[var(--blue-accent)] hover:border-[var(--blue-accent)]"
                 >
                   <span>Verify</span>
                   <ExternalLink className="h-3 w-3" aria-hidden="true" />
                 </a>
-              )}
-            </div>
+              </div>
+            )}
           </div>
         </div>
       </div>

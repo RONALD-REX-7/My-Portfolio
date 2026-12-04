@@ -1,21 +1,20 @@
-# Design System Foundation (Phase 5 — Technical Editorial × Immersive Creative Technology)
+# Design System Foundation (V2 — Lavender, Pearl & Royal Blue)
 
 All design tokens live in [`src/styles/tokens.css`](../src/styles/tokens.css). Components consume CSS custom properties so typography, surface hierarchy, and motion stay consistent across all routes.
 
-## 1. Colour System (Light Theme Only — Alabaster, Drafting Slate, Navy, Cobalt & Oxidised Copper)
+## 1. Colour System (Light Theme Only — Lavender, Pearl, Black, Royal Blue & Metallic Accents)
 
 | Role | Proportion | Tokens | Hex |
 | :--- | :---: | :--- | :--- |
-| Canvas & Architectural Surfaces | ~62% | `--bg-canvas`, `--bg-surface`, `--bg-surface-elevated` | `#F7F7F4`, `#ECEEF2`, `#FDFDFB` |
-| Ink, Drafting Rules & Deep Contrast | ~28% | `--ink-primary`, `--ink-secondary`, `--ink-muted`, `--navy-surface` | `#0F172A`, `#334155`, `#475569`, `#0F1B33` |
-| Blueprint Technical Accent | ~6% | `--ice-surface`, `--ice-border`, `--blue-accent`, `--blue-accent-hover` | `#E4EEF8`, `#9EBCE0`, `#1E4E8C`, `#163A6B` |
-| Warm Calibration Highlight | ~4% | `--copper-accent`, `--copper-soft`, `--copper-ink`, `--copper-on-navy` | `#B25D3D`, `#F6EAE4`, `#7C321A`, `#E8A88C` |
+| Canvas & Architectural Surfaces | — | `--bg-canvas`, `--bg-lavender-light`, `--bg-surface`, `--bg-surface-elevated` | `#E4D8F2`, `#DFC5FE`, `#F9F7FC`, `#FFFFFF` |
+| Ink & Royal Blue Identity | — | `--ink-primary`, `--ink-secondary`, `--ink-muted`, `--navy-surface` | `#000000`, `#1F2430`, `#4A5060`, `#1746B5` |
+| Opalescent & Metallic Accents | — | `--opalescent`, `--gold`, `--silver`, `--rose-gold` | `#E9E6F7`, `#D6B44A`, `#C7CDD6`, `#D99AA8` |
 
 Semantic status pairs (`--status-verified-*`, `--status-simulated-*`, `--status-error-*`) satisfy WCAG 2.2 AA (`>= 4.5:1`).
 
-## 2. Typography System (Self-Hosted Locally)
-- **Primary Display & Body Face:** `Inter Variable` (`@fontsource-variable/inter`) — headings use tight negative tracking (`--tracking-display: -0.035em` on hero H1, `--tracking-tight: -0.025em` on sections) and `tabular-nums` for metric columns.
-- **Technical Monospace Face:** `IBM Plex Mono` (`@fontsource/ibm-plex-mono`, weights `400`, `500`, `600`) — strictly scoped to measured metrics, bus specifications, credential IDs, and schematic tags.
+## 2. Typography System
+- **Display & Editorial Face:** `Times New Roman`, with `Times` and `Georgia` fallbacks for headings and editorial emphasis.
+- **Body, UI & Metadata Face:** `Arial`, with `Helvetica` fallbacks, including monospace utility elements.
 - **Type Scale:** `--text-xs` (`12px`) up to `--text-display` (`clamp(2.5rem, 5vw, 4.25rem)`).
 
 ## 3. Spatial Grid, Surface Discipline & Browser Chrome

@@ -34,7 +34,7 @@ export function initCustomCursor(): () => void {
   for (let i = 0; i < TRAIL_COUNT; i++) {
     const mote = document.createElement('span');
     const size = Math.max(3, 6 - i * 0.7);
-    mote.style.cssText = `position:fixed;top:0;left:0;width:${size}px;height:${size}px;border-radius:9999px;background:radial-gradient(circle, rgba(228,238,248,0.95) 0%, rgba(158,188,224,0.65) 55%, rgba(30,78,140,0) 100%);box-shadow:0 0 8px rgba(30,78,140,0.35);pointer-events:none;opacity:0;will-change:transform,opacity;`;
+    mote.style.cssText = `position:fixed;top:0;left:0;width:${size}px;height:${size}px;border-radius:9999px;background:radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(233,230,247,0.75) 55%, rgba(23,70,181,0) 100%);box-shadow:0 0 8px rgba(23,70,181,0.32);pointer-events:none;opacity:0;will-change:transform,opacity;`;
     overlay.appendChild(mote);
     trailNodes.push({ el: mote, x: -100, y: -100 });
   }
@@ -47,13 +47,13 @@ export function initCustomCursor(): () => void {
     <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="rr-cursor-left" x1="2" y1="2" x2="14" y2="24" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
-          <stop offset="45%" stop-color="#E4EEF8" stop-opacity="0.94"/>
-          <stop offset="100%" stop-color="#9EBCE0" stop-opacity="0.92"/>
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+          <stop offset="45%" stop-color="#E9E6F7" stop-opacity="0.94"/>
+          <stop offset="100%" stop-color="#C7CDD6" stop-opacity="0.92"/>
         </linearGradient>
         <linearGradient id="rr-cursor-right" x1="2" y1="2" x2="22" y2="18" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#9EBCE0" stop-opacity="0.92"/>
-          <stop offset="100%" stop-color="#1E4E8C" stop-opacity="0.94"/>
+          <stop offset="0%" stop-color="#E9E6F7" stop-opacity="0.92"/>
+          <stop offset="100%" stop-color="#1746B5" stop-opacity="0.94"/>
         </linearGradient>
       </defs>
       <!-- Outer crystal glow silhouette -->

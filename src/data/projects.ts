@@ -152,9 +152,16 @@ export const PROJECTS: Project[] = [
         status: 'Live web demonstrator (synthetic telemetry)',
       },
     ],
-    media: [],
+    media: [
+      {
+        src: '/images/projects/mineguard-dashboard.webp',
+        alt: 'MINE GUARD SIH26025 DGMS CMR 2017 operational dashboard showing synthetic Bhowra-West Colliery panel GIS, 16-node telemetry status, and explainable risk assessment panel',
+        caption: 'Simulated Web Demonstrator UI (mineguard-sih26025.vercel.app) displaying synthetic Bhowra-West Colliery underground GIS panel telemetry and CMR 2017 Regulation 112 shift workflow.',
+        kind: 'application-ui',
+      },
+    ],
     mediaNote:
-      'Physical field hardware photographs are intentionally omitted because multi-sensor colliery integration is in progress. Live software behaviour is inspectable via the deployed Next.js demonstrator.',
+      'Live web demonstrator UI rendered with synthetic telemetry; multi-sensor colliery physical installation remains in progress.',
     repoUrl: 'https://github.com/RONALD-REX-7/SIH26025',
     demoUrl: 'https://mineguard-sih26025.vercel.app/',
     diagramNodes: [
@@ -358,9 +365,16 @@ export const PROJECTS: Project[] = [
         status: 'Stage 1: Planned / Incomplete',
       },
     ],
-    media: [],
+    media: [
+      {
+        src: '/images/projects/quartzsentry-dashboard.webp',
+        alt: 'QUARTZSENTRY simulated 16-cell Li-ion battery thermal runaway early-warning dashboard showing cell health cards, Edge Intelligence data pipeline, and fault injection controls',
+        caption: 'Simulated Prototype UI (quartzsentry-prototype.vercel.app) displaying the 16-cell module grid, real-time thermal buffer graph, and synthetic fault injection controls.',
+        kind: 'application-ui',
+      },
+    ],
     mediaNote:
-      'No physical hardware imagery is included because sensors and analog front-end circuitry remain incomplete. The live web simulation is accessible via the demonstrator link.',
+      'Simulated web demonstrator UI captured from live deployment; physical transducers and EIS analog front-end remain incomplete.',
     repoUrl: 'https://github.com/RONALD-REX-7/QUARTZSENTRY',
     demoUrl: 'https://quartzsentry-prototype.vercel.app',
     diagramNodes: [

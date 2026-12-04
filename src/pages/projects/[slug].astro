@@ -4,6 +4,7 @@ import Container from '../../components/ui/Container.astro';
 import ButtonLink from '../../components/ui/ButtonLink.astro';
 import Badge from '../../components/ui/Badge.astro';
 import Card from '../../components/ui/Card.astro';
+import InlineCodeText from '../../components/ui/InlineCodeText.astro';
 import ProjectArchitectureDiagram from '../../components/ProjectArchitectureDiagram.astro';
 import { SITE_META } from '../../data/profile';
 import { PROJECTS, type Project } from '../../data/projects';
@@ -119,7 +120,7 @@ const { project, prevProject, nextProject } = Astro.props;
               <h2 class="text-base font-bold">Evidence &amp; Reality Boundary</h2>
             </div>
             <p class="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
-              {project.evidenceAndReality}
+              <InlineCodeText text={project.evidenceAndReality} />
             </p>
           </Card>
 
@@ -152,7 +153,7 @@ const { project, prevProject, nextProject } = Astro.props;
               <h2 class="text-sm font-bold">Ownership &amp; Team Scope</h2>
             </div>
             <p class="mt-2 text-xs leading-relaxed text-[var(--ink-secondary)] sm:text-sm">
-              {project.teamAndAttribution}
+              <InlineCodeText text={project.teamAndAttribution} />
             </p>
           </div>
 
@@ -176,7 +177,7 @@ const { project, prevProject, nextProject } = Astro.props;
           <section id="problem-objectives" class="scroll-mt-24">
             <h2 class="text-2xl font-bold text-[var(--ink-primary)]">Engineering Problem</h2>
             <p class="mt-3 max-w-[68ch] text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
-              {project.problemDefinition}
+              <InlineCodeText text={project.problemDefinition} />
             </p>
 
             <h3 class="mt-6 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--ink-primary)]">
@@ -186,7 +187,7 @@ const { project, prevProject, nextProject } = Astro.props;
               {project.objectives.map((goal) => (
                 <li class="flex items-start gap-2.5">
                   <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--blue-accent)]" aria-hidden="true" />
-                  <span>{goal}</span>
+                  <InlineCodeText text={goal} />
                 </li>
               ))}
             </ul>
@@ -197,7 +198,7 @@ const { project, prevProject, nextProject } = Astro.props;
             <div>
               <h2 class="text-2xl font-bold text-[var(--ink-primary)]">Architecture &amp; Signal Flow</h2>
               <p class="mt-3 max-w-[68ch] text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
-                {project.architectureSummary}
+                <InlineCodeText text={project.architectureSummary} />
               </p>
             </div>
 
@@ -212,7 +213,9 @@ const { project, prevProject, nextProject } = Astro.props;
                       {sub.interfaceOrModule}
                     </span>
                   </div>
-                  <p class="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">{sub.detail}</p>
+                  <p class="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                    <InlineCodeText text={sub.detail} />
+                  </p>
                   <p class="mt-2 font-mono text-xs font-medium text-[var(--copper-ink)]">{sub.status}</p>
                 </div>
               ))}
@@ -227,7 +230,7 @@ const { project, prevProject, nextProject } = Astro.props;
                 {project.implementationHighlights.map((item) => (
                   <li class="flex items-start gap-2.5">
                     <Layers className="mt-1 h-4 w-4 shrink-0 text-[var(--blue-accent)]" aria-hidden="true" />
-                    <span>{item}</span>
+                    <InlineCodeText text={item} />
                   </li>
                 ))}
               </ul>
@@ -239,7 +242,7 @@ const { project, prevProject, nextProject } = Astro.props;
                 {project.technicalDecisions.map((decision) => (
                   <li class="flex items-start gap-2.5">
                     <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--copper-accent)]" aria-hidden="true" />
-                    <span>{decision}</span>
+                    <InlineCodeText text={decision} />
                   </li>
                 ))}
               </ul>
@@ -254,7 +257,7 @@ const { project, prevProject, nextProject } = Astro.props;
                 {project.verifiedContributions.map((item) => (
                   <li class="flex items-start gap-2.5">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-verified-ink)]" aria-hidden="true" />
-                    <span>{item}</span>
+                    <InlineCodeText text={item} />
                   </li>
                 ))}
               </ul>
@@ -266,7 +269,7 @@ const { project, prevProject, nextProject } = Astro.props;
                 {project.challenges.map((challenge) => (
                   <li class="flex items-start gap-2.5">
                     <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--navy-surface)]" aria-hidden="true" />
-                    <span>{challenge}</span>
+                    <InlineCodeText text={challenge} />
                   </li>
                 ))}
               </ul>
@@ -281,7 +284,7 @@ const { project, prevProject, nextProject } = Astro.props;
                 {project.verifiedResults.map((result) => (
                   <li class="flex items-start gap-2.5">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-verified-ink)]" aria-hidden="true" />
-                    <span>{result}</span>
+                    <InlineCodeText text={result} />
                   </li>
                 ))}
               </ul>
@@ -310,7 +313,7 @@ const { project, prevProject, nextProject } = Astro.props;
             ) : (
               <div class="max-w-[68ch] rounded-[var(--radius-sm)] border border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-3 text-xs leading-relaxed text-[var(--ink-secondary)]">
                 <span class="font-mono font-semibold text-[var(--ink-primary)]">Visual Documentation Note: </span>
-                {project.mediaNote}
+                <InlineCodeText text={project.mediaNote} />
               </div>
             )}
 
@@ -323,7 +326,7 @@ const { project, prevProject, nextProject } = Astro.props;
                 {project.futureScope.map((item) => (
                   <li class="flex items-start gap-2.5">
                     <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--copper-accent)]" aria-hidden="true" />
-                    <span>{item}</span>
+                    <InlineCodeText text={item} />
                   </li>
                 ))}
               </ul>
