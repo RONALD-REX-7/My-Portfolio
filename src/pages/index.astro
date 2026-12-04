@@ -162,7 +162,7 @@ const activeProfiles = PUBLIC_PROFILES.filter((p) => p.status === 'active' && p.
   </section>
 
   <!-- 2. ABOUT & CONNECTED ENGINEERING DIRECTION -->
-  <section id="about" aria-labelledby="about-heading" class="py-16 sm:py-20">
+  <section id="about" aria-labelledby="about-heading" class="bg-white-luminous border-b border-[var(--silver)] py-16 sm:py-20">
     <Container>
       <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
         <div class="space-y-5 lg:col-span-7">
@@ -224,7 +224,7 @@ const activeProfiles = PUBLIC_PROFILES.filter((p) => p.status === 'active' && p.
   <section
     id="capabilities"
     aria-labelledby="capabilities-heading"
-    class="border-y border-[var(--border-subtle)] bg-[var(--bg-surface)] py-16 sm:py-20"
+    class="bg-lavender-ambient border-y border-[var(--silver)] py-16 sm:py-20"
   >
     <Container>
       <div class="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -337,7 +337,7 @@ const activeProfiles = PUBLIC_PROFILES.filter((p) => p.status === 'active' && p.
   </section>
 
   <!-- 4. PROJECTS & CASE STUDY SHOWCASE -->
-  <section id="projects" aria-labelledby="projects-heading" class="py-16 sm:py-20">
+  <section id="projects" aria-labelledby="projects-heading" class="bg-white-luminous py-16 sm:py-20">
     <Container>
       <div class="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <SectionHeading
@@ -497,7 +497,7 @@ const activeProfiles = PUBLIC_PROFILES.filter((p) => p.status === 'active' && p.
   <section
     id="education"
     aria-labelledby="education-heading"
-    class="border-y border-[var(--border-subtle)] bg-[var(--bg-surface)] py-16 sm:py-20"
+    class="bg-eng-canvas border-y border-[var(--silver)] py-16 sm:py-20"
   >
     <Container>
       <div class="mb-8">
@@ -599,7 +599,7 @@ const activeProfiles = PUBLIC_PROFILES.filter((p) => p.status === 'active' && p.
   </section>
 
   <!-- 6. CREDENTIALS, RESUME/CV DOCUMENTS & VERIFIED ACHIEVEMENTS -->
-  <section id="credentials" aria-labelledby="credentials-heading" class="py-16 sm:py-20">
+  <section id="credentials" aria-labelledby="credentials-heading" class="bg-white-luminous py-16 sm:py-20">
     <Container class="space-y-16">
       <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <SectionHeading
@@ -727,13 +727,13 @@ const activeProfiles = PUBLIC_PROFILES.filter((p) => p.status === 'active' && p.
           </span>
         </div>
 
-        <div class="rounded-[var(--radius-lg)] border-2 border-[var(--navy-surface)] bg-[var(--navy-surface)] p-4 shadow-[var(--shadow-md)] sm:p-6">
-          <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-3 font-mono text-xs text-[var(--ice-surface)]">
-            <span class="flex items-center gap-2 font-semibold uppercase tracking-wider">
-              <Award className="h-4 w-4 text-[var(--copper-on-navy)]" aria-hidden="true" />
+        <div class="rounded-[var(--radius-lg)] border-2 border-[var(--gold)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-md)] sm:p-6">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--silver)] pb-3 text-xs text-[var(--ink-primary)]">
+            <span class="flex items-center gap-2 font-semibold uppercase tracking-wider text-[var(--blue-accent)]">
+              <Award className="h-4 w-4 text-[var(--gold)]" aria-hidden="true" />
               Amazon Web Services - August 2026
             </span>
-            <span class="text-[var(--copper-on-navy)]">Valid Aug 2026 - Aug 2029</span>
+            <span class="font-semibold text-[var(--status-verified-ink)]">Valid Aug 2026 - Aug 2029</span>
           </div>
 
           <div class="grid gap-4 md:grid-cols-2">
@@ -758,7 +758,7 @@ const activeProfiles = PUBLIC_PROFILES.filter((p) => p.status === 'active' && p.
                       data-secondary-url={cert.secondaryVerificationUrl}
                       data-secondary-label={cert.secondaryVerificationLabel}
                       data-cursor-label="Inspect PDF"
-                      class="group block w-full overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[#1B2534] text-left transition hover:border-[var(--blue-accent)]"
+                      class="group block w-full overflow-hidden rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--bg-surface)] text-left transition hover:border-[var(--blue-accent)]"
                     >
                       <img
                         src={cert.previewImageUrl}
