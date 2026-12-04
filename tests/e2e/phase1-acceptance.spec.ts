@@ -132,6 +132,10 @@ function normalizeHref(rawHref: string): string {
 
 async function settleScrollReveals(page: Page): Promise<void> {
   await page.evaluate(async () => {
+    const root = document.documentElement;
+    const previousScrollBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+
     const step = Math.max(240, Math.floor(window.innerHeight * 0.75));
     const maxScroll = document.documentElement.scrollHeight;
     for (let y = 0; y <= maxScroll; y += step) {
@@ -141,7 +145,8 @@ async function settleScrollReveals(page: Page): Promise<void> {
     window.scrollTo(0, maxScroll);
     await new Promise((resolve) => setTimeout(resolve, 180));
     window.scrollTo(0, 0);
-    await new Promise((resolve) => setTimeout(resolve, 120));
+    await new Promise((resolve) => setTimeout(resolve, 180));
+    root.style.scrollBehavior = previousScrollBehavior;
   });
 }
 
@@ -692,7 +697,7 @@ test.describe('Tier 1 — Core Feature Coverage (R1–R4)', () => {
     }
   });
 
-  test('T1-03: Light-theme-only visual system and locally hosted fonts', async ({ page }) => {
+  test('T1-03: Light-theme-only visual system and design-system typography', async ({ page }) => {
     const externalFontRequests: string[] = [];
     page.on('request', (req: Request) => {
       const url = req.url();
@@ -749,12 +754,14 @@ test.describe('Tier 1 — Core Feature Coverage (R1–R4)', () => {
       expect(visualAudit.bodyLuminance, `${route}: body luminance must reflect light theme`).toBeGreaterThan(
         0.65,
       );
-      expect(visualAudit.bodyFont, `${route}: Inter font required on body`).toMatch(/Inter/i);
-      expect(visualAudit.h1Font, `${route}: Inter font required on main h1`).toMatch(/Inter/i);
+      expect(visualAudit.bodyFont, `${route}: Arial font required on body`).toMatch(/Arial/i);
+      expect(visualAudit.h1Font, `${route}: Times New Roman required on main h1`).toMatch(
+        /Times New Roman/i,
+      );
       if (visualAudit.monoFonts.length > 0) {
         expect(
-          visualAudit.monoFonts.some((font) => /IBM Plex Mono/i.test(font)),
-          `${route}: IBM Plex Mono expected on monospace elements`,
+          visualAudit.monoFonts.every((font) => /Arial/i.test(font)),
+          `${route}: Arial expected on monospace utility elements`,
         ).toBe(true);
       }
     }

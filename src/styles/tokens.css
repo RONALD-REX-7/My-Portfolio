@@ -5,7 +5,7 @@
  */
 :root {
   /* 1. Colour Tokens — Surfaces (Lavender, Pearl, Opalescent & Pure White) */
-  --bg-canvas: #DAC8EE;
+  --bg-canvas: #E4D8F2;
   --bg-lavender-light: #DFC5FE;
   --bg-surface: #F9F7FC;
   --bg-surface-elevated: #FFFFFF;
@@ -47,7 +47,7 @@
 
   /* 5. Semantic Status Tokens (WCAG 2.2 AA verified) */
   --status-verified-bg: #E6F4EC;
-  --status-verified-ink: #16834A;
+  --status-verified-ink: #135536;
   --status-simulated-bg: #E9E6F7;
   --status-simulated-ink: #1746B5;
   --status-error-bg: #FCEAE8;
