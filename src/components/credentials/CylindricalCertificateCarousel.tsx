@@ -30,8 +30,6 @@ export function CylindricalCertificateCarousel({ credentials }: CylindricalCerti
   const [tabVisible, setTabVisible] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [userPaused, setUserPaused] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
-  const [isFocusedWithin, setIsFocusedWithin] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [interactionCooldown, setInteractionCooldown] = useState(false);
 
@@ -47,8 +45,6 @@ export function CylindricalCertificateCarousel({ credentials }: CylindricalCerti
     !inView ||
     !tabVisible ||
     userPaused ||
-    isHovered ||
-    isFocusedWithin ||
     isDragging ||
     interactionCooldown;
 
@@ -59,7 +55,7 @@ export function CylindricalCertificateCarousel({ credentials }: CylindricalCerti
     }
     cooldownTimerRef.current = window.setTimeout(() => {
       setInteractionCooldown(false);
-    }, 4500);
+    }, 3000);
   }, []);
 
   const rotateToIndex = useCallback(
@@ -111,11 +107,11 @@ export function CylindricalCertificateCarousel({ credentials }: CylindricalCerti
     const updateGeometry = () => {
       const w = el.clientWidth;
       if (w < 540) {
-        setGeometry({ cardWidth: Math.min(304, Math.max(250, w - 44)), radius: 280 });
+        setGeometry({ cardWidth: Math.min(300, Math.max(250, w - 44)), radius: 300 });
       } else if (w < 920) {
-        setGeometry({ cardWidth: 440, radius: 420 });
+        setGeometry({ cardWidth: 360, radius: 440 });
       } else {
-        setGeometry({ cardWidth: 580, radius: 540 });
+        setGeometry({ cardWidth: 400, radius: 560 });
       }
     };
 
@@ -162,18 +158,7 @@ export function CylindricalCertificateCarousel({ credentials }: CylindricalCerti
       aria-label="Additional credentials and recognitions cylindrical showcase"
       data-hydrated={hydrated ? 'true' : undefined}
       data-paused={effectivePaused ? 'true' : 'false'}
-      data-hover-paused={isHovered ? 'true' : 'false'}
       tabIndex={0}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      onPointerEnter={() => setIsHovered(true)}
-      onPointerLeave={() => setIsHovered(false)}
-      onFocusCapture={() => setIsFocusedWithin(true)}
-      onBlurCapture={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-          setIsFocusedWithin(false);
-        }
-      }}
       onKeyDown={(e) => {
         if (e.key === 'ArrowLeft') {
           e.preventDefault();
@@ -186,6 +171,9 @@ export function CylindricalCertificateCarousel({ credentials }: CylindricalCerti
       onPointerDown={(e) => {
         if (e.button !== 0 && e.pointerType === 'mouse') return;
         const target = e.target as HTMLElement;
+        if (target.closest('article[aria-roledescription="slide"]')) {
+          triggerInteractionCooldown();
+        }
         if (target.closest('button, a')) return;
         setIsDragging(true);
         setSnapAnimating(false);
@@ -210,16 +198,16 @@ export function CylindricalCertificateCarousel({ credentials }: CylindricalCerti
       className="rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-sm)] sm:p-7"
     >
       <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
-        <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--copper-ink)]">
-          Wide 3D Cylindrical Showcase - Drag, Swipe, or Select Preview
+        <p className="text-xs font-semibold uppercase tracking-wider text-[var(--blue-accent)]">
+          3D Cylindrical Showcase - Click Any Certificate to Inspect (Pauses 3s)
         </p>
-        <span data-carousel-status className="font-mono text-xs text-[var(--ink-secondary)]">
+        <span data-carousel-status className="text-xs font-semibold text-[var(--ink-secondary)]">
           {reducedMotion
             ? 'Static (Reduced Motion)'
             : userPaused
               ? 'Paused'
-              : effectivePaused
-                ? 'Paused (Hover)'
+              : interactionCooldown
+                ? 'Paused (3s Inspect)'
                 : 'Auto-Rotating'}
         </span>
       </div>
@@ -227,8 +215,8 @@ export function CylindricalCertificateCarousel({ credentials }: CylindricalCerti
       {/* True CSS 3D Perspective Cylinder */}
       <div
         data-cursor-label="Drag 3D"
-        className="relative mx-auto h-[516px] w-full overflow-hidden touch-pan-y sm:h-[420px]"
-        style={{ perspective: '1650px' }}
+        className="relative mx-auto h-[500px] w-full overflow-hidden touch-pan-y sm:h-[476px]"
+        style={{ perspective: '1750px' }}
       >
         <div
           className="relative h-full w-full"
@@ -252,6 +240,7 @@ export function CylindricalCertificateCarousel({ credentials }: CylindricalCerti
                 isActive={idx === activeIndex}
                 relativeDeg={relativeDeg}
                 onSelectIndex={rotateToIndex}
+                onCardClickPause={triggerInteractionCooldown}
               />
             );
           })}

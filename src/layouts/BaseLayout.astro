@@ -1,9 +1,8 @@
 ---
 import '../styles/global.css';
-import { SITE_META, PUBLIC_PROFILES, RESUME_DOCUMENT } from '../data/profile';
+import { SITE_META, PUBLIC_PROFILES } from '../data/profile';
 import SignatureIntro from '../components/SignatureIntro.astro';
 import ContactSection from '../components/ContactSection.astro';
-import { Download } from 'lucide-react';
 
 interface Props {
   title: string;
@@ -71,7 +70,7 @@ function isNavActive(sectionId: string): boolean {
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
-    <meta name="theme-color" content="#DAC8EE" />
+    <meta name="theme-color" content="#F4E3F7" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:title" content={title} />
@@ -84,26 +83,22 @@ function isNavActive(sectionId: string): boolean {
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <SignatureIntro />
 
-    <header class="sticky top-0 z-[var(--z-sticky)] border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/95 backdrop-blur-sm">
-      <div class="mx-auto flex max-w-[var(--container-max)] flex-wrap items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
-        <a
-          href="/#home"
-          data-magnetic
-          class="group inline-flex items-center gap-3 text-sm font-bold tracking-tight text-[var(--ink-primary)] transition-transform duration-[var(--duration-fast)] sm:text-base"
-        >
-          <span
-            class="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--navy-surface)] bg-[var(--navy-surface)] font-mono text-xs font-semibold tracking-[0.06em] text-[var(--ink-on-navy)] transition-colors duration-[var(--duration-fast)] group-hover:border-[var(--blue-accent)] group-hover:bg-[var(--blue-accent)]"
-            aria-hidden="true"
+    <header class="sticky top-0 z-[var(--z-sticky)] border-b border-[var(--silver)] bg-[var(--bg-surface-elevated)]/92 backdrop-blur-md shadow-[var(--shadow-xs)]">
+      <div class="mx-auto flex max-w-[var(--container-max)] flex-wrap items-center justify-between gap-4 px-5 py-3 sm:px-8 lg:px-12 xl:px-16">
+        <div class="flex flex-wrap items-center gap-3">
+          <a
+            href="/#home"
+            data-magnetic
+            class="group inline-flex items-center gap-2.5 text-sm font-bold tracking-tight text-[var(--ink-primary)] transition-transform duration-[var(--duration-fast)] sm:text-base"
           >
-            RR
+            <img src="/favicon.svg" alt="" width="34" height="34" class="h-8.5 w-8.5 shrink-0" />
+            <span class="font-editorial tracking-[-0.015em] text-[var(--ink-primary)]">{SITE_META.displayName}</span>
+          </a>
+          <span class="metallic-opalescent-glow inline-flex items-center gap-2 rounded-full border border-[var(--green-verified,#16834A)]/45 bg-[var(--status-verified-bg)] px-3 py-1 text-xs font-semibold text-[var(--status-verified-ink)]">
+            <span class="rr-live-dot h-2 w-2 shrink-0 rounded-full bg-[#22C55E]" aria-hidden="true" />
+            <span>Open to Internships</span>
           </span>
-          <span class="flex flex-col leading-tight">
-            <span class="tracking-[-0.015em]">{SITE_META.displayName}</span>
-            <span class="hidden font-mono text-xs font-medium text-[var(--ink-muted)] xl:block">
-              ECE - Embedded, Cloud/IoT &amp; Edge AI
-            </span>
-          </span>
-        </a>
+        </div>
 
         <button
           id="mobile-menu-toggle"
@@ -144,22 +139,10 @@ function isNavActive(sectionId: string): boolean {
             );
           })}
           <a
-            href={RESUME_DOCUMENT.href}
-            download={RESUME_DOCUMENT.filename}
-            data-magnetic
-            data-cursor-label="PDF"
-            aria-label={`Download Resume (${RESUME_DOCUMENT.filename})`}
-            class="mt-1 inline-flex items-center justify-start gap-2 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-3.5 py-2 font-mono text-xs font-semibold text-[var(--ink-primary)] transition-colors duration-[var(--duration-fast)] hover:border-[var(--blue-accent)] hover:bg-[var(--ice-surface)]/45 md:ml-1.5 md:mt-0 md:px-3"
-          >
-            <Download className="h-3.5 w-3.5 shrink-0 text-[var(--blue-accent)]" aria-hidden="true" />
-            <span>Resume</span>
-          </a>
-          <a
             href="#contact"
             data-nav-section="contact"
             data-magnetic
-            data-cursor-label="Connect"
-            class="mt-1 inline-flex items-center justify-between rounded-[var(--radius-sm)] border border-[var(--copper-accent)]/55 bg-[var(--copper-soft)] px-3.5 py-2 text-sm font-semibold text-[var(--copper-ink)] hover:border-[var(--copper-ink)] hover:bg-[var(--copper-accent)] hover:text-white md:ml-2 md:mt-0"
+            class="animate-btn-shimmer mt-1 inline-flex items-center justify-between rounded-[var(--radius-sm)] border border-[var(--gold)] bg-[var(--highlight-ivory)] px-3.5 py-2 text-sm font-semibold text-[var(--ink-primary)] shadow-[var(--glow-gold)] hover:border-[var(--blue-accent)] hover:bg-[var(--blue-accent)] hover:text-white md:ml-2 md:mt-0"
           >
             <span>Contact</span>
           </a>
@@ -356,7 +339,7 @@ function isNavActive(sectionId: string): boolean {
         </div>
 
         <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--silver)] pt-6 text-xs text-[var(--ink-muted)]">
-          <p>© {new Date().getFullYear()} {SITE_META.displayName}. Built with Astro for Cloudflare Pages.</p>
+          <p>© {new Date().getFullYear()} {SITE_META.displayName} · Personal &amp; Professional Identification</p>
           <p>Static-first · Cookie-less analytics · Zero paid trackers</p>
         </div>
       </div>

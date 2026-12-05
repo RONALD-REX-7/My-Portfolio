@@ -121,10 +121,10 @@ test.describe('Phase 4 — Credentials, PDF Viewer & Cylindrical Carousel', () =
 
     await page.goto('/#tancam-feature', { waitUntil: 'load' });
 
-    const dialog = page.locator('dialog[aria-modal="true"]');
+    const dialog = page.locator('[role="dialog"][aria-modal="true"]');
     await expect(dialog).toHaveAttribute('data-hydrated', 'true');
 
-    const viewBtn = page.locator('#tancam-feature button[data-view-pdf]').last();
+    const viewBtn = page.locator('#tancam-feature button[data-view-pdf]').first();
     await viewBtn.scrollIntoViewIfNeeded();
     await viewBtn.click();
 
@@ -132,10 +132,10 @@ test.describe('Phase 4 — Credentials, PDF Viewer & Cylindrical Carousel', () =
     await expect(dialog).toContainText('Internship Programme - Solidworks Design & Implementation');
     await expect(dialog.getByRole('link', { name: /Open in New Tab/i })).toBeVisible();
 
-    const iframe = dialog.locator('iframe');
-    await expect(iframe).toHaveAttribute(
+    const previewImg = dialog.locator('img');
+    await expect(previewImg).toHaveAttribute(
       'src',
-      /111924EC01135%20RONALD%20REX%20C%20H%20TANCAM%20Internship\.pdf/,
+      /111924EC01135%20RONALD%20REX%20C%20H%20TANCAM%20Internship\.png/,
     );
 
     const bodyOverflow = await page.evaluate(() => document.body.style.overflow);

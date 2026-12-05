@@ -56,7 +56,7 @@ export type Project = z.infer<typeof ProjectSchema>;
 
 export const PROJECTS: Project[] = [
   {
-    number: '01',
+    number: '1',
     slug: 'sih26025',
     title: 'MINE GUARD (SIH26025)',
     tagline: 'AI-Enabled Mine Subsidence Monitoring & Early-Warning System (Ministry of Coal)',
@@ -172,7 +172,7 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    number: '02',
+    number: '2',
     slug: 'lumaguard',
     title: 'LumaGuard',
     tagline: 'Context-Aware Micro-Workspace Hazard & Proximity Guard',
@@ -282,7 +282,7 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    number: '03',
+    number: '3',
     slug: 'quartzsentry',
     title: 'QUARTZSENTRY',
     tagline: 'EV Battery Thermal Runaway Early-Warning Demonstrator (Runner-up, BIS World Standards Day 2026)',
@@ -385,7 +385,7 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    number: '04',
+    number: '4',
     slug: 'embeddedlab-os',
     title: 'EmbeddedLab OS',
     tagline: 'Browser-Based Virtual Embedded Systems Laboratory',

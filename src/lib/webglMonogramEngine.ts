@@ -322,12 +322,12 @@ void main() {
   float spec = pow(max(dot(N, H), 0.0), 42.0);
   float fresnel = pow(1.0 - max(dot(N, V), 0.0), 2.4);
 
-  vec3 navyBase = vec3(0.059, 0.106, 0.200);       // #0F1B33
-  vec3 crystalBlue = vec3(0.118, 0.306, 0.549);    // #1E4E8C
-  vec3 iceHighlight = vec3(0.620, 0.737, 0.878);   // #9EBCE0
-  vec3 iceRim = vec3(0.894, 0.933, 0.973);         // #E4EEF8
-  vec3 copperCore = vec3(0.698, 0.365, 0.239);     // #B25D3D
-  vec3 copperSpec = vec3(0.910, 0.659, 0.549);     // #E8A88C
+  vec3 navyBase = vec3(0.063, 0.200, 0.541);       // #10338A
+  vec3 crystalBlue = vec3(0.090, 0.275, 0.710);    // #1746B5
+  vec3 iceHighlight = vec3(0.914, 0.902, 0.969);   // #E9E6F7
+  vec3 iceRim = vec3(1.000, 1.000, 1.000);         // #FFFFFF
+  vec3 copperCore = vec3(0.839, 0.706, 0.290);     // #D6B44A
+  vec3 copperSpec = vec3(0.851, 0.604, 0.659);     // #D99AA8
 
   vec3 color;
   if (vRole < 0.5) {

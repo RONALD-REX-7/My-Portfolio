@@ -15,10 +15,10 @@ test.describe('Portfolio Core Journeys & Responsive Checks', () => {
       await page.goto(route, { waitUntil: 'load' });
       await expect(page.locator('main h1')).toBeVisible();
 
-      // Ensure 4 primary anchor links + 1 restrained Resume download link exist in header
+      // Ensure 4 primary anchor links + zero download links exist in header nav
       const navLinks = page.locator('header nav a[href^="/#"]:not([download])');
       await expect(navLinks).toHaveCount(4);
-      await expect(page.locator('header nav a[download]')).toHaveCount(1);
+      await expect(page.locator('header nav a[download]')).toHaveCount(0);
 
       // Ensure no horizontal overflow
       const hasOverflow = await page.evaluate(

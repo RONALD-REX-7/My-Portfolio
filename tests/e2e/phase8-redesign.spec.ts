@@ -149,7 +149,7 @@ test.describe('Phase 8 - Single-Page Redesign, 3D RR, Crystal Cursor & 13 Real C
     page,
   }) => {
     await page.goto('/#home', { waitUntil: 'load' });
-    await expect(page.locator('dialog')).toHaveAttribute('data-hydrated', 'true');
+    await expect(page.locator('[role="dialog"]')).toHaveAttribute('data-hydrated', 'true');
 
     const heroResumeBtn = page.locator('button[data-doc-type="resume"]').first();
     await heroResumeBtn.click();
@@ -278,7 +278,7 @@ test.describe('Phase 8 - Single-Page Redesign, 3D RR, Crystal Cursor & 13 Real C
     }
   });
 
-  test('P8-11: 3D Carousel active card has unclipped top clearance and pauses cleanly on hover', async ({
+  test('P8-11: 3D Carousel active card has unclipped top clearance, pauses 3s on click only, and opens image viewer', async ({
     page,
   }) => {
     await page.goto('/#recognitions-carousel', { waitUntil: 'load' });
@@ -301,11 +301,43 @@ test.describe('Phase 8 - Single-Page Redesign, 3D RR, Crystal Cursor & 13 Real C
     expect(clearance!.topGap).toBeGreaterThanOrEqual(8);
     expect(clearance!.bottomGap).toBeGreaterThanOrEqual(8);
 
+    // Zero "View Certificate" buttons anywhere inside credentials
+    await expect(page.locator('#credentials').getByRole('button', { name: /view certificate/i })).toHaveCount(0);
+
+    // Clicking carousel certificate preview pauses 3s & opens viewer modal
+    const cardPreviewBtn = carousel.locator('article[aria-hidden="false"] button[aria-label*="certificate preview"]').first();
+    await cardPreviewBtn.click({ force: true });
+    await expect(carousel).toHaveAttribute('data-paused', 'true');
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('img')).toBeVisible();
+
+    // Custom cursor sits above open certificate modal cleanly
     const isFine = await page.evaluate(() => window.matchMedia('(hover: hover) and (pointer: fine)').matches);
     if (isFine) {
-      await carousel.hover();
-      await expect(carousel).toHaveAttribute('data-paused', 'true');
-      await expect(carousel.locator('[data-carousel-status]')).toContainText('Paused');
+      await page.mouse.move(400, 300, { steps: 3 });
+      const zCursor = await page.locator('#rr-cursor-layer').evaluate((el) => Number(getComputedStyle(el).zIndex));
+      const zModal = await dialog.evaluate((el) => Number(getComputedStyle(el).zIndex));
+      expect(zCursor).toBeGreaterThan(zModal);
+    }
+
+    await dialog.locator('button[aria-label="Close certificate viewer"]').click();
+  });
+
+  test('P8-13: Corrections & Enhancements branding, Liquid Hero Reveal, header dot, and footer text', async ({
+    page,
+  }) => {
+    await page.goto('/#home', { waitUntil: 'load' });
+    await expect(page.locator('header')).toContainText('Open to Internships');
+    await expect(page.locator('#home')).not.toContainText('Expected May 2028 - Chennai');
+    await expect(page.locator('footer')).toContainText('Personal & Professional Identification');
+    await expect(page.locator('header nav a[download]')).toHaveCount(0);
+
+    const isFine = await page.evaluate(() => window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+    if (isFine) {
+      const heroTitle = page.locator('#home h1[data-liquid-reveal]');
+      await heroTitle.hover();
+      await expect(heroTitle).toHaveAttribute('data-liquid-active', 'true');
     }
   });
 

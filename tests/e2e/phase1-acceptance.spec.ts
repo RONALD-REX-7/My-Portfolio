@@ -676,9 +676,10 @@ test.describe('Tier 1 — Core Feature Coverage (R1–R4)', () => {
 
       const brandLink = header.locator('a[href="/#home"]').first();
       await expect(brandLink).toBeVisible();
+      await expect(brandLink.locator('img[src="/favicon.svg"]')).toBeVisible();
       const headerText = await header.innerText();
-      expect(headerText).toContain('RR');
       expect(headerText).toContain('RONALD REX C H');
+      expect(headerText).toContain('Open to Internships');
 
       const primaryLinks = page.locator('header nav a[href^="/#"]:not([download])');
       await expect(primaryLinks).toHaveCount(4);
@@ -688,9 +689,8 @@ test.describe('Tier 1 — Core Feature Coverage (R1–R4)', () => {
       );
       expect(hrefs).toEqual(['/#home', '/#about', '/#projects', '/#credentials']);
 
-      const navResumeLink = page.locator('header nav a[download]').first();
-      await expect(navResumeLink).toHaveAttribute('href', '/documents/RONALD%20REX%20RESUME.pdf');
-      await expect(navResumeLink).toHaveAttribute('download', 'RONALD REX RESUME.pdf');
+      // Resume button was intentionally removed from the top nav bar (moved to Hero modal)
+      await expect(page.locator('header nav a[download]')).toHaveCount(0);
 
       const activeLink = page.locator(`header nav a[href="${item.activeHref}"]`);
       await expect(activeLink).toHaveAttribute('aria-current', 'location');
@@ -881,12 +881,15 @@ test.describe('Tier 1 — Core Feature Coverage (R1–R4)', () => {
     expect(mainText).toMatch(/QUARTZSENTRY/i);
     expect(mainText).toMatch(/Oct(?:ober)?\s*2026/i);
 
-    // Closing #contact & footer email + LinkedIn
+    // Closing #contact (Direct Email intentionally omitted) & footer email + LinkedIn
     const contactSection = page.locator('#contact');
     await expect(contactSection).toBeVisible();
-    await expect(contactSection.locator('a[href="mailto:ronaldrexch@gmail.com"]').first()).toBeVisible();
+    await expect(contactSection.locator('a[href="mailto:ronaldrexch@gmail.com"]')).toHaveCount(0);
     await expect(
       contactSection.locator('a[href="https://www.linkedin.com/in/ron-rex"]').first(),
+    ).toBeVisible();
+    await expect(
+      contactSection.locator('a[href="https://github.com/RONALD-REX-7"]').first(),
     ).toBeVisible();
 
     const footer = page.locator('footer');
@@ -1198,11 +1201,14 @@ test.describe('Tier 2 — Boundary, Contrast, Reduced-Motion & R4 Negative Guard
       expect(normalizedFooter, `${route}: footer must include LinkedIn`).toContain(
         'https://www.linkedin.com/in/ron-rex',
       );
-      expect(normalizedContact, `${route}: #contact must include email`).toContain(
+      expect(normalizedContact, `${route}: #contact must omit direct mailto link`).not.toContain(
         'mailto:ronaldrexch@gmail.com',
       );
       expect(normalizedContact, `${route}: #contact must include LinkedIn`).toContain(
         'https://www.linkedin.com/in/ron-rex',
+      );
+      expect(normalizedContact, `${route}: #contact must include GitHub`).toContain(
+        'https://github.com/RONALD-REX-7',
       );
 
       for (const href of [...normalizedFooter, ...normalizedContact]) {
@@ -1354,7 +1360,7 @@ test.describe('Tier 3 — Cross-Feature Combinations', () => {
 
       await expect(page).toHaveURL(new RegExp(`${route}#contact$`));
       await expect(page.locator('#contact')).toBeInViewport();
-      await expect(page.locator('#contact a[href="mailto:ronaldrexch@gmail.com"]').first()).toBeVisible();
+      await expect(page.locator('#contact a[href="https://github.com/RONALD-REX-7"]').first()).toBeVisible();
       await expect(
         page.locator('#contact a[href="https://www.linkedin.com/in/ron-rex"]').first(),
       ).toBeVisible();
@@ -1449,7 +1455,7 @@ test.describe('Tier 4 — Real-World Application Scenarios', () => {
 
     await expect(page.locator('#contact')).toBeInViewport();
     await expect(
-      page.locator('#contact a[href="mailto:ronaldrexch@gmail.com"]').first(),
+      page.locator('#contact a[href="https://github.com/RONALD-REX-7"]').first(),
     ).toBeVisible();
     await expect(
       page.locator('#contact a[href="https://www.linkedin.com/in/ron-rex"]').first(),

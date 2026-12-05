@@ -41,8 +41,10 @@ import {
   ExternalLink,
   Eye,
   FileText,
+  Globe,
   GraduationCap,
   ShieldCheck,
+  User,
 } from 'lucide-react';
 
 const featuredMeta = PROJECTS.map((p) => {
@@ -79,57 +81,42 @@ const activeProfiles = PUBLIC_PROFILES.filter((p) => p.status === 'active' && p.
     <Container>
       <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
         <div class="space-y-6 lg:col-span-7">
-          <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-[var(--ice-border)] bg-[var(--ice-surface)] px-3.5 py-1.5 font-mono text-xs font-medium text-[var(--blue-ink)]">
-            <span class="h-1.5 w-1.5 rounded-full bg-[var(--blue-accent)]" aria-hidden="true" />
-            <span>Electronics &amp; Communication Engineering</span>
-            <span aria-hidden="true">-</span>
-            <span>Expected {SITE_META.expectedGraduation}</span>
-            <span aria-hidden="true">-</span>
-            <span>Chennai</span>
-          </div>
-
           <div class="space-y-3">
-            <h1 class="text-4xl font-extrabold tracking-[var(--tracking-display)] text-[var(--ink-primary)] sm:text-5xl lg:text-6xl">
+            <h1
+              data-liquid-reveal
+              class="font-editorial text-4xl font-extrabold tracking-[var(--tracking-display)] text-[var(--ink-primary)] sm:text-5xl lg:text-6xl"
+            >
               {SITE_META.displayName}
             </h1>
-            <p class="max-w-2xl text-xl font-semibold tracking-tight text-[var(--ink-primary)] sm:text-2xl">
+            <p class="max-w-2xl text-xl font-semibold tracking-tight text-[var(--blue-accent)] sm:text-2xl">
               Deterministic embedded firmware, cloud telemetry &amp; edge AI systems.
             </p>
           </div>
 
           <p class="max-w-[62ch] text-base leading-relaxed text-[var(--ink-secondary)]">
-            ECE undergraduate architecting connected pipelines from ATmega328P and ESP32-S3 registers to AWS cloud infrastructure and TinyML anomaly models, documenting bench hardware strictly apart from software simulations.
+            Designing connected systems from ATmega328P and ESP32-S3 registers to AWS cloud pipelines and TinyML anomaly models, documenting lab hardware separately from software simulation.
           </p>
 
           <!-- Calibrated factual proof strip (readable >= 12px UI text) -->
-          <div class="grid max-w-xl grid-cols-3 divide-x divide-[var(--border-subtle)] border-y border-[var(--border-subtle)] py-3.5">
+          <div class="grid max-w-xl grid-cols-3 divide-x divide-[var(--silver)] border-y border-[var(--silver)] py-3.5">
             <div class="pr-3">
-              <p class="font-mono text-base font-bold tabular-nums text-[var(--ink-primary)] sm:text-lg">4 AWS</p>
-              <p class="mt-0.5 font-mono text-xs uppercase tracking-wider text-[var(--ink-muted)]">Global Certs</p>
+              <p class="text-base font-bold tabular-nums text-[var(--ink-primary)] sm:text-lg">4 AWS</p>
+              <p class="mt-0.5 text-xs uppercase tracking-wider text-[var(--ink-muted)]">Global Certs</p>
             </div>
             <div class="px-3">
-              <p class="font-mono text-base font-bold tabular-nums text-[var(--status-verified-ink)] sm:text-lg">Stage 4</p>
-              <p class="mt-0.5 font-mono text-xs uppercase tracking-wider text-[var(--ink-muted)]">Bench Hardware</p>
+              <p class="text-base font-bold tabular-nums text-[var(--status-verified-ink)] sm:text-lg">Stage 4</p>
+              <p class="mt-0.5 text-xs uppercase tracking-wider text-[var(--ink-muted)]">Bench Hardware</p>
             </div>
             <div class="pl-3">
-              <p class="font-mono text-base font-bold tabular-nums text-[var(--blue-accent)] sm:text-lg">4 Builds</p>
-              <p class="mt-0.5 font-mono text-xs uppercase tracking-wider text-[var(--ink-muted)]">Case Studies</p>
+              <p class="text-base font-bold tabular-nums text-[var(--blue-accent)] sm:text-lg">4 Builds</p>
+              <p class="mt-0.5 text-xs uppercase tracking-wider text-[var(--ink-muted)]">Case Studies</p>
             </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-3 pt-1">
-            <ButtonLink href="#projects" variant="primary" cursorLabel="Projects">
+            <ButtonLink href="#projects" variant="primary">
               Explore Projects
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </ButtonLink>
-            <ButtonLink
-              href={RESUME_DOCUMENT.href}
-              download={RESUME_DOCUMENT.filename}
-              variant="secondary"
-              cursorLabel="PDF"
-            >
-              <Download className="h-4 w-4 text-[var(--blue-accent)]" aria-hidden="true" />
-              Download Resume
             </ButtonLink>
             <button
               type="button"
@@ -138,16 +125,15 @@ const activeProfiles = PUBLIC_PROFILES.filter((p) => p.status === 'active' && p.
               data-pdf-url={RESUME_DOCUMENT.href}
               data-pdf-title={RESUME_DOCUMENT.title}
               data-pdf-issuer={`${SITE_META.displayName} - ${RESUME_DOCUMENT.subtitle}`}
-              data-cursor-label="View"
-              class="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--blue-accent)] hover:text-[var(--blue-accent)]"
+              class="animate-btn-shimmer inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--gold)] bg-[var(--bg-surface-elevated)] px-4 py-2.5 text-sm font-semibold text-[var(--ink-primary)] shadow-[var(--glow-gold),var(--shadow-xs)] hover:border-[var(--blue-accent)] hover:bg-[var(--highlight-ivory)] hover:text-[var(--blue-accent)]"
             >
-              <Eye className="h-4 w-4 text-[var(--blue-accent)]" aria-hidden="true" />
-              View Resume Online
+              <FileText className="h-4 w-4 text-[var(--blue-accent)]" aria-hidden="true" />
+              <span>Resume</span>
             </button>
             <a
               href="#about"
               data-magnetic
-              class="px-2 py-2 text-sm font-semibold text-[var(--blue-accent)] underline underline-offset-4 hover:text-[var(--blue-accent-hover)]"
+              class="animate-btn-shimmer inline-flex items-center rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--highlight-ivory)] px-3.5 py-2.5 text-sm font-semibold text-[var(--blue-accent)] hover:border-[var(--blue-accent)]"
             >
               About
             </a>
@@ -162,58 +148,65 @@ const activeProfiles = PUBLIC_PROFILES.filter((p) => p.status === 'active' && p.
   </section>
 
   <!-- 2. ABOUT & CONNECTED ENGINEERING DIRECTION -->
-  <section id="about" aria-labelledby="about-heading" class="bg-white-luminous border-b border-[var(--silver)] py-16 sm:py-20">
+  <section id="about" aria-labelledby="about-heading" class="bg-white-luminous py-16 sm:py-20">
     <Container>
-      <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-        <div class="space-y-5 lg:col-span-7">
-          <SectionHeading
-            id="about-heading"
-            title={ABOUT_NARRATIVE.headline}
-            lead="Electronics and Communication Engineering undergraduate, expected May 2028."
-          />
+      <div class="metallic-gold-glow rounded-[var(--radius-lg)] border border-[var(--gold)] bg-[var(--bg-surface-elevated)] p-6 shadow-[var(--shadow-md)] sm:p-8 lg:p-10">
+        <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="space-y-5 lg:col-span-6">
+            <div class="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--blue-accent)]">
+              <User className="h-4 w-4 text-[var(--blue-accent)]" aria-hidden="true" />
+              <span>About &amp; Engineering Focus</span>
+            </div>
+            <SectionHeading
+              id="about-heading"
+              title={ABOUT_NARRATIVE.headline}
+              lead="B.E. Electronics & Communication Engineering undergraduate (May 2028) · Chennai."
+            />
 
-          <div class="space-y-3.5 max-w-[65ch] text-base leading-relaxed text-[var(--ink-secondary)]">
-            {ABOUT_NARRATIVE.paragraphs.map((paragraph) => (
-              <p>{paragraph}</p>
-            ))}
-          </div>
-
-          <div class="space-y-2.5 pt-2">
-            <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
-              Spoken Languages &amp; Verified Profiles
-            </p>
-            <div class="flex flex-wrap gap-2">
-              {ABOUT_NARRATIVE.languages.map((lang) => (
-                <Tag>{lang}</Tag>
+            <div class="space-y-3.5 max-w-[65ch] text-base leading-relaxed text-[var(--ink-secondary)]">
+              {ABOUT_NARRATIVE.paragraphs.map((paragraph) => (
+                <p>{paragraph}</p>
               ))}
             </div>
-            <div class="flex flex-wrap gap-2 pt-2">
-              {activeProfiles.map((profile) => (
-                <a
-                  href={profile.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-magnetic
-                  data-cursor-label="External"
-                  class="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--blue-accent)] hover:text-[var(--blue-accent)]"
-                >
-                  <span>{profile.label}</span>
-                  <ExternalLink className="h-3 w-3 text-[var(--ink-muted)]" aria-hidden="true" />
-                </a>
-              ))}
+
+            <div class="space-y-3 rounded-[var(--radius-md)] border border-[var(--silver)] bg-[var(--highlight-ivory)] p-4">
+              <p class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--ink-primary)]">
+                <Globe className="h-3.5 w-3.5 text-[var(--blue-accent)]" aria-hidden="true" />
+                <span>Spoken Languages &amp; Verified Profiles</span>
+              </p>
+              <div class="flex flex-wrap gap-2">
+                {ABOUT_NARRATIVE.languages.map((lang) => (
+                  <Tag>{lang}</Tag>
+                ))}
+              </div>
+              <div class="flex flex-wrap gap-2 pt-1">
+                {activeProfiles.map((profile) => (
+                  <a
+                    href={profile.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-magnetic
+                    class="animate-btn-shimmer inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--bg-surface-elevated)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--blue-accent)] hover:text-[var(--blue-accent)]"
+                  >
+                    <span>{profile.label}</span>
+                    <ExternalLink className="h-3 w-3 text-[var(--ink-muted)]" aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="space-y-5 lg:col-span-5">
-          <AboutDomainArchitecture />
-          <div class="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] p-4">
-            <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--copper-ink)]">
-              Engineering Boundary Standard
-            </p>
-            <p class="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
-              Physical breadboard prototypes, deterministic software simulations, and coursework are tagged distinctly so hardware integration maturity is never overstated.
-            </p>
+          <div class="space-y-5 lg:col-span-6">
+            <AboutDomainArchitecture />
+            <div class="metallic-rose-glow rounded-[var(--radius-md)] border border-[var(--rose-gold)] bg-[var(--bg-surface)] p-4">
+              <p class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--blue-accent)]">
+                <ShieldCheck className="h-4 w-4 text-[var(--status-verified-ink)]" aria-hidden="true" />
+                <span>Verification Boundary</span>
+              </p>
+              <p class="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                Breadboard bench prototypes, software simulations, and coursework are labelled independently so hardware readiness is always factual.
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -601,44 +594,26 @@ const activeProfiles = PUBLIC_PROFILES.filter((p) => p.status === 'active' && p.
   <!-- 6. CREDENTIALS, RESUME/CV DOCUMENTS & VERIFIED ACHIEVEMENTS -->
   <section id="credentials" aria-labelledby="credentials-heading" class="bg-white-luminous py-16 sm:py-20">
     <Container class="space-y-16">
-      <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+      <div>
         <SectionHeading
           id="credentials-heading"
           title="Credentials, Recognitions & Documents"
-          lead="Unmodified Resume and Curriculum Vitae support online viewing and PDF downloads; all 13 verified certificates open directly in the accessible PDF viewer."
+          lead="Resume and Curriculum Vitae support online viewing and PDF downloads; all 13 verified certificate previews open directly in the document viewer."
         />
-
-        <div class="flex flex-wrap gap-2 font-mono text-xs">
-          <a href="#professional-documents" class="rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-3 py-1.5 hover:border-[var(--blue-accent)]">
-            00 Documents (2)
-          </a>
-          <a href="#aws-window" class="rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-3 py-1.5 hover:border-[var(--blue-accent)]">
-            01 AWS Global (4)
-          </a>
-          <a href="#nptel-diagonal" class="rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-3 py-1.5 hover:border-[var(--blue-accent)]">
-            02 NPTEL (2)
-          </a>
-          <a href="#tancam-feature" class="rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-3 py-1.5 hover:border-[var(--blue-accent)]">
-            03 TANCAM (1)
-          </a>
-          <a href="#recognitions-carousel" class="rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-3 py-1.5 hover:border-[var(--blue-accent)]">
-            04 Recognitions (6)
-          </a>
-        </div>
       </div>
 
-      <!-- 00. Resume & Curriculum Vitae -->
+      <!-- 1. Resume & Curriculum Vitae -->
       <div id="professional-documents" aria-labelledby="documents-heading" class="space-y-6">
-        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--silver)] pb-4">
           <div>
             <h3 id="documents-heading" class="text-xl font-bold text-[var(--ink-primary)] sm:text-2xl">
-              00 - Professional Documents (Resume &amp; CV)
+              1 - Professional Documents (Resume &amp; CV)
             </h3>
             <p class="mt-1 text-sm text-[var(--ink-secondary)]">
-              View online directly inside the document reader or download the original unmodified PDF files.
+              Inspect online directly or download the original PDF files.
             </p>
           </div>
-          <span class="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1 font-mono text-xs font-medium text-[var(--ink-secondary)]">
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-[var(--gold)] bg-[var(--highlight-ivory)] px-3 py-1 text-xs font-semibold text-[var(--ink-primary)]">
             <FileText className="h-3.5 w-3.5 text-[var(--blue-accent)]" aria-hidden="true" />
             2 Original PDFs
           </span>
@@ -646,35 +621,35 @@ const activeProfiles = PUBLIC_PROFILES.filter((p) => p.status === 'active' && p.
 
         <div class="grid gap-6 md:grid-cols-2">
           {PROFESSIONAL_DOCUMENTS.map((doc, idx) => (
-            <CertificateFrame tone="elevated" class="flex flex-col justify-between gap-5">
+            <CertificateFrame tone="elevated" class="metallic-opalescent-glow flex flex-col justify-between gap-5">
               <div class="space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--copper-ink)]">
-                    0{idx + 1} - {doc.subtitle}
+                  <span class="text-xs font-semibold uppercase tracking-wider text-[var(--blue-accent)]">
+                    {idx + 1} - {doc.subtitle}
                   </span>
-                  <span class="inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--ice-border)] bg-[var(--ice-surface)] px-2.5 py-0.5 font-mono text-xs font-semibold text-[var(--blue-ink)]">
-                    <FileText className="h-3 w-3" aria-hidden="true" />
+                  <span class="inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--highlight-ivory)] px-2.5 py-0.5 text-xs font-semibold text-[var(--ink-primary)]">
+                    <FileText className="h-3 w-3 text-[var(--blue-accent)]" aria-hidden="true" />
                     {doc.format}
                   </span>
                 </div>
 
                 <div>
                   <h4 class="text-xl font-bold text-[var(--ink-primary)]">{doc.title}</h4>
-                  <p class="mt-0.5 font-mono text-xs text-[var(--ink-muted)]">{doc.filename}</p>
+                  <p class="mt-0.5 text-xs text-[var(--ink-muted)]">{doc.filename}</p>
                 </div>
 
                 <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">{doc.description}</p>
               </div>
 
               <div class="space-y-4">
-                <dl class="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-3 text-xs">
+                <dl class="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--silver)] pt-3 text-xs">
                   <div>
                     <dt class="sr-only">Document summary</dt>
-                    <dd class="font-mono font-medium text-[var(--ink-secondary)]">{doc.sizeLabel}</dd>
+                    <dd class="font-medium text-[var(--ink-secondary)]">{doc.sizeLabel}</dd>
                   </div>
                   <div>
                     <dt class="sr-only">Integrity verification</dt>
-                    <dd class="font-mono text-[var(--ink-muted)]">Original unmodified PDF</dd>
+                    <dd class="text-[var(--ink-muted)]">Original PDF</dd>
                   </div>
                 </dl>
 
@@ -686,8 +661,7 @@ const activeProfiles = PUBLIC_PROFILES.filter((p) => p.status === 'active' && p.
                     data-pdf-url={doc.href}
                     data-pdf-title={doc.title}
                     data-pdf-issuer={`${SITE_META.displayName} - ${doc.filename}`}
-                    data-cursor-label="View PDF"
-                    class="inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--blue-accent)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs font-semibold text-[var(--blue-accent)] transition-colors hover:bg-[var(--ice-surface)]"
+                    class="animate-btn-shimmer inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--blue-accent)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs font-semibold text-[var(--blue-accent)] hover:bg-[var(--highlight-ivory)]"
                   >
                     <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                     View Online
@@ -696,9 +670,8 @@ const activeProfiles = PUBLIC_PROFILES.filter((p) => p.status === 'active' && p.
                     href={doc.href}
                     download={doc.filename}
                     data-magnetic
-                    data-cursor-label="Download"
                     aria-label={`${doc.ctaLabel} (${doc.filename})`}
-                    class="inline-flex items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--navy-surface)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-on-navy)] transition-colors hover:bg-[var(--blue-accent)]"
+                    class="animate-btn-shimmer inline-flex items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--navy-surface)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-on-navy)] shadow-[var(--glow-gold)] hover:bg-[var(--blue-accent-hover)]"
                   >
                     <Download className="h-3.5 w-3.5" aria-hidden="true" />
                     {doc.ctaLabel}
@@ -710,24 +683,24 @@ const activeProfiles = PUBLIC_PROFILES.filter((p) => p.status === 'active' && p.
         </div>
       </div>
 
-      <!-- 01. AWS Global Certifications (Four-Pane Architectural Window Frame) -->
+      <!-- 2. AWS Global Certifications -->
       <div id="aws-window" aria-labelledby="aws-heading" class="space-y-6">
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h3 id="aws-heading" class="text-xl font-bold text-[var(--ink-primary)] sm:text-2xl">
-              01 - Amazon Web Services Global Certifications
+              2 - Amazon Web Services Global Certifications
             </h3>
             <p class="mt-1 text-sm text-[var(--ink-secondary)]">
-              Four active AWS Global Certifications earned in August 2026 across Foundational and Associate tracks - kept cleanly distinct from digital badge collections.
+              Four active AWS certifications earned in August 2026 across Foundational and Associate tracks. Click any certificate preview to inspect it.
             </p>
           </div>
-          <span class="inline-flex items-center gap-1.5 rounded-full border border-[var(--ice-border)] bg-[var(--ice-surface)] px-3 py-1 font-mono text-xs font-semibold text-[var(--blue-ink)]">
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-[var(--green-verified,#16834A)]/40 bg-[var(--status-verified-bg)] px-3 py-1 text-xs font-semibold text-[var(--status-verified-ink)]">
             <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
             4 Active Certifications
           </span>
         </div>
 
-        <div class="rounded-[var(--radius-lg)] border-2 border-[var(--gold)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-md)] sm:p-6">
+        <div class="metallic-gold-glow rounded-[var(--radius-lg)] border-2 border-[var(--gold)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-md)] sm:p-6">
           <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--silver)] pb-3 text-xs text-[var(--ink-primary)]">
             <span class="flex items-center gap-2 font-semibold uppercase tracking-wider text-[var(--blue-accent)]">
               <Award className="h-4 w-4 text-[var(--gold)]" aria-hidden="true" />
@@ -741,8 +714,8 @@ const activeProfiles = PUBLIC_PROFILES.filter((p) => p.status === 'active' && p.
               <CertificateFrame tone="elevated" class="flex flex-col justify-between gap-4">
                 <div class="space-y-3">
                   <div class="flex items-center justify-between gap-2">
-                    <span class="font-mono text-xs font-semibold text-[var(--copper-ink)]">
-                      0{index + 1} - {cert.distinction}
+                    <span class="text-xs font-semibold text-[var(--blue-accent)]">
+                      {index + 1} - {cert.distinction}
                     </span>
                     <Badge tone="verified">Active 2026-2029</Badge>
                   </div>
@@ -790,14 +763,14 @@ const activeProfiles = PUBLIC_PROFILES.filter((p) => p.status === 'active' && p.
         </div>
       </div>
 
-      <!-- 02. NPTEL Elite Credentials (Balanced Two-Column Composition) -->
+      <!-- 3. NPTEL Elite Credentials -->
       <div id="nptel-diagonal" aria-labelledby="nptel-heading" class="space-y-6">
         <div>
           <h3 id="nptel-heading" class="text-xl font-bold text-[var(--ink-primary)] sm:text-2xl">
-            02 - NPTEL / SWAYAM Technical Coursework
+            3 - NPTEL / SWAYAM Technical Coursework
           </h3>
           <p class="mt-1 text-sm text-[var(--ink-secondary)]">
-            Proctored university certifications from IIT Kharagpur and IIT Madras with decoded QR verification URLs.
+            Proctored university certifications from IIT Kharagpur and IIT Madras. Click either certificate preview to inspect it.
           </p>
         </div>
 
@@ -848,31 +821,31 @@ const activeProfiles = PUBLIC_PROFILES.filter((p) => p.status === 'active' && p.
         </div>
       </div>
 
-      <!-- 03. TANCAM Principal Internship Feature -->
+      <!-- 4. TANCAM Principal Internship Feature -->
       <div id="tancam-feature" aria-labelledby="tancam-heading" class="space-y-6">
         <div>
           <h3 id="tancam-heading" class="text-xl font-bold text-[var(--ink-primary)] sm:text-2xl">
-            03 - TANCAM Industrial Internship Credential
+            4 - TANCAM Industrial Internship Credential
           </h3>
           <p class="mt-1 text-sm text-[var(--ink-secondary)]">
-            Verified internship completion at the TANCAM Spoke Centre, S.A. Engineering College.
+            Verified internship completion at the TANCAM Spoke Centre, S.A. Engineering College. Click the certificate image to view it.
           </p>
         </div>
         <InternshipFeature credential={TANCAM_CREDENTIAL} />
       </div>
 
-      <!-- 04. Recognitions, AWS Badges & Additional Credentials (CSS 3D Cylindrical Showcase) -->
+      <!-- 5. Recognitions, AWS Badges & Additional Credentials (CSS 3D Cylindrical Showcase) -->
       <div id="recognitions-carousel" aria-labelledby="carousel-heading" class="space-y-6">
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h3 id="carousel-heading" class="text-xl font-bold text-[var(--ink-primary)] sm:text-2xl">
-              04 - Recognitions, AWS Badges &amp; Coursework Showcase
+              5 - Recognitions, AWS Badges &amp; Coursework Showcase
             </h3>
             <p class="mt-1 max-w-3xl text-sm text-[var(--ink-secondary)]">
-              Verified competition awards, the 8-badge AWS digital collection, participation records, Pearson MePro, and SkillRack coursework.
+              Verified competition awards, AWS digital badges, participation records, Pearson MePro, and SkillRack coursework. Click any card image to pause &amp; inspect.
             </p>
           </div>
-          <span class="font-mono text-xs font-semibold text-[var(--ink-muted)]">
+          <span class="text-xs font-semibold text-[var(--ink-muted)]">
             6 Certificates - CSS 3D Cylinder
           </span>
         </div>
