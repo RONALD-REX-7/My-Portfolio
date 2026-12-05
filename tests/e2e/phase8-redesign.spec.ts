@@ -112,6 +112,7 @@ test.describe('Phase 8 - Single-Page Redesign, 3D RR, Crystal Cursor & 13 Real C
     const introVideo = intro.locator('video#rr-intro-video');
     if (await introVideo.count()) {
       await expect(introVideo).toHaveAttribute('src', '/custom/portfolio-intro.mp4');
+      await expect(introVideo).not.toHaveAttribute('poster', /.+/);
     }
     await expect(intro).toHaveCount(0, { timeout: 6000 });
 

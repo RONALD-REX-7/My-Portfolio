@@ -294,6 +294,30 @@
   transform: scale(0.96);
 }
 
+@keyframes rr-btn-ripple-expand {
+  0% {
+    opacity: 0.45;
+    transform: scale(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+.rr-btn-ripple {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.6) 0%,
+    rgba(214, 180, 74, 0.35) 55%,
+    transparent 100%
+  );
+  animation: rr-btn-ripple-expand 540ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 /* Liquid Cursor Reveal strictly for Hero Logo & RONALD REX C H */
 [data-liquid-reveal] {
   position: relative;

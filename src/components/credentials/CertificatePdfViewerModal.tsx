@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { motion } from 'motion/react';
 import { Download, ExternalLink, FileText, FileWarning, Loader2, X } from 'lucide-react';
 
 export type DocumentViewerKind = 'certificate' | 'resume' | 'cv';
@@ -204,15 +205,18 @@ export function CertificatePdfViewerModal() {
                 Open in New Tab
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
-              <button
+              <motion.button
                 ref={closeBtnRef}
                 type="button"
                 onClick={closeViewer}
+                whileHover={{ scale: 1.06, rotate: 90 }}
+                whileTap={{ scale: 0.92 }}
+                transition={{ type: 'spring', stiffness: 420, damping: 24 }}
                 aria-label={DOC_TYPE_META[activeDoc?.docType ?? 'certificate'].closeAriaLabel}
                 className="animate-btn-shimmer inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--bg-surface-elevated)] text-[var(--ink-primary)] transition-colors hover:border-[var(--blue-accent)] hover:bg-[var(--bg-surface)]"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
-              </button>
+              </motion.button>
             </div>
           </header>
 
