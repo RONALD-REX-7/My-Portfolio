@@ -126,7 +126,8 @@ function isNavActive(sectionId: string): boolean {
           <button
             id="mobile-menu-toggle"
             type="button"
-            class="inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-3 py-2 font-mono text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--blue-accent)] hover:bg-[var(--bg-surface)] md:hidden"
+            data-magnetic
+            class="animate-btn-shimmer inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-3 py-2 font-mono text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--blue-accent)] hover:bg-[var(--bg-surface)] md:hidden"
             aria-expanded="false"
             aria-controls="mobile-nav-drawer"
             aria-label="Open navigation menu"
@@ -332,7 +333,7 @@ function isNavActive(sectionId: string): boolean {
             <a
               href={`mailto:${SITE_META.email}`}
               data-magnetic
-              class="rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--bg-surface-elevated)] px-3.5 py-2 text-xs font-medium text-[var(--ink-primary)] transition hover:border-[var(--blue-accent)] hover:text-[var(--blue-accent)]"
+              class="animate-btn-shimmer rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--bg-surface-elevated)] px-3.5 py-2 text-xs font-medium text-[var(--ink-primary)] transition hover:border-[var(--blue-accent)] hover:text-[var(--blue-accent)]"
             >
               {SITE_META.email}
             </a>
@@ -341,7 +342,7 @@ function isNavActive(sectionId: string): boolean {
               target="_blank"
               rel="noopener noreferrer"
               data-magnetic
-              class="rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--bg-surface-elevated)] px-3.5 py-2 text-xs font-medium text-[var(--ink-primary)] transition hover:border-[var(--blue-accent)] hover:text-[var(--blue-accent)]"
+              class="animate-btn-shimmer rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--bg-surface-elevated)] px-3.5 py-2 text-xs font-medium text-[var(--ink-primary)] transition hover:border-[var(--blue-accent)] hover:text-[var(--blue-accent)]"
             >
               LinkedIn
             </a>
@@ -351,7 +352,7 @@ function isNavActive(sectionId: string): boolean {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-magnetic
-                class="rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--bg-surface-elevated)] px-3.5 py-2 text-xs font-medium text-[var(--ink-primary)] transition hover:border-[var(--blue-accent)] hover:text-[var(--blue-accent)]"
+                class="animate-btn-shimmer rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--bg-surface-elevated)] px-3.5 py-2 text-xs font-medium text-[var(--ink-primary)] transition hover:border-[var(--blue-accent)] hover:text-[var(--blue-accent)]"
               >
                 AWS Builder Center
               </a>
@@ -362,7 +363,7 @@ function isNavActive(sectionId: string): boolean {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-magnetic
-                class="rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--bg-surface-elevated)] px-3.5 py-2 text-xs font-medium text-[var(--ink-primary)] transition hover:border-[var(--blue-accent)] hover:text-[var(--blue-accent)]"
+                class="animate-btn-shimmer rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--bg-surface-elevated)] px-3.5 py-2 text-xs font-medium text-[var(--ink-primary)] transition hover:border-[var(--blue-accent)] hover:text-[var(--blue-accent)]"
               >
                 GitHub
               </a>
@@ -370,7 +371,7 @@ function isNavActive(sectionId: string): boolean {
             <a
               href="#contact"
               data-magnetic
-              class="rounded-[var(--radius-sm)] bg-[var(--blue-accent)] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[var(--blue-accent-hover)]"
+              class="animate-btn-shimmer rounded-[var(--radius-sm)] bg-[var(--blue-accent)] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[var(--blue-accent-hover)]"
             >
               Contact Form
             </a>
@@ -387,14 +388,12 @@ function isNavActive(sectionId: string): boolean {
     <script>
       import { initCustomCursor } from '../lib/customCursor';
       import { initScrollReveals } from '../lib/revealObserver';
+      import { initButtonMotion } from '../lib/buttonMotion';
 
       initScrollReveals();
+      initButtonMotion();
       if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        if (typeof window.requestIdleCallback === 'function') {
-          window.requestIdleCallback(() => initCustomCursor(), { timeout: 500 });
-        } else {
-          globalThis.setTimeout(() => initCustomCursor(), 80);
-        }
+        initCustomCursor();
       }
     </script>
 

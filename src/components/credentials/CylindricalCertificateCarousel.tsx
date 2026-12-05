@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { motion } from 'motion/react';
 import type { Credential } from '../../data/credentials';
 import { CarouselItem } from './CarouselItem';
 import { CarouselControls } from './CarouselControls';
@@ -236,10 +237,13 @@ export function CylindricalCertificateCarousel({ credentials }: CylindricalCerti
         {credentials.map((cred, idx) => {
           const isCurrent = idx === activeIndex;
           return (
-            <button
+            <motion.button
               key={cred.id}
               type="button"
               onClick={() => rotateToIndex(idx)}
+              whileHover={{ y: -2, scale: 1.02 }}
+              whileTap={{ scale: 0.96 }}
+              transition={{ type: 'spring', stiffness: 420, damping: 24 }}
               aria-current={isCurrent ? 'true' : undefined}
               className={`animate-btn-shimmer group flex flex-col overflow-hidden rounded-[var(--radius-sm)] border p-2 text-left transition ${
                 isCurrent
@@ -261,7 +265,7 @@ export function CylindricalCertificateCarousel({ credentials }: CylindricalCerti
               <span className="line-clamp-2 text-xs font-semibold leading-tight text-[var(--ink-primary)]">
                 {cred.title}
               </span>
-            </button>
+            </motion.button>
           );
         })}
       </div>
