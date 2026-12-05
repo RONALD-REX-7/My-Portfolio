@@ -111,7 +111,7 @@ test.describe('Phase 4 — Credentials, PDF Viewer & Cylindrical Carousel', () =
     await expect(reducedRegion.getByRole('button', { name: /reduced motion/i })).toBeDisabled();
   });
 
-  test('P4-04: Accessible universal PDF viewer modal opens, blocks scroll, restores focus on Escape', async ({
+  test('P4-04: Accessible universal document viewer modal opens, blocks scroll, restores focus on Escape', async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -124,7 +124,7 @@ test.describe('Phase 4 — Credentials, PDF Viewer & Cylindrical Carousel', () =
     const dialog = page.locator('[role="dialog"][aria-modal="true"]');
     await expect(dialog).toHaveAttribute('data-hydrated', 'true');
 
-    const viewBtn = page.locator('#tancam-feature button[data-view-pdf]').first();
+    const viewBtn = page.locator('#tancam-feature button[data-view-pdf]').last();
     await viewBtn.scrollIntoViewIfNeeded();
     await viewBtn.click();
 
@@ -132,8 +132,8 @@ test.describe('Phase 4 — Credentials, PDF Viewer & Cylindrical Carousel', () =
     await expect(dialog).toContainText('Internship Programme - Solidworks Design & Implementation');
     await expect(dialog.getByRole('link', { name: /Open in New Tab/i })).toBeVisible();
 
-    const previewImg = dialog.locator('img');
-    await expect(previewImg).toHaveAttribute(
+    const certificateImage = dialog.locator('img');
+    await expect(certificateImage).toHaveAttribute(
       'src',
       /111924EC01135%20RONALD%20REX%20C%20H%20TANCAM%20Internship\.png/,
     );
