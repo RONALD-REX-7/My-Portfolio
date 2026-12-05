@@ -28,15 +28,16 @@ export function initCustomCursor(): () => void {
   overlay.style.cssText =
     'position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;opacity:0;transition:opacity 180ms ease;';
 
-  // Frosted ice crystal freezing particles on movement bursts (pooled, zero churn)
-  const FREEZE_POOL_SIZE = 10;
-  const freezeCrystals: { el: HTMLSpanElement; life: number; x: number; y: number }[] = [];
+  // Frosted ice crystal freezing particles on movement (pooled, zero churn)
+  const FREEZE_POOL_SIZE = 14;
+  const freezeCrystals: { el: HTMLSpanElement; life: number; x: number; y: number; vx: number; vy: number }[] = [];
   for (let i = 0; i < FREEZE_POOL_SIZE; i++) {
     const flake = document.createElement('span');
+    const size = i % 3 === 0 ? 7 : 5;
     flake.style.cssText =
-      'position:fixed;top:0;left:0;width:6px;height:6px;transform:rotate(45deg);border:1px solid rgba(255,255,255,0.9);background:radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(233,230,247,0.75) 60%, rgba(23,70,181,0.2) 100%);box-shadow:0 0 8px rgba(233,230,247,0.85), 0 0 4px rgba(214,180,74,0.35);pointer-events:none;opacity:0;will-change:transform,opacity;';
+      `position:fixed;top:0;left:0;width:${size}px;height:${size}px;border-radius:1px;border:1px solid rgba(255,255,255,0.95);background:radial-gradient(circle, rgba(255,255,255,0.98) 0%, rgba(199,205,214,0.85) 55%, rgba(23,70,181,0.28) 100%);box-shadow:0 0 10px rgba(249,247,252,0.92), 0 0 6px rgba(23,70,181,0.38);pointer-events:none;opacity:0;will-change:transform,opacity;`;
     overlay.appendChild(flake);
-    freezeCrystals.push({ el: flake, life: 0, x: -100, y: -100 });
+    freezeCrystals.push({ el: flake, life: 0, x: -100, y: -100, vx: 0, vy: 0 });
   }
   let freezeIdx = 0;
 
@@ -117,54 +118,59 @@ export function initCustomCursor(): () => void {
     }
   };
 
-  const tick = () => {
-    rafId = 0;
-    const dx = mouseX - arrowX;
-    const dy = mouseY - arrowY;
-    arrowX += dx * 0.42;
-    arrowY += dy * 0.42;
-
-    speedEnergy = Math.min(1, speedEnergy * 0.84);
-
+  const syncArrowTransform = () => {
     const scale = pressed ? 0.88 : hovering ? 1.09 : 1.0;
     const tilt = pressed ? -8 : hovering ? -3 : 0;
     arrowWrapper.style.transform = `translate3d(${arrowX - 2}px, ${arrowY - 2}px, 0) scale(${scale}) rotate(${tilt}deg)`;
-
-    const glowAlpha = hovering ? 0.62 : 0.34 + speedEnergy * 0.32;
-    const glowSpread = hovering ? 10 : 6 + speedEnergy * 6;
+    const glowAlpha = hovering ? 0.65 : 0.36 + speedEnergy * 0.34;
+    const glowSpread = hovering ? 11 : 6 + speedEnergy * 7;
     arrowWrapper.style.filter = `drop-shadow(0 0 ${glowSpread.toFixed(1)}px rgba(30, 78, 140, ${glowAlpha.toFixed(2)}))`;
+  };
 
-    // Update kinetic light trail nodes smoothly toward arrow tip
+  const tick = () => {
+    rafId = 0;
+    // 0ms latency: cursor locks directly to raw mouseX/mouseY with zero lerp lag
+    arrowX = mouseX;
+    arrowY = mouseY;
+
+    speedEnergy = Math.min(1, speedEnergy * 0.84);
+    syncArrowTransform();
+
+    // Update kinetic light trail nodes smoothly behind zero-lag arrow tip
     let leadX = arrowX + 5;
     let leadY = arrowY + 7;
     for (let i = 0; i < TRAIL_COUNT; i++) {
       const node = trailNodes[i];
-      const followRate = Math.max(0.18, 0.46 - i * 0.06);
+      const followRate = Math.max(0.24, 0.56 - i * 0.06);
       node.x += (leadX - node.x) * followRate;
       node.y += (leadY - node.y) * followRate;
-      const nodeOpacity = active && speedEnergy > 0.03 ? speedEnergy * (0.68 - i * 0.12) : 0;
+      const nodeOpacity = active && speedEnergy > 0.03 ? speedEnergy * (0.72 - i * 0.12) : 0;
       node.el.style.opacity = nodeOpacity.toFixed(3);
       node.el.style.transform = `translate3d(${node.x}px, ${node.y}px, 0)`;
       leadX = node.x;
       leadY = node.y;
     }
 
-    // Update frosted-ice freezing crystal shimmer particles along pointer trail
+    // Frosted-ice freezing crystal shimmer particles crystallizing along pointer path
     let crystalAlive = false;
     for (let i = 0; i < FREEZE_POOL_SIZE; i++) {
       const crystal = freezeCrystals[i];
       if (crystal.life > 0.02) {
         crystalAlive = true;
-        crystal.life *= 0.88;
-        const cScale = 0.5 + crystal.life * 0.8;
-        crystal.el.style.opacity = (crystal.life * 0.78).toFixed(3);
-        crystal.el.style.transform = `translate3d(${crystal.x}px, ${crystal.y}px, 0) rotate(${(i * 22 + crystal.life * 45).toFixed(1)}deg) scale(${cScale.toFixed(2)})`;
+        crystal.life *= 0.9;
+        crystal.x += crystal.vx;
+        crystal.y += crystal.vy;
+        crystal.vx *= 0.92;
+        crystal.vy *= 0.92;
+        const cScale = 0.55 + crystal.life * 0.85;
+        crystal.el.style.opacity = (crystal.life * 0.84).toFixed(3);
+        crystal.el.style.transform = `translate3d(${crystal.x.toFixed(1)}px, ${crystal.y.toFixed(1)}px, 0) rotate(${(i * 30 + crystal.life * 45).toFixed(1)}deg) scale(${cScale.toFixed(2)})`;
       } else if (crystal.el.style.opacity !== '0') {
         crystal.el.style.opacity = '0';
       }
     }
 
-    const stillMoving = Math.abs(dx) > 0.25 || Math.abs(dy) > 0.25 || speedEnergy > 0.03 || crystalAlive;
+    const stillMoving = speedEnergy > 0.03 || crystalAlive;
     if (stillMoving) {
       idleFrames = 0;
       ensureLoop();
@@ -181,27 +187,36 @@ export function initCustomCursor(): () => void {
       return;
     }
 
-    const stepDist = active ? Math.hypot(event.clientX - mouseX, event.clientY - mouseY) : 0;
+    const prevX = mouseX;
+    const prevY = mouseY;
+    const stepDist = active ? Math.hypot(event.clientX - prevX, event.clientY - prevY) : 0;
     mouseX = event.clientX;
     mouseY = event.clientY;
+    arrowX = mouseX;
+    arrowY = mouseY;
+
     if (!active) {
-      arrowX = mouseX;
-      arrowY = mouseY;
       for (const node of trailNodes) {
         node.x = mouseX;
         node.y = mouseY;
       }
       setActive(true);
-    } else if (stepDist > 1.5) {
-      speedEnergy = Math.min(1, speedEnergy + Math.min(0.45, stepDist / 45));
-      if (stepDist > 5) {
+    } else if (stepDist > 1) {
+      speedEnergy = Math.min(1, speedEnergy + Math.min(0.48, stepDist / 38));
+      if (stepDist > 3) {
         const c = freezeCrystals[freezeIdx];
         freezeIdx = (freezeIdx + 1) % FREEZE_POOL_SIZE;
-        c.x = mouseX + ((freezeIdx % 3) - 1) * 5;
-        c.y = mouseY + ((freezeIdx % 2) === 0 ? 6 : -4);
-        c.life = Math.min(1, 0.55 + stepDist / 60);
+        c.x = mouseX + ((freezeIdx % 3) - 1) * 4;
+        c.y = mouseY + ((freezeIdx % 2) === 0 ? 5 : -3);
+        c.vx = ((mouseX - prevX) / Math.max(1, stepDist)) * -0.45;
+        c.vy = ((mouseY - prevY) / Math.max(1, stepDist)) * -0.45 + 0.18;
+        c.life = Math.min(1, 0.62 + stepDist / 50);
       }
     }
+
+    const interactive = target?.closest(interactiveSelector);
+    hovering = Boolean(interactive);
+    syncArrowTransform();
 
     // Update Liquid Cursor Reveal strictly on Hero Logo & RONALD REX C H
     document.querySelectorAll<HTMLElement>('[data-liquid-reveal]').forEach((el) => {
@@ -222,9 +237,6 @@ export function initCustomCursor(): () => void {
       }
     });
 
-    const interactive = target?.closest(interactiveSelector);
-    hovering = Boolean(interactive);
-
     ensureLoop();
   };
 
@@ -232,11 +244,13 @@ export function initCustomCursor(): () => void {
     if (!active) return;
     pressed = true;
     speedEnergy = Math.max(speedEnergy, 0.35);
+    syncArrowTransform();
     ensureLoop();
   };
 
   const onMouseUp = () => {
     pressed = false;
+    syncArrowTransform();
     ensureLoop();
   };
 

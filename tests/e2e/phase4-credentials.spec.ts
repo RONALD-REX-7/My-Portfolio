@@ -89,13 +89,13 @@ test.describe('Phase 4 — Credentials, PDF Viewer & Cylindrical Carousel', () =
     // Controls: Next / Pause / Resume / Keyboard Arrows
     const nextBtn = region.getByRole('button', { name: 'Next certificate' });
     await nextBtn.click();
-    await expect(region).toContainText('02/06');
+    await expect(region).toContainText('2 / 6');
 
     await region.focus();
     await page.keyboard.press('ArrowRight');
-    await expect(region).toContainText('03/06');
+    await expect(region).toContainText('3 / 6');
     await page.keyboard.press('ArrowLeft');
-    await expect(region).toContainText('02/06');
+    await expect(region).toContainText('2 / 6');
 
     const pauseBtn = region.getByRole('button', { name: /pause automatic rotation/i });
     await pauseBtn.click();
@@ -107,7 +107,7 @@ test.describe('Phase 4 — Credentials, PDF Viewer & Cylindrical Carousel', () =
     const reducedRegion = page.locator('#recognitions-carousel [role="region"][aria-roledescription="carousel"]');
     await reducedRegion.scrollIntoViewIfNeeded();
     await expect(reducedRegion).toHaveAttribute('data-hydrated', 'true');
-    await expect(reducedRegion).toContainText('Static (Reduced Motion)');
+    await expect(reducedRegion).toHaveAttribute('data-paused', 'true');
     await expect(reducedRegion.getByRole('button', { name: /reduced motion/i })).toBeDisabled();
   });
 

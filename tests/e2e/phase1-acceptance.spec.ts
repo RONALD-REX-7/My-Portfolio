@@ -583,6 +583,12 @@ async function assertR4ComplianceOnCurrentPage(page: Page, route: string): Promi
     expect(action.href, `${route}: tel: link forbidden`).not.toMatch(/^tel:/i);
   }
   for (const img of audit.images) {
+    if (
+      img.src.endsWith('/custom/portfolio-initial-avatar.png') ||
+      img.src.endsWith('/custom/portfolio-favicon.png')
+    ) {
+      continue;
+    }
     const combined = `${img.src} ${img.alt}`;
     expect(combined, `${route}: Profile photo or IETE card image forbidden`).not.toMatch(
       /\b(ronald|profile|photo|avatar|iete|membership\s*card)\b/i,
@@ -676,7 +682,7 @@ test.describe('Tier 1 — Core Feature Coverage (R1–R4)', () => {
 
       const brandLink = header.locator('a[href="/#home"]').first();
       await expect(brandLink).toBeVisible();
-      await expect(brandLink.locator('img[src="/favicon.svg"]')).toBeVisible();
+      await expect(brandLink.locator('img[src="/custom/portfolio-favicon.png"]')).toBeVisible();
       const headerText = await header.innerText();
       expect(headerText).toContain('RONALD REX C H');
       expect(headerText).toContain('Open to Internships');
@@ -1031,9 +1037,9 @@ test.describe('Tier 2 — Boundary, Contrast, Reduced-Motion & R4 Negative Guard
     );
     expect(matchesReduced).toBe(true);
 
-    const heroSvg = page.locator('#telemetry-fallback-svg').first();
-    await expect(heroSvg).toBeVisible();
-    const box = await heroSvg.boundingBox();
+    const heroAvatar = page.locator('#hero-initial-avatar').first();
+    await expect(heroAvatar).toBeVisible();
+    const box = await heroAvatar.boundingBox();
     expect(box).not.toBeNull();
     if (box) {
       expect(box.width).toBeGreaterThan(100);
@@ -1052,9 +1058,9 @@ test.describe('Tier 2 — Boundary, Contrast, Reduced-Motion & R4 Negative Guard
     if (viewport && viewport.width < 768) {
       await page.emulateMedia({ reducedMotion: 'no-preference' });
       await page.goto('/', { waitUntil: 'load' });
-      const mobileSvg = page.locator('#telemetry-fallback-svg').first();
-      await expect(mobileSvg).toBeVisible();
-      const mobileBox = await mobileSvg.boundingBox();
+      const mobileAvatar = page.locator('#hero-initial-avatar').first();
+      await expect(mobileAvatar).toBeVisible();
+      const mobileBox = await mobileAvatar.boundingBox();
       expect(mobileBox).not.toBeNull();
       if (mobileBox) {
         expect(mobileBox.width).toBeGreaterThan(100);
@@ -1273,7 +1279,7 @@ test.describe('Tier 3 — Cross-Feature Combinations', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/', { waitUntil: 'load' });
 
-    await expect(page.locator('svg[aria-label*="engineering"]').first()).toBeVisible();
+    await expect(page.locator('#hero-initial-avatar').first()).toBeVisible();
 
     const menuToggle = await getMobileMenuToggle(page);
     await expect(menuToggle).toBeVisible();

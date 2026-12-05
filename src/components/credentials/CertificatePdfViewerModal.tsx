@@ -179,7 +179,7 @@ export function CertificatePdfViewerModal() {
                   href={activeDoc.verificationUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--bg-surface-elevated)] px-3 py-1.5 text-xs font-semibold text-[var(--blue-accent)] transition-colors hover:border-[var(--blue-accent)]"
+                  className="animate-btn-shimmer inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--bg-surface-elevated)] px-3 py-1.5 text-xs font-semibold text-[var(--blue-accent)] transition-colors hover:border-[var(--blue-accent)]"
                 >
                   Verify Externally
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -189,7 +189,7 @@ export function CertificatePdfViewerModal() {
                 <a
                   href={activeDoc.pdfUrl}
                   download
-                  className="inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--highlight-ivory)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--gold)]"
+                  className="animate-btn-shimmer inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--bg-half-white)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--gold)]"
                 >
                   Download PDF
                   <Download className="h-3.5 w-3.5 text-[var(--blue-accent)]" aria-hidden="true" />
@@ -199,7 +199,7 @@ export function CertificatePdfViewerModal() {
                 href={activeDoc.pdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded-[var(--radius-sm)] bg-[var(--blue-accent)] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[var(--blue-accent-hover)]"
+                className="animate-btn-shimmer inline-flex items-center gap-1 rounded-[var(--radius-sm)] bg-[var(--blue-accent)] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[var(--blue-accent-hover)]"
               >
                 Open in New Tab
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -209,7 +209,7 @@ export function CertificatePdfViewerModal() {
                 type="button"
                 onClick={closeViewer}
                 aria-label={DOC_TYPE_META[activeDoc?.docType ?? 'certificate'].closeAriaLabel}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--bg-surface-elevated)] text-[var(--ink-primary)] transition-colors hover:border-[var(--blue-accent)] hover:bg-[var(--bg-surface)]"
+                className="animate-btn-shimmer inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--bg-surface-elevated)] text-[var(--ink-primary)] transition-colors hover:border-[var(--blue-accent)] hover:bg-[var(--bg-surface)]"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>

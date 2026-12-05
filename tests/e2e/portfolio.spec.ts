@@ -63,6 +63,6 @@ test.describe('Portfolio Core Journeys & Responsive Checks', () => {
   test('respects prefers-reduced-motion on hero visual', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/', { waitUntil: 'load' });
-    await expect(page.locator('#telemetry-fallback-svg')).toBeVisible();
+    await expect(page.locator('#hero-initial-avatar')).toBeVisible();
   });
 });

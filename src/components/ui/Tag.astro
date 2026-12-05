@@ -9,10 +9,10 @@ const { variant = 'neutral', size = 'md', class: className = '' } = Astro.props;
 
 const variantClasses =
   variant === 'accent'
-    ? 'border-[var(--ice-border)] bg-[var(--ice-surface)] font-mono font-medium text-[var(--ink-primary)]'
+    ? 'border-[var(--silver)] bg-[var(--ice-surface)] font-mono font-medium text-[var(--ink-primary)]'
     : variant === 'mono'
-      ? 'border-[var(--border-subtle)] bg-[var(--bg-surface)] font-mono font-medium text-[var(--ink-secondary)]'
-      : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)] font-sans font-medium text-[var(--ink-primary)]';
+      ? 'border-[var(--silver)] bg-[var(--highlight-ivory)] font-mono font-medium text-[var(--ink-on-ivory)]'
+      : 'border-[var(--silver)] bg-[var(--highlight-ivory)] font-sans font-medium text-[var(--ink-on-ivory)]';
 
 const sizeClasses = size === 'sm' ? 'px-2 py-0.5 text-xs' : 'px-2.5 py-1 text-xs';
 ---

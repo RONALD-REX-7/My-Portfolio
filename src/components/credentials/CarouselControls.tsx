@@ -1,3 +1,4 @@
+import { motion } from 'motion/react';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 
 interface CarouselControlsProps {
@@ -24,33 +25,42 @@ export function CarouselControls({
   onSelectIndex,
 }: CarouselControlsProps) {
   return (
-    <div className="mt-6 flex flex-col gap-4 border-t border-[var(--border-subtle)] pt-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="mt-6 flex flex-col gap-4 border-t border-[var(--silver)] pt-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex flex-wrap items-center gap-2">
-        <button
+        <motion.button
           type="button"
           onClick={onPrev}
           aria-label="Previous certificate"
+          whileHover={{ scale: 1.04, x: -1 }}
+          whileTap={{ scale: 0.94 }}
+          transition={{ type: 'spring', stiffness: 420, damping: 24 }}
           className="animate-btn-shimmer inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--bg-surface-elevated)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--blue-accent)] hover:text-[var(--blue-accent)]"
         >
           <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Previous</span>
-        </button>
+        </motion.button>
 
-        <button
+        <motion.button
           type="button"
           onClick={onNext}
           aria-label="Next certificate"
+          whileHover={{ scale: 1.04, x: 1 }}
+          whileTap={{ scale: 0.94 }}
+          transition={{ type: 'spring', stiffness: 420, damping: 24 }}
           className="animate-btn-shimmer inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--bg-surface-elevated)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--blue-accent)] hover:text-[var(--blue-accent)]"
         >
           <span>Next</span>
           <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-        </button>
+        </motion.button>
 
-        <button
+        <motion.button
           type="button"
           onClick={onTogglePause}
           disabled={reducedMotion}
           aria-pressed={isPaused}
+          whileHover={reducedMotion ? undefined : { scale: 1.04 }}
+          whileTap={reducedMotion ? undefined : { scale: 0.94 }}
+          transition={{ type: 'spring', stiffness: 420, damping: 24 }}
           aria-label={
             reducedMotion
               ? 'Reduced motion active - automatic rotation disabled'
@@ -71,7 +81,7 @@ export function CarouselControls({
               <span>Pause</span>
             </>
           )}
-        </button>
+        </motion.button>
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
@@ -87,9 +97,9 @@ export function CarouselControls({
             >
               <span
                 aria-hidden="true"
-                className={`block h-2.5 rounded-full transition-all ${
+                className={`block h-2.5 rounded-full transition-all duration-300 ${
                   idx === activeIndex
-                    ? 'w-6 bg-[var(--navy-surface)]'
+                    ? 'w-6 bg-[var(--navy-surface)] shadow-[var(--glow-silver)]'
                     : 'w-2.5 bg-[var(--border-strong)]/60 group-hover:bg-[var(--blue-accent)]'
                 }`}
               />
@@ -97,9 +107,9 @@ export function CarouselControls({
           ))}
         </div>
 
-        <p className="font-mono text-xs text-[var(--ink-secondary)]" aria-live="polite">
+        <p className="text-xs text-[var(--ink-secondary)]" aria-live="polite">
           <span className="font-semibold text-[var(--ink-primary)]">
-            0{activeIndex + 1}/0{total}
+            {activeIndex + 1} / {total}
           </span>{' '}
           · {activeTitle}
         </p>

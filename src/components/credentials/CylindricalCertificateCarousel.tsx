@@ -107,11 +107,11 @@ export function CylindricalCertificateCarousel({ credentials }: CylindricalCerti
     const updateGeometry = () => {
       const w = el.clientWidth;
       if (w < 540) {
-        setGeometry({ cardWidth: Math.min(300, Math.max(250, w - 44)), radius: 300 });
+        setGeometry({ cardWidth: Math.min(340, Math.max(270, w - 36)), radius: 330 });
       } else if (w < 920) {
-        setGeometry({ cardWidth: 360, radius: 440 });
+        setGeometry({ cardWidth: 450, radius: 520 });
       } else {
-        setGeometry({ cardWidth: 400, radius: 560 });
+        setGeometry({ cardWidth: 540, radius: 660 });
       }
     };
 
@@ -195,28 +195,12 @@ export function CylindricalCertificateCarousel({ credentials }: CylindricalCerti
         triggerInteractionCooldown();
       }}
       onPointerCancel={() => setIsDragging(false)}
-      className="rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-sm)] sm:p-7"
+      className="metallic-pearl-card rounded-[var(--radius-lg)] border border-[var(--silver)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-sm)] sm:p-7"
     >
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[var(--blue-accent)]">
-          3D Cylindrical Showcase - Click Any Certificate to Inspect (Pauses 3s)
-        </p>
-        <span data-carousel-status className="text-xs font-semibold text-[var(--ink-secondary)]">
-          {reducedMotion
-            ? 'Static (Reduced Motion)'
-            : userPaused
-              ? 'Paused'
-              : interactionCooldown
-                ? 'Paused (3s Inspect)'
-                : 'Auto-Rotating'}
-        </span>
-      </div>
-
-      {/* True CSS 3D Perspective Cylinder */}
+      {/* True CSS 3D Perspective Cylinder (Landscape Orientation) */}
       <div
-        data-cursor-label="Drag 3D"
-        className="relative mx-auto h-[500px] w-full overflow-hidden touch-pan-y sm:h-[476px]"
-        style={{ perspective: '1750px' }}
+        className="relative mx-auto h-[392px] w-full overflow-hidden touch-pan-y sm:h-[328px]"
+        style={{ perspective: '1950px' }}
       >
         <div
           className="relative h-full w-full"
@@ -257,10 +241,10 @@ export function CylindricalCertificateCarousel({ credentials }: CylindricalCerti
               type="button"
               onClick={() => rotateToIndex(idx)}
               aria-current={isCurrent ? 'true' : undefined}
-              className={`group flex flex-col overflow-hidden rounded-[var(--radius-sm)] border p-2 text-left transition ${
+              className={`animate-btn-shimmer group flex flex-col overflow-hidden rounded-[var(--radius-sm)] border p-2 text-left transition ${
                 isCurrent
-                  ? 'border-[var(--navy-surface)] bg-[var(--ice-surface)]/45 ring-1 ring-[var(--navy-surface)]/25'
-                  : 'border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] hover:border-[var(--blue-accent)]'
+                  ? 'border-[var(--blue-accent)] bg-[var(--bg-half-white)] ring-1 ring-[var(--blue-accent)]/30'
+                  : 'border-[var(--silver)] bg-[var(--bg-surface-elevated)] hover:border-[var(--blue-accent)]'
               }`}
             >
               {cred.previewImageUrl && (
