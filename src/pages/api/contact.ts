@@ -152,7 +152,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     return jsonResponse(
       {
         ok: false,
-        error: 'Unexpected error sending message. Please email ronaldrexch@gmail.com directly.',
+        error: 'Unexpected error sending message. Please reach out via LinkedIn or retry shortly.',
       },
       500,
     );

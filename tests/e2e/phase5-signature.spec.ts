@@ -5,10 +5,10 @@ test.describe('Phase 5 — Signature Intro, WebGL2 Telemetry Core, Cursor & Edit
     page,
   }) => {
     await page.goto('/', { waitUntil: 'load' });
-    // Session flag marks first visit and curtain cleans up promptly
+    // Session flag marks first visit and video intro curtain cleans up cleanly after ~4s
     const introSeen = await page.evaluate(() => sessionStorage.getItem('rr_intro_seen'));
     expect(introSeen).toBe('1');
-    await expect(page.locator('#rr-signature-intro')).toHaveCount(0, { timeout: 3000 });
+    await expect(page.locator('#rr-signature-intro')).toHaveCount(0, { timeout: 6000 });
     await expect(page.locator('main h1')).toContainText('RONALD REX C H');
 
     // Second navigation in same session bypasses intro immediately
@@ -23,21 +23,20 @@ test.describe('Phase 5 — Signature Intro, WebGL2 Telemetry Core, Cursor & Edit
     await ctx.close();
   });
 
-  test('P5-02: Hero Telemetry Stage renders frameless RR monogram SVG on mobile/reduced-motion and WebGL2 canvas on desktop', async ({
+  test('P5-02: Hero Identity Stage renders transparent custom initial avatar cleanly across all viewports', async ({
     page,
   }) => {
-    const viewport = page.viewportSize();
     await page.goto('/', { waitUntil: 'load' });
 
     const stage = page.locator('#hero-telemetry-stage');
     await expect(stage).toBeVisible();
-    await expect(stage.locator('#telemetry-fallback-svg')).toBeAttached();
+    const avatar = stage.locator('#hero-initial-avatar');
+    await expect(avatar).toBeVisible();
+    await expect(avatar).toHaveAttribute('src', '/custom/portfolio-initial-avatar.png');
+    await expect(avatar).toHaveJSProperty('complete', true);
+    const natWidth = await avatar.evaluate((img) => (img as HTMLImageElement).naturalWidth);
+    expect(natWidth).toBeGreaterThan(0);
     await expect(stage.locator('button')).toHaveCount(0);
-
-    if (viewport && viewport.width < 768) {
-      await expect(stage.locator('#telemetry-webgl-mount canvas')).toHaveCount(0);
-      await expect(stage.locator('#telemetry-fallback-svg')).toBeVisible();
-    }
   });
 
   test('P5-03: Custom pointer cursor activates only on fine-pointer desktop after mouse move', async ({

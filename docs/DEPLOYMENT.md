@@ -1,39 +1,36 @@
-# Controlled Production Deployment & Rollback Guide
+# Controlled Production Deployment, Edge Resilience & Rollback Guide
 
-This runbook documents the free-tier Cloudflare Pages deployment model for the portfolio, separating non-production preview checks from explicit, manually approved production releases.
+This runbook documents the free-tier Cloudflare Pages & Workers architecture for `ronaldrex-portfolio.pages.dev`, including global Anycast load distribution, edge security headers, `/api/contact` rate limiting, and controlled releases.
 
 ## 1. Branch & Deployment Governance
-- **Repository**: Private GitHub repository (`RONALD-REX-7/my-portfolio`), default branch `main`.
-- **Cloudflare Pages Project**: `ronaldrex-portfolio` (`https://ronaldrex-portfolio.pages.dev`, connected via the Cloudflare Workers & Pages GitHub App scoped strictly to `my-portfolio`).
-- **Automatic Previews**: Enabled on non-production branches and pull requests via Cloudflare Pages' native Git integration (`*.ronaldrex-portfolio.pages.dev`).
-- **Automatic Production Deploys**: **Disabled** in Cloudflare Pages (**Settings -> Builds & deployments -> Branch control -> Enable automatic production deployments = Off**). Pushing or merging to `main` runs GitHub Actions CI only; production never updates without explicit human approval.
+- **Repository**: GitHub repository (`RONALD-REX-7/my-portfolio`), protected default branch `main`.
+- **Active Development Branch**: `corrections-and-enhancements` (merged via PR after green CI).
+- **Cloudflare Pages Project**: `ronaldrex-portfolio` (`https://ronaldrex-portfolio.pages.dev`, Git-integrated builds + automatic non-production previews `*.ronaldrex-portfolio.pages.dev`).
+- **Required Runtime Secrets (Cloudflare Dashboard -> Settings -> Environment Variables)**:
+  - `RESEND_API_KEY`: Production Resend API key for `POST /api/contact`.
+  - `PUBLIC_TURNSTILE_SITE_KEY` & `TURNSTILE_SECRET_KEY`: Cloudflare Turnstile anti-bot keys (optional when local dev bypasses, required for live Turnstile verification).
 
-## 2. Mandatory Pre-Release Verification Checklist
-Before promoting a build to production, verify all checks pass cleanly on the candidate commit and preview URL:
+## 2. Cloudflare Free-Tier Load Balancing, Anti-Cloning & Rate Limiting
+- **Global Anycast Load Distribution**: All static HTML/CSS/JS/Media assets (`/_astro/*`, `/custom/*`, `/images/*`, `/certificates/*`) are distributed across Cloudflare's global Anycast edge network automatically at zero additional cost, absorbing traffic spikes without origin bottlenecks.
+- **Origin & Edge Middleware (`src/middleware.ts` + `public/_headers`)**:
+  - Enforces strict `X-Frame-Options: SAMEORIGIN`, `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Resource-Policy: same-origin`, `Strict-Transport-Security`, and strict CSP (`frame-ancestors 'self'`).
+  - Rejects automated probe paths (`/.env`, `/.git`, `/wp-login`, etc.), known site-cloning automation signatures (`HTTrack`, `SiteSucker`, `WebCopier`, `nikto`, `sqlmap`), and cross-origin `POST /api/contact` submissions.
+  - Enforces per-isolate sliding-window rate limiting on `/api/*` (`checkInMemoryRateLimit`).
+- **Cloudflare Dashboard Free-Tier Recommended Toggles**:
+  - **Security -> Bots -> Bot Fight Mode**: **On** (blocks automated scrapers at L7 before hitting Pages Functions).
+  - **Security -> WAF -> Rate Limiting Rules (Free rule)**: Match URI Path `equals /api/contact`, `5 requests / 10 seconds` -> Block (`429`).
+  - **Security -> Settings -> Under Attack Mode / Challenge Passage**: Always available instantaneously under traffic floods.
+
+## 3. Mandatory Pre-Release Verification Checklist
+Before promoting a build to production:
 1. GitHub Actions [`ci.yml`](../.github/workflows/ci.yml) passes cleanly (`verify-build-audit` + `playwright-e2e`).
-2. `npm audit` and `npm audit --omit=dev` both report zero unresolved high/critical advisories.
-3. Preview URL (`*.pages.dev`) visually verified across `1440px`, `1280px`, `1024px`, `768px`, `390px`, and `375px`:
-   - Homepage WebGL2 core (`>= 768px`) / SVG fallback, custom cursor, and `Download Resume` button.
-   - Resume (`RONALD REX RESUME.pdf`) and CV (`RONALD REX CV.pdf`) downloads return HTTP `200` with `application/pdf`.
-   - All 13 certificate PDFs open via the in-browser modal viewer with `Open in New Tab` and zero certificate download buttons.
-   - FormSubmit contact flow is activated and tested end to end.
-   - Security headers (`CSP`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Strict-Transport-Security`) present on preview responses.
-   - Cloudflare Web Analytics script loads without hurting Core Web Vitals or Accessibility.
+2. `npm audit --omit=dev` and `npm audit --audit-level=high` report zero unresolved high/critical advisories.
+3. Preview URL verified across `1440px`, `768px`, and `390px` in both **Light Theme (default)** and user-toggled **Dark Theme**:
+   - Dedicated `/custom/portfolio-intro.mp4` session curtain (zero Skip/Mute controls).
+   - Transparent custom `portfolio-favicon.png` and Hero `portfolio-initial-avatar.png`.
+   - Resume & CV downloads (`application/pdf`) and 13 certificate PNG viewer modal on mobile & desktop.
+   - Landscape 3D carousel with Gold frames on BIS Runner-up + AI Jailbreak Winner and Silver frames on the other 4 certificates.
 
-## 3. Manual Production Release Procedure
-No source code changes are needed to publish an approved commit:
-1. Confirm the candidate commit on `main` has green GitHub Actions status checks.
-2. In **Cloudflare Dashboard -> Workers & Pages -> ronaldrex-portfolio -> Deployments**, choose **Create deployment** (or **Retry/Rollback** on the validated `main` commit) **with explicit owner approval**, or run `npm run build` followed by a controlled `wrangler pages deploy dist/client --project-name ronaldrex-portfolio` targeting the confirmed build output directory.
-3. Do not bind a custom domain until authorized separately.
-
-## 4. Immediate Rollback Procedure
-- **Instant Dashboard Rollback (Target < 60 seconds)**: Open **Cloudflare Dashboard -> Workers & Pages -> ronaldrex-portfolio -> Deployments**, locate the last verified production deployment, select the action menu, and click **Rollback to this deployment**.
-- **Source Rollback**: Revert the offending PR/commit cleanly on `main` (`git revert <commit-sha>`), confirm GitHub Actions CI passes on the revert, then promote the clean commit manually.
-
-## 5. Post-Release Smoke Verification
-After promoting a production deployment:
-1. Confirm HTTP `200` on `/`, `/about/`, `/projects/`, `/projects/sih26025/`, `/credentials/`, `/sitemap.xml`, and `/robots.txt`.
-2. Confirm HTTP `200` and `application/pdf` on `/documents/RONALD%20REX%20RESUME.pdf` and `/documents/RONALD%20REX%20CV.pdf`.
-3. Inspect response headers (`Strict-Transport-Security`, `X-Content-Type-Options`, `X-Frame-Options`, `Content-Security-Policy`) on both HTML routes and PDF assets.
-4. Confirm FormSubmit inquiry delivery works from the live URL without console or CSP errors.
-5. Verify Cloudflare Web Analytics records pageviews without extra tracking cookies.
+## 4. Rollback Procedure
+- **Instant Dashboard Rollback (< 60s)**: Open **Cloudflare Dashboard -> Workers & Pages -> ronaldrex-portfolio -> Deployments**, choose the previous verified production deployment, and click **Rollback to this deployment**.
+- **Source Rollback**: Revert the offending PR cleanly on `main` (`git revert <commit-sha>`) after CI passes.

@@ -1,17 +1,23 @@
 /*
  * Centralised Design-System Tokens — RONALD REX C H Portfolio
- * Design System V2.0: Lavender, Pure White, Pearl, Black, Royal Blue, Green & Metallic Accents
+ * Design System V2.1: Single Lavender (#F4E3F7), Pure White (#FFFFFF), Half-White (#FAF8FC),
+ * Pearl (#F9F7FC), Warm Ivory (#F5F4EF for black-text tags), Black, Royal Blue, Green & Metallic Accents,
+ * plus Matching Midnight Slate Dark Theme (user-toggled only, strict Light default).
  * Typography: Times New Roman (headings & editorial emphasis) + Arial (body, UI, labels & metadata)
  */
 :root {
-  /* 1. Colour Tokens — Surfaces (Soft Lavender #F4E3F7, Warm Ivory #F5F4EF, Pearl #F9F7FC & White) */
+  color-scheme: light;
+
+  /* 1. Colour Tokens — Surfaces (Strict Single Lavender #F4E3F7, Half-White #FAF8FC, Pearl #F9F7FC & White) */
   --bg-canvas: #F4E3F7;
   --bg-lavender-light: #F4E3F7;
+  --bg-half-white: #FAF8FC;
   --bg-ivory: #F5F4EF;
   --bg-surface: #F9F7FC;
   --bg-surface-elevated: #FFFFFF;
-  --bg-opalescent: #E9E6F7;
+  --bg-opalescent: #F9F7FC;
   --highlight-ivory: #F5F4EF;
+  --ink-on-ivory: #000000;
   --surface-0: var(--bg-canvas);
   --surface-1: var(--bg-surface);
   --surface-2: var(--bg-surface-elevated);
@@ -19,42 +25,45 @@
   --border-subtle: #C7CDD6;
   --border-strong: #8D96A5;
 
-  /* 2. Colour Tokens — Ink & Royal Blue Identity */
+  /* 2. Colour Tokens — Ink & Royal Blue Identity (No silver on normal Arial text) */
   --ink-primary: #000000;
   --ink-secondary: #1F2430;
-  --ink-muted: #4A5060;
+  --ink-muted: #434957;
   --navy-surface: #1746B5;
-  --navy-surface-soft: #E9E6F7;
+  --navy-surface-soft: #EEF3FC;
   --ink-on-navy: #FFFFFF;
 
-  /* 3. Colour Tokens — Royal Blue & Opalescent Accent */
-  --ice-surface: #E9E6F7;
+  /* 3. Colour Tokens — Royal Blue & Cool Pearl Accent */
+  --ice-surface: #EEF3FC;
   --ice-border: #C7CDD6;
   --blue-accent: #1746B5;
   --blue-accent-hover: #10338A;
+  --blue-ink: #10338A;
 
-  /* 4. Colour Tokens — Metallic Accents with Luminous Glow Tokens */
+  /* 4. Colour Tokens — Metallic Accents (Gold, Silver, Rose Gold, Pearl) */
   --gold: #D6B44A;
   --silver: #C7CDD6;
   --rose-gold: #D99AA8;
-  --opalescent: #E9E6F7;
+  --pearl: #F9F7FC;
+  --opalescent: #F9F7FC;
   --copper-accent: #D6B44A;
-  --copper-soft: #F5F4EF;
+  --copper-soft: #FAF8FC;
   --copper-ink: #1746B5;
   --copper-on-navy: #D6B44A;
   --accent-warm-ink: #1746B5;
-  --rose-gold-soft: #FDF2F4;
+  --rose-gold-soft: #FDF4F6;
   --rose-gold-ink: #000000;
   --rose-gold-on-navy: #D99AA8;
-  --glow-gold: 0 0 18px rgba(214, 180, 74, 0.34);
-  --glow-rose-gold: 0 0 18px rgba(217, 154, 168, 0.36);
-  --glow-silver: 0 0 16px rgba(199, 205, 214, 0.45);
-  --glow-opalescent: 0 0 24px rgba(233, 230, 247, 0.85);
+  --glow-gold: 0 0 18px rgba(214, 180, 74, 0.36);
+  --glow-rose-gold: 0 0 20px rgba(217, 154, 168, 0.44);
+  --glow-silver: 0 0 18px rgba(199, 205, 214, 0.62);
+  --glow-pearl: 0 0 24px rgba(249, 247, 252, 0.92), 0 0 12px rgba(217, 154, 168, 0.16);
+  --glow-opalescent: var(--glow-pearl);
 
   /* 5. Semantic Status Tokens (WCAG 2.2 AA verified) */
   --status-verified-bg: #E6F4EC;
   --status-verified-ink: #135536;
-  --status-simulated-bg: #E9E6F7;
+  --status-simulated-bg: #EEF3FC;
   --status-simulated-ink: #1746B5;
   --status-error-bg: #FCEAE8;
   --status-error-ink: #991B1B;
@@ -110,14 +119,14 @@
   --bp-xl: 1280px;
   --grid-gutter: 1.5rem;
 
-  /* 9. Border Radii (Restrained technical-editorial geometry) */
+  /* 9. Border Radii */
   --radius-xs: 0.25rem;
   --radius-sm: 0.375rem;
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
   --radius-pill: 9999px;
 
-  /* 10. Elevation & Shadows (Tinted toward slate-navy ink with subtle vertical offset) */
+  /* 10. Elevation & Shadows */
   --shadow-xs: 0 1px 2px rgba(15, 27, 51, 0.045);
   --shadow-sm: 0 3px 10px -2px rgba(15, 27, 51, 0.065);
   --shadow-md: 0 12px 28px -6px rgba(15, 27, 51, 0.09);
@@ -147,4 +156,65 @@
   --z-intro: 90;
   --z-cursor: 95;
   --z-skip: 100;
+}
+
+/* User-toggled Midnight Slate Dark Theme matching Light Lavender/Royal-Blue/Gold aesthetic */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg-canvas: #0D1120;
+  --bg-lavender-light: #19162D;
+  --bg-half-white: #141A30;
+  --bg-ivory: #F5F4EF;
+  --highlight-ivory: #F5F4EF;
+  --ink-on-ivory: #000000;
+  --bg-surface: #12172B;
+  --bg-surface-elevated: #181F38;
+  --bg-opalescent: #1A2240;
+  --surface-0: var(--bg-canvas);
+  --surface-1: var(--bg-surface);
+  --surface-2: var(--bg-surface-elevated);
+  --surface-3: #1E2747;
+  --border-subtle: rgba(199, 205, 214, 0.26);
+  --border-strong: rgba(244, 227, 247, 0.42);
+
+  /* High-contrast Pearl & readable slate ink — never silver tint on body prose */
+  --ink-primary: #F9F7FC;
+  --ink-secondary: #D9E0F2;
+  --ink-muted: #A6B1CC;
+  --navy-surface: #2558D4;
+  --navy-surface-soft: #1B284E;
+  --ink-on-navy: #FFFFFF;
+
+  --ice-surface: #1B274B;
+  --ice-border: rgba(199, 205, 214, 0.36);
+  --blue-accent: #74A3FF;
+  --blue-accent-hover: #99BCFF;
+  --blue-ink: #A3C2FF;
+
+  --copper-accent: #D6B44A;
+  --copper-soft: #1E2542;
+  --copper-ink: #E8C766;
+  --copper-on-navy: #E8C766;
+  --accent-warm-ink: #E8C766;
+  --rose-gold-soft: #2D1D2B;
+  --rose-gold-ink: #F4C4CF;
+
+  --glow-gold: 0 0 22px rgba(214, 180, 74, 0.4);
+  --glow-rose-gold: 0 0 22px rgba(217, 154, 168, 0.42);
+  --glow-silver: 0 0 20px rgba(199, 205, 214, 0.38);
+  --glow-pearl: 0 0 24px rgba(244, 227, 247, 0.16), 0 0 12px rgba(116, 163, 255, 0.18);
+  --glow-opalescent: var(--glow-pearl);
+
+  --status-verified-bg: #113826;
+  --status-verified-ink: #8CE2B2;
+  --status-simulated-bg: #17274E;
+  --status-simulated-ink: #9DC0FF;
+  --status-error-bg: #3D161A;
+  --status-error-ink: #FCA5A5;
+
+  --shadow-xs: 0 1px 3px rgba(2, 4, 12, 0.45);
+  --shadow-sm: 0 4px 14px -2px rgba(2, 4, 12, 0.55);
+  --shadow-md: 0 14px 32px -6px rgba(2, 4, 12, 0.65);
+  --shadow-lg: 0 24px 52px -10px rgba(2, 4, 12, 0.75);
 }

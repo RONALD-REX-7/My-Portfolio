@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { SITE_META, PUBLIC_PROFILES } from '../data/profile';
 import SignatureIntro from '../components/SignatureIntro.astro';
 import ContactSection from '../components/ContactSection.astro';
+import { ThemeToggle } from '../components/ThemeToggle';
 
 interface Props {
   title: string;
@@ -72,7 +73,21 @@ function isNavActive(sectionId: string): boolean {
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#F4E3F7" />
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/custom/portfolio-favicon.png" />
+    <link rel="apple-touch-icon" href="/custom/portfolio-favicon.png" />
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('rr_theme');
+          const theme = saved === 'dark' ? 'dark' : 'light';
+          document.documentElement.dataset.theme = theme;
+          const metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#0D1120' : '#F4E3F7');
+        } catch {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
@@ -84,36 +99,45 @@ function isNavActive(sectionId: string): boolean {
     <SignatureIntro />
 
     <header class="sticky top-0 z-[var(--z-sticky)] border-b border-[var(--silver)] bg-[var(--bg-surface-elevated)]/92 backdrop-blur-md shadow-[var(--shadow-xs)]">
-      <div class="mx-auto flex max-w-[var(--container-max)] flex-wrap items-center justify-between gap-4 px-5 py-3 sm:px-8 lg:px-12 xl:px-16">
-        <div class="flex flex-wrap items-center gap-3">
+      <div class="mx-auto flex max-w-[var(--container-max)] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-8 md:justify-start md:gap-2.5 lg:px-12 xl:px-16">
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 md:mr-auto">
           <a
             href="/#home"
             data-magnetic
             class="group inline-flex items-center gap-2.5 text-sm font-bold tracking-tight text-[var(--ink-primary)] transition-transform duration-[var(--duration-fast)] sm:text-base"
           >
-            <img src="/favicon.svg" alt="" width="34" height="34" class="h-8.5 w-8.5 shrink-0" />
+            <img
+              src="/custom/portfolio-favicon.png"
+              alt=""
+              width="34"
+              height="34"
+              class="h-8.5 w-8.5 shrink-0 rounded-md"
+            />
             <span class="font-editorial tracking-[-0.015em] text-[var(--ink-primary)]">{SITE_META.displayName}</span>
           </a>
-          <span class="metallic-opalescent-glow inline-flex items-center gap-2 rounded-full border border-[var(--green-verified,#16834A)]/45 bg-[var(--status-verified-bg)] px-3 py-1 text-xs font-semibold text-[var(--status-verified-ink)]">
+          <span class="metallic-pearl-card inline-flex items-center gap-2 rounded-full border border-[var(--green-verified,#16834A)]/45 bg-[var(--status-verified-bg)] px-2.5 py-1 text-xs font-semibold text-[var(--status-verified-ink)] sm:px-3">
             <span class="rr-live-dot h-2 w-2 shrink-0 rounded-full bg-[#22C55E]" aria-hidden="true" />
             <span>Open to Internships</span>
           </span>
         </div>
 
-        <button
-          id="mobile-menu-toggle"
-          type="button"
-          class="inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-3 py-2 font-mono text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--blue-accent)] hover:bg-[var(--bg-surface)] md:hidden"
-          aria-expanded="false"
-          aria-controls="mobile-nav-drawer"
-          aria-label="Open navigation menu"
-        >
-          <span aria-hidden="true" class="flex flex-col gap-1">
-            <span class="block h-0.5 w-4 bg-current" />
-            <span class="block h-0.5 w-4 bg-current" />
-          </span>
-          <span>Menu</span>
-        </button>
+        <div class="flex items-center gap-2 md:order-last">
+          <ThemeToggle client:load />
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            class="inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-3 py-2 font-mono text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--blue-accent)] hover:bg-[var(--bg-surface)] md:hidden"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+            aria-label="Open navigation menu"
+          >
+            <span aria-hidden="true" class="flex flex-col gap-1">
+              <span class="block h-0.5 w-4 bg-current" />
+              <span class="block h-0.5 w-4 bg-current" />
+            </span>
+            <span>Menu</span>
+          </button>
+        </div>
 
         <nav
           id="mobile-nav-drawer"
@@ -142,7 +166,7 @@ function isNavActive(sectionId: string): boolean {
             href="#contact"
             data-nav-section="contact"
             data-magnetic
-            class="animate-btn-shimmer mt-1 inline-flex items-center justify-between rounded-[var(--radius-sm)] border border-[var(--gold)] bg-[var(--highlight-ivory)] px-3.5 py-2 text-sm font-semibold text-[var(--ink-primary)] shadow-[var(--glow-gold)] hover:border-[var(--blue-accent)] hover:bg-[var(--blue-accent)] hover:text-white md:ml-2 md:mt-0"
+            class="animate-btn-shimmer mt-1 inline-flex items-center justify-between rounded-[var(--radius-sm)] border border-[var(--gold)] bg-[var(--bg-half-white)] px-3.5 py-2 text-sm font-semibold text-[var(--ink-primary)] shadow-[var(--glow-gold)] hover:border-[var(--blue-accent)] hover:bg-[var(--blue-accent)] hover:text-white md:ml-2 md:mt-0"
           >
             <span>Contact</span>
           </a>
@@ -199,7 +223,7 @@ function isNavActive(sectionId: string): boolean {
           const regularActiveClasses = ['bg-[var(--navy-surface)]', 'text-[var(--ink-on-navy)]'];
           const regularIdleClasses = ['text-[var(--ink-secondary)]', 'hover:bg-[var(--bg-surface)]', 'hover:text-[var(--ink-primary)]'];
           const contactActiveClasses = ['border-[var(--navy-surface)]', 'bg-[var(--navy-surface)]', 'text-[var(--ink-on-navy)]'];
-          const contactIdleClasses = ['border-[var(--gold)]', 'bg-[var(--highlight-ivory)]', 'text-[var(--ink-primary)]'];
+          const contactIdleClasses = ['border-[var(--gold)]', 'bg-[var(--bg-half-white)]', 'text-[var(--ink-primary)]'];
 
           const currentPathName = window.location.pathname || '/';
           const onHomePage = currentPathName === '/' || currentPathName === '/index.html';
@@ -268,6 +292,21 @@ function isNavActive(sectionId: string): boolean {
         } else {
           initScrollSpy();
         }
+
+        // Progressive fallback so ThemeToggle works instantaneously even before React island hydrates
+        document.addEventListener('click', (event) => {
+          const btn = event.target instanceof Element ? event.target.closest('[data-theme-toggle]') : null;
+          if (!btn || btn.getAttribute('data-hydrated') === 'true') return;
+          const isDark = document.documentElement.dataset.theme === 'dark';
+          const next = isDark ? 'light' : 'dark';
+          document.documentElement.dataset.theme = next;
+          btn.setAttribute('aria-pressed', next === 'dark' ? 'true' : 'false');
+          try {
+            localStorage.setItem('rr_theme', next);
+          } catch {
+            // ignore
+          }
+        });
       })();
     </script>
 

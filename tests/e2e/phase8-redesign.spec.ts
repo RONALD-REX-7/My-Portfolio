@@ -102,16 +102,18 @@ test.describe('Phase 8 - Single-Page Redesign, 3D RR, Crystal Cursor & 13 Real C
     }
   });
 
-  test('P8-04: Intro Skip button, deep-hash bypass, and Crystal Arrow SVG cursor desktop behavior', async ({
+  test('P8-04: Video intro without Skip/Mute controls, deep-hash bypass, and 0ms Crystal Cursor behavior', async ({
     page,
   }) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     const intro = page.locator('#rr-signature-intro');
-    const skipBtn = page.locator('#rr-intro-skip');
-    if (await skipBtn.isVisible()) {
-      await skipBtn.click({ timeout: 2500 }).catch(() => {});
+    await expect(page.locator('#rr-intro-skip')).toHaveCount(0);
+    await expect(intro.locator('button')).toHaveCount(0);
+    const introVideo = intro.locator('video#rr-intro-video');
+    if (await introVideo.count()) {
+      await expect(introVideo).toHaveAttribute('src', '/custom/portfolio-intro.mp4');
     }
-    await expect(intro).toHaveCount(0, { timeout: 2500 });
+    await expect(intro).toHaveCount(0, { timeout: 6000 });
 
     const isFine = await page.evaluate(() => window.matchMedia('(hover: hover) and (pointer: fine)').matches);
     if (isFine) {
@@ -178,17 +180,11 @@ test.describe('Phase 8 - Single-Page Redesign, 3D RR, Crystal Cursor & 13 Real C
     await dialog.locator('button[aria-label="Close certificate viewer"]').click();
   });
 
-  test('P8-07: Rapid double-click on Skip Intro dismisses curtain without jumping to #contact', async ({
+  test('P8-07: Deep-hash entry bypasses intro video cleanly without jumping to #contact', async ({
     page,
   }) => {
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
-    const skipBtn = page.locator('#rr-intro-skip');
-    await expect(skipBtn).toBeVisible();
-    await skipBtn.dblclick();
-    await expect(page.locator('#rr-signature-intro')).toHaveCount(0, { timeout: 2500 });
-    await page.waitForTimeout(150);
-    const scrollY = await page.evaluate(() => window.scrollY);
-    expect(scrollY).toBeLessThan(20);
+    await page.goto('/#about', { waitUntil: 'load' });
+    await expect(page.locator('#rr-signature-intro')).toHaveCount(0);
     expect(page.url()).not.toContain('#contact');
   });
 
@@ -278,7 +274,7 @@ test.describe('Phase 8 - Single-Page Redesign, 3D RR, Crystal Cursor & 13 Real C
     }
   });
 
-  test('P8-11: 3D Carousel active card has unclipped top clearance, pauses 3s on click only, and opens image viewer', async ({
+  test('P8-11: Landscape 3D Carousel has clean header, Gold BIS/AI Jailbreak vs Silver remaining frames, and opens viewer', async ({
     page,
   }) => {
     await page.goto('/#recognitions-carousel', { waitUntil: 'load' });
@@ -286,8 +282,13 @@ test.describe('Phase 8 - Single-Page Redesign, 3D RR, Crystal Cursor & 13 Real C
     await carousel.scrollIntoViewIfNeeded();
     await expect(carousel).toHaveAttribute('data-hydrated', 'true');
 
+    // Showcase labels removed
+    await expect(carousel).not.toContainText('3D Cylindrical Showcase - Click Any Certificate to Inspect');
+    await expect(carousel).not.toContainText('Paused (3s Inspect)');
+    await expect(carousel).not.toContainText('Auto-Rotating');
+
     const clearance = await carousel.evaluate((root) => {
-      const stage = root.querySelector('[data-cursor-label="Drag 3D"]');
+      const stage = root.querySelector('div[style*="perspective"]');
       const activeCard = root.querySelector('article[aria-hidden="false"]');
       if (!stage || !activeCard) return null;
       const stageRect = stage.getBoundingClientRect();
@@ -295,11 +296,27 @@ test.describe('Phase 8 - Single-Page Redesign, 3D RR, Crystal Cursor & 13 Real C
       return {
         topGap: cardRect.top - stageRect.top,
         bottomGap: stageRect.bottom - cardRect.bottom,
+        cardWidth: cardRect.width,
+        cardHeight: cardRect.height,
       };
     });
     expect(clearance).not.toBeNull();
     expect(clearance!.topGap).toBeGreaterThanOrEqual(8);
     expect(clearance!.bottomGap).toBeGreaterThanOrEqual(8);
+
+    const viewportWidth = page.viewportSize()?.width ?? 1440;
+    if (viewportWidth >= 768) {
+      expect(clearance!.cardWidth).toBeGreaterThan(clearance!.cardHeight);
+    }
+
+    // Gold frame exclusively on BIS Runner-up (0) and AI Jailbreak Winner (1); Silver on remaining 4
+    const slides = carousel.locator('article[aria-roledescription="slide"]');
+    await expect(slides.nth(0)).toHaveAttribute('data-card-frame', 'gold');
+    await expect(slides.nth(1)).toHaveAttribute('data-card-frame', 'gold');
+    await expect(slides.nth(2)).toHaveAttribute('data-card-frame', 'silver');
+    await expect(slides.nth(3)).toHaveAttribute('data-card-frame', 'silver');
+    await expect(slides.nth(4)).toHaveAttribute('data-card-frame', 'silver');
+    await expect(slides.nth(5)).toHaveAttribute('data-card-frame', 'silver');
 
     // Zero "View Certificate" buttons anywhere inside credentials
     await expect(page.locator('#credentials').getByRole('button', { name: /view certificate/i })).toHaveCount(0);
@@ -322,6 +339,64 @@ test.describe('Phase 8 - Single-Page Redesign, 3D RR, Crystal Cursor & 13 Real C
     }
 
     await dialog.locator('button[aria-label="Close certificate viewer"]').click();
+  });
+
+  test('P8-14: Part 2 layout cleanup, AWS titles, TANCAM content balance, ThemeToggle light default, and edge security headers', async ({
+    page,
+    request,
+  }) => {
+    // 1. Custom PNG & MP4 assets load HTTP 200
+    for (const asset of [
+      '/custom/portfolio-favicon.png',
+      '/custom/portfolio-initial-avatar.png',
+      '/custom/portfolio-intro.mp4',
+    ]) {
+      const res = await request.get(asset);
+      expect(res.status(), `Asset ${asset} expected HTTP 200`).toBe(200);
+    }
+
+    // 2. Strict Light Theme default even when OS prefers dark
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.goto('/#home', { waitUntil: 'load' });
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+
+    // Toggle to Dark Theme via top-right animated button and persist across reload
+    const toggleBtn = page.locator('header [data-theme-toggle]');
+    await expect(toggleBtn).toBeVisible();
+    await expect(toggleBtn).toHaveAttribute('data-hydrated', 'true');
+    await toggleBtn.click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await page.reload({ waitUntil: 'load' });
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    const toggleBtnReloaded = page.locator('header [data-theme-toggle]');
+    await expect(toggleBtnReloaded).toHaveAttribute('data-hydrated', 'true');
+    await toggleBtnReloaded.click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+
+    // 3. Filter buttons removed from Capabilities & Projects
+    await expect(page.locator('[data-cap-filter]')).toHaveCount(0);
+    await expect(page.locator('[data-project-filter]')).toHaveCount(0);
+
+    // 4. Exact AWS certification track titles
+    const awsText = await page.locator('#aws-window').innerText();
+    expect(awsText).toContain('1 - AWS Certified AI Practitioner - Foundation');
+    expect(awsText).toContain('2 - AWS Certified Cloud Practitioner - Foundation');
+    expect(awsText).toContain('3 - AWS Certified Developer - Associate');
+    expect(awsText).toContain('4 - AWS Certified Solutions Architect - Associate');
+
+    // 5. TANCAM left column includes rich ECHO VISION & team deliverables context
+    const tancamText = await page.locator('#tancam-feature').innerText();
+    expect(tancamText).toContain('Team METRYPHOR');
+    expect(tancamText).toContain('ECHO VISION');
+    expect(tancamText).toContain('SOLIDWORKS CAD');
+
+    // 6. Security middleware blocks probe paths & automated scraper UA cleanly
+    const probeRes = await request.get('/.env');
+    expect(probeRes.status()).toBe(404);
+    const botRes = await request.get('/', {
+      headers: { 'User-Agent': 'HTTrack 3.0 Website Copier' },
+    });
+    expect(botRes.status()).toBe(403);
   });
 
   test('P8-13: Corrections & Enhancements branding, Liquid Hero Reveal, header dot, and footer text', async ({

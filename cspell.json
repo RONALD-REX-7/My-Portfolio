@@ -139,6 +139,15 @@
     "hitbox",
     "FormSubmit",
     "formsubmit",
-    "replyto"
+    "replyto",
+    "lerp",
+    "httrack",
+    "webcopier",
+    "sitesucker",
+    "sqlmap",
+    "masscan",
+    "zgrab",
+    "acunetix",
+    "phpmyadmin"
   ]
 }
