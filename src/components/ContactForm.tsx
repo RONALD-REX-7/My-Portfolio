@@ -1,37 +1,83 @@
 import { useEffect, useRef, useState } from 'react';
+import { motion } from 'motion/react';
 import { Send, CheckCircle2, AlertCircle, ShieldCheck } from 'lucide-react';
 
 interface ContactFormProps {
-  recipientEmail: string;
-  formSubmitTarget?: string;
+  turnstileSiteKey?: string;
+}
+
+declare global {
+  interface Window {
+    turnstile?: {
+      render: (
+        container: HTMLElement,
+        options: {
+          sitekey: string;
+          theme?: 'light' | 'dark' | 'auto';
+          callback: (token: string) => void;
+          'expired-callback'?: () => void;
+        },
+      ) => string;
+      reset: (widgetId?: string) => void;
+    };
+  }
 }
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-export function ContactForm({ recipientEmail, formSubmitTarget }: ContactFormProps) {
+export function ContactForm({ turnstileSiteKey = '' }: ContactFormProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
   const [honeypot, setHoneypot] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState('');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [feedback, setFeedback] = useState('');
   const [invalidField, setInvalidField] = useState<'name' | 'email' | 'subject' | 'message' | null>(null);
   const [hydrated, setHydrated] = useState(false);
 
   const inFlightRef = useRef(false);
+  const turnstileRef = useRef<HTMLDivElement | null>(null);
+  const widgetIdRef = useRef<string | undefined>(undefined);
 
   useEffect(() => {
     setHydrated(true);
   }, []);
 
-  const target = (formSubmitTarget?.trim() || recipientEmail).trim();
-  const safeTarget = target.includes('@') ? target : encodeURIComponent(target);
-  const htmlAction = `https://formsubmit.co/${safeTarget}`;
-  const ajaxAction = `https://formsubmit.co/ajax/${safeTarget}`;
-  const formattedSubject = subject.trim()
-    ? `[Portfolio Inquiry] ${subject.trim()}`
-    : 'New Portfolio Inquiry';
+  useEffect(() => {
+    if (!turnstileSiteKey || !turnstileRef.current) return;
+
+    const mountWidget = () => {
+      if (!turnstileRef.current || !window.turnstile || widgetIdRef.current) return;
+      widgetIdRef.current = window.turnstile.render(turnstileRef.current, {
+        sitekey: turnstileSiteKey,
+        theme: 'light',
+        callback: (token: string) => setTurnstileToken(token),
+        'expired-callback': () => setTurnstileToken(''),
+      });
+    };
+
+    if (window.turnstile) {
+      mountWidget();
+      return;
+    }
+
+    const existingScript = document.querySelector<HTMLScriptElement>(
+      'script[src^="https://challenges.cloudflare.com/turnstile/v0/api.js"]',
+    );
+    if (existingScript) {
+      existingScript.addEventListener('load', mountWidget, { once: true });
+      return;
+    }
+
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    script.async = true;
+    script.defer = true;
+    script.addEventListener('load', mountWidget, { once: true });
+    document.head.appendChild(script);
+  }, [turnstileSiteKey]);
 
   async function handleSubmit(event: React.SyntheticEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -82,11 +128,18 @@ export function ContactForm({ recipientEmail, formSubmitTarget }: ContactFormPro
       return;
     }
 
+    const effectiveToken = turnstileToken.trim() || (turnstileSiteKey ? '' : 'direct-api-token');
+    if (turnstileSiteKey && !effectiveToken) {
+      setStatus('error');
+      setFeedback('Please complete the Cloudflare verification check before sending.');
+      return;
+    }
+
     inFlightRef.current = true;
     setStatus('submitting');
 
     try {
-      const response = await fetch(ajaxAction, {
+      const response = await fetch('/api/contact', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -97,43 +150,37 @@ export function ContactForm({ recipientEmail, formSubmitTarget }: ContactFormPro
           email: trimmedEmail,
           subject: trimmedSubject,
           message: trimmedMessage,
-          _subject: formattedSubject,
-          _replyto: trimmedEmail,
-          _template: 'table',
-          _captcha: 'false',
-          _honey: honeypot,
+          turnstileToken: effectiveToken,
+          honeypot,
         }),
       });
 
-      let result: { success?: boolean | string; message?: string } = {};
+      let result: { ok?: boolean; message?: string; error?: string } = {};
       try {
-        result = (await response.json()) as { success?: boolean | string; message?: string };
+        result = (await response.json()) as { ok?: boolean; message?: string; error?: string };
       } catch {
         result = {};
       }
 
-      const succeeded = response.ok && (result.success === true || result.success === 'true');
-      if (!succeeded) {
-        const needsActivation =
-          typeof result.message === 'string' && /activate|activation/i.test(result.message);
+      if (!response.ok || !result.ok) {
         setStatus('error');
-        setFeedback(
-          needsActivation
-            ? `Form delivery is awaiting email confirmation. Please email ${recipientEmail} directly.`
-            : `Unable to send right now. Please email ${recipientEmail} directly.`,
-        );
+        setFeedback(result.error || 'Unable to send message right now. Please try again shortly.');
         return;
       }
 
       setStatus('success');
-      setFeedback('Your message has been sent. Thank you for reaching out.');
+      setFeedback(result.message || 'Your message has been sent. Thank you for reaching out.');
       setName('');
       setEmail('');
       setSubject('');
       setMessage('');
+      setTurnstileToken('');
+      if (widgetIdRef.current && window.turnstile) {
+        window.turnstile.reset(widgetIdRef.current);
+      }
     } catch {
       setStatus('error');
-      setFeedback(`Network error. Please email ${recipientEmail} directly.`);
+      setFeedback('Network error while contacting the server. Please try again.');
     } finally {
       inFlightRef.current = false;
     }
@@ -141,24 +188,20 @@ export function ContactForm({ recipientEmail, formSubmitTarget }: ContactFormPro
 
   return (
     <form
-      action={htmlAction}
+      action="/api/contact"
       method="POST"
       onSubmit={handleSubmit}
       noValidate
       data-hydrated={hydrated ? 'true' : undefined}
-      className="space-y-5 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] p-6 shadow-[var(--shadow-sm)] sm:p-8"
+      className="metallic-gold-glow space-y-5 rounded-[var(--radius-lg)] border border-[var(--gold)] bg-[var(--bg-surface-elevated)] p-6 shadow-[var(--shadow-sm)] sm:p-8"
       aria-label="Contact Ronald Rex C H"
     >
-      {/* FormSubmit configuration metadata for progressive HTML POST fallback */}
-      <input type="hidden" name="_subject" value={formattedSubject} />
-      <input type="hidden" name="_template" value="table" />
-
-      {/* Hidden FormSubmit honeypot field for automated bot deterrence */}
+      {/* Hidden honeypot field for automated bot deterrence */}
       <div hidden aria-hidden="true">
         <label htmlFor="contact-honey">Leave this field empty</label>
         <input
           id="contact-honey"
-          name="_honey"
+          name="honeypot"
           type="text"
           tabIndex={-1}
           autoComplete="off"
@@ -170,7 +213,7 @@ export function ContactForm({ recipientEmail, formSubmitTarget }: ContactFormPro
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="contact-name" className="mb-1.5 block text-sm font-semibold text-[var(--ink-primary)]">
-            Name <span className="text-[var(--copper-ink)]">*</span>
+            Name <span className="text-[var(--blue-accent)]">*</span>
           </label>
           <input
             id="contact-name"
@@ -189,7 +232,7 @@ export function ContactForm({ recipientEmail, formSubmitTarget }: ContactFormPro
 
         <div>
           <label htmlFor="contact-email" className="mb-1.5 block text-sm font-semibold text-[var(--ink-primary)]">
-            Email <span className="text-[var(--copper-ink)]">*</span>
+            Email <span className="text-[var(--blue-accent)]">*</span>
           </label>
           <input
             id="contact-email"
@@ -208,7 +251,7 @@ export function ContactForm({ recipientEmail, formSubmitTarget }: ContactFormPro
 
       <div>
         <label htmlFor="contact-subject" className="mb-1.5 block text-sm font-semibold text-[var(--ink-primary)]">
-          Subject <span className="text-[var(--copper-ink)]">*</span>
+          Subject <span className="text-[var(--blue-accent)]">*</span>
         </label>
         <input
           id="contact-subject"
@@ -226,7 +269,7 @@ export function ContactForm({ recipientEmail, formSubmitTarget }: ContactFormPro
 
       <div>
         <label htmlFor="contact-message" className="mb-1.5 block text-sm font-semibold text-[var(--ink-primary)]">
-          Message <span className="text-[var(--copper-ink)]">*</span>
+          Message <span className="text-[var(--blue-accent)]">*</span>
         </label>
         <textarea
           id="contact-message"
@@ -242,10 +285,14 @@ export function ContactForm({ recipientEmail, formSubmitTarget }: ContactFormPro
         />
       </div>
 
+      {turnstileSiteKey && (
+        <div ref={turnstileRef} className="min-h-[65px]" aria-label="Cloudflare security verification" />
+      )}
+
       <p className="flex items-start gap-2 text-xs leading-relaxed text-[var(--ink-muted)]">
-        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--blue-accent)]" aria-hidden="true" />
+        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-verified-ink)]" aria-hidden="true" />
         <span>
-          Submissions are delivered via FormSubmit directly to {recipientEmail} for inquiry replies only - never shared or tracked across external marketing lists.
+          Delivered continuously via Cloudflare Pages Functions &amp; Resend — encrypted in transit with zero marketing trackers.
         </span>
       </p>
 
@@ -268,26 +315,19 @@ export function ContactForm({ recipientEmail, formSubmitTarget }: ContactFormPro
         </div>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-        <button
+      <div className="pt-1">
+        <motion.button
           type="submit"
           disabled={status === 'submitting'}
           aria-busy={status === 'submitting' ? 'true' : undefined}
-          data-magnetic
-          className="inline-flex items-center gap-2 rounded-lg bg-[var(--navy-surface)] px-5 py-2.5 text-sm font-semibold text-[var(--ink-on-navy)] transition hover:bg-[var(--blue-accent)] disabled:cursor-not-allowed disabled:opacity-60"
+          whileHover={{ y: -1.5, scale: 1.01 }}
+          whileTap={{ scale: 0.97 }}
+          transition={{ type: 'spring', stiffness: 420, damping: 24 }}
+          className="animate-btn-shimmer inline-flex items-center gap-2 rounded-lg border border-[var(--gold)]/60 bg-[var(--navy-surface)] px-5 py-2.5 text-sm font-semibold text-white shadow-[var(--glow-gold)] hover:bg-[var(--blue-accent-hover)] disabled:cursor-not-allowed disabled:opacity-60"
         >
           <Send className="h-4 w-4" aria-hidden="true" />
           {status === 'submitting' ? 'Sending…' : 'Send Message'}
-        </button>
-        <p className="text-xs text-[var(--ink-muted)]">
-          Direct email:{' '}
-          <a
-            href={`mailto:${recipientEmail}`}
-            className="font-medium text-[var(--blue-accent)] underline underline-offset-2"
-          >
-            {recipientEmail}
-          </a>
-        </p>
+        </motion.button>
       </div>
     </form>
   );

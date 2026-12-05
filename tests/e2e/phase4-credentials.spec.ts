@@ -121,7 +121,7 @@ test.describe('Phase 4 — Credentials, PDF Viewer & Cylindrical Carousel', () =
 
     await page.goto('/#tancam-feature', { waitUntil: 'load' });
 
-    const dialog = page.locator('dialog[aria-modal="true"]');
+    const dialog = page.locator('[role="dialog"][aria-modal="true"]');
     await expect(dialog).toHaveAttribute('data-hydrated', 'true');
 
     const viewBtn = page.locator('#tancam-feature button[data-view-pdf]').last();

@@ -71,7 +71,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     return jsonResponse(
       {
         ok: false,
-        error: 'Verification service is not configured yet. Please email ronaldrexch@gmail.com directly.',
+        error: 'Anti-spam verification is not configured on this server yet. Please try again later.',
       },
       503,
     );
@@ -108,7 +108,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
       {
         ok: false,
         error:
-          'Email delivery is not configured in this local environment yet. Please contact ronaldrexch@gmail.com directly.',
+          'Email delivery is not configured in this environment yet (RESEND_API_KEY missing).',
       },
       503,
     );
@@ -141,7 +141,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
         {
           ok: false,
           error:
-            'Email provider rejected the request (check sender domain verification). Please email ronaldrexch@gmail.com directly.',
+            'Email provider rejected the request (check sender domain verification).',
         },
         502,
       );

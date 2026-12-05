@@ -23,9 +23,9 @@ const {
 
 const variantClasses =
   variant === 'primary'
-    ? 'bg-[var(--navy-surface)] text-[var(--ink-on-navy)] hover:bg-[var(--blue-accent)] shadow-[var(--shadow-xs)] active:translate-y-[1px] motion-reduce:active:translate-y-0'
+    ? 'animate-btn-shimmer bg-[var(--navy-surface)] text-[var(--ink-on-navy)] border border-[var(--gold)]/45 hover:bg-[var(--blue-accent-hover)] shadow-[var(--glow-gold),var(--shadow-xs)] active:translate-y-[1px] motion-reduce:active:translate-y-0'
     : variant === 'secondary'
-      ? 'border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] text-[var(--ink-primary)] hover:border-[var(--blue-accent)] hover:bg-[var(--ice-surface)]/45 active:translate-y-[1px] motion-reduce:active:translate-y-0'
+      ? 'animate-btn-shimmer border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] text-[var(--ink-primary)] hover:border-[var(--gold)] hover:bg-[var(--highlight-ivory)] shadow-[var(--shadow-xs)] active:translate-y-[1px] motion-reduce:active:translate-y-0'
       : 'text-[var(--blue-accent)] underline-offset-4 hover:text-[var(--blue-accent-hover)] hover:underline';
 ---
 

@@ -4,12 +4,14 @@
  * Typography: Times New Roman (headings & editorial emphasis) + Arial (body, UI, labels & metadata)
  */
 :root {
-  /* 1. Colour Tokens — Surfaces (Lavender, Pearl, Opalescent & Pure White) */
-  --bg-canvas: #E4D8F2;
-  --bg-lavender-light: #DFC5FE;
+  /* 1. Colour Tokens — Surfaces (Soft Lavender #F4E3F7, Warm Ivory #F5F4EF, Pearl #F9F7FC & White) */
+  --bg-canvas: #F4E3F7;
+  --bg-lavender-light: #F4E3F7;
+  --bg-ivory: #F5F4EF;
   --bg-surface: #F9F7FC;
   --bg-surface-elevated: #FFFFFF;
   --bg-opalescent: #E9E6F7;
+  --highlight-ivory: #F5F4EF;
   --surface-0: var(--bg-canvas);
   --surface-1: var(--bg-surface);
   --surface-2: var(--bg-surface-elevated);
@@ -31,19 +33,23 @@
   --blue-accent: #1746B5;
   --blue-accent-hover: #10338A;
 
-  /* 4. Colour Tokens — Metallic Accents (Gold, Silver, Rose Gold, Opalescent) */
+  /* 4. Colour Tokens — Metallic Accents with Luminous Glow Tokens */
   --gold: #D6B44A;
   --silver: #C7CDD6;
   --rose-gold: #D99AA8;
   --opalescent: #E9E6F7;
   --copper-accent: #D6B44A;
-  --copper-soft: #F9F7FC;
+  --copper-soft: #F5F4EF;
   --copper-ink: #1746B5;
   --copper-on-navy: #D6B44A;
   --accent-warm-ink: #1746B5;
   --rose-gold-soft: #FDF2F4;
   --rose-gold-ink: #000000;
   --rose-gold-on-navy: #D99AA8;
+  --glow-gold: 0 0 18px rgba(214, 180, 74, 0.34);
+  --glow-rose-gold: 0 0 18px rgba(217, 154, 168, 0.36);
+  --glow-silver: 0 0 16px rgba(199, 205, 214, 0.45);
+  --glow-opalescent: 0 0 24px rgba(233, 230, 247, 0.85);
 
   /* 5. Semantic Status Tokens (WCAG 2.2 AA verified) */
   --status-verified-bg: #E6F4EC;
@@ -94,10 +100,10 @@
   --space-20: 5rem;
   --space-24: 6rem;
 
-  /* 8. Layout, Containers & Breakpoints */
-  --container-narrow: 52rem;
-  --container-max: 78rem;
-  --container-wide: 86rem;
+  /* 8. Layout, Containers & Breakpoints (Full-Width Desktop Fluidity) */
+  --container-narrow: 64rem;
+  --container-max: 100%;
+  --container-wide: 100%;
   --bp-sm: 640px;
   --bp-md: 768px;
   --bp-lg: 1024px;

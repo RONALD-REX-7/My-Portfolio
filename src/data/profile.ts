@@ -145,11 +145,11 @@ export interface CapabilityGroup {
 
 export const TECHNICAL_CAPABILITIES: CapabilityGroup[] = [
   {
-    number: '01',
+    number: '1',
     id: 'embedded-systems',
     domain: 'Embedded Systems',
     summary:
-      'Microcontroller firmware, register-level peripheral logic, deterministic state machines, and laboratory bench interfacing.',
+      'Firmware design, register-level peripheral interfacing, and deterministic state machines validated on lab breadboards.',
     currentCapabilities: [
       'C & Embedded C / C++',
       'ATmega328P (Arduino Nano / Uno)',
@@ -184,11 +184,11 @@ export const TECHNICAL_CAPABILITIES: CapabilityGroup[] = [
     exploring: ['FreeRTOS multi-task determinism', 'Watchdog (WDT) & brownout recovery patterns'],
   },
   {
-    number: '02',
+    number: '2',
     id: 'cloud-and-iot',
     domain: 'Cloud Computing & IoT',
     summary:
-      'AWS cloud architecture and application development connected to sub-GHz telemetry pipelines and TypeScript web interfaces.',
+      'AWS cloud services paired with sub-GHz telemetry pipelines and schema-validated TypeScript interfaces.',
     currentCapabilities: [
       'Amazon Web Services (AWS)',
       'TypeScript, React, Next.js & Astro',
@@ -223,11 +223,11 @@ export const TECHNICAL_CAPABILITIES: CapabilityGroup[] = [
     exploring: ['Physical LoRa (SX1262 / IN865) field RF links', 'Cloudflare Workers telemetry APIs'],
   },
   {
-    number: '03',
+    number: '3',
     id: 'edge-ai-tinyml',
     domain: 'Edge AI & TinyML',
     summary:
-      'Signal processing foundations, lightweight statistical anomaly rules, and exporting deterministic thresholds for constrained MCUs.',
+      'Digital signal processing, lightweight statistical anomaly detection, and static thresholds exported for microcontrollers.',
     currentCapabilities: [
       'Python & MATLAB Signal Processing',
       'AI/ML Fundamentals',
@@ -259,11 +259,11 @@ export const TECHNICAL_CAPABILITIES: CapabilityGroup[] = [
 
 export const ABOUT_NARRATIVE = {
   eyebrow: 'Engineering Profile',
-  headline: 'Building connected engineering discipline from silicon registers upward.',
+  headline: 'Engineering connected systems from silicon registers to the cloud.',
   paragraphs: [
-    'I am an Electronics and Communication Engineering undergraduate at S.A. Engineering College (Autonomous), Chennai (expected graduation May 2028), developing foundational capability across Embedded Systems, Cloud Computing & IoT, and Edge AI / TinyML.',
-    'My approach starts at the hardware-software boundary: understanding microcontroller timing, peripheral buses, and clean sensor filtering before moving telemetry upward into validated web APIs, cloud infrastructure, and constrained on-device anomaly models.',
-    'Across every project, I keep a strict line between bench-tested breadboard circuits, deterministic software simulations, and incomplete hardware integration so engineering decisions stay grounded in measurable evidence.',
+    'As an Electronics and Communication Engineering undergraduate at S.A. Engineering College, Chennai (expected graduation May 2028), I build integrated pipelines spanning Embedded Systems, Cloud/IoT, and Edge AI.',
+    'My workflow connects low-level microcontroller timing and clean sensor acquisition with validated telemetry APIs, cloud architecture, and lightweight anomaly models.',
+    'Every build explicitly separates bench-tested hardware, software simulation, and planned integration so outcomes remain strictly factual.',
   ],
   languages: [
     'English (Professional)',
@@ -295,34 +295,34 @@ export type ProfessionalDocument = z.infer<typeof ProfessionalDocumentSchema>;
 export const RESUME_DOCUMENT: ProfessionalDocument = {
   id: 'resume',
   title: 'Resume',
-  subtitle: 'Concise 1-Page Engineering Profile',
+  subtitle: 'Resume',
   filename: 'RONALD REX RESUME.pdf',
   href: '/documents/RONALD%20REX%20RESUME.pdf',
   sourcePath: 'RONALD REX RESUME.pdf',
   format: 'PDF',
   pageCount: 1,
-  bytes: 123233,
-  sizeLabel: '1 page · 120 KB',
-  sha256: 'CE83E8B94D7425C904783750B3DEB068D25FAD5665153CCF5845F224238AA582',
+  bytes: 110936,
+  sizeLabel: '1 page · 108 KB',
+  sha256: '8A50C45655421352B3604C5A7F7E0FCB142209A8E9245D997ADDBD06556524B8',
   description:
-    'Focused one-page summary for internship and graduate engineering applications covering Embedded Systems, AWS Global Certifications, principal projects, TANCAM internship, and B.E. ECE education.',
+    'One-page engineering summary covering Embedded Systems, AWS certifications, key builds, TANCAM internship, and B.E. ECE coursework.',
   ctaLabel: 'Download Resume',
 };
 
 export const CV_DOCUMENT: ProfessionalDocument = {
   id: 'cv',
   title: 'Curriculum Vitae',
-  subtitle: 'Extended 3-Page Academic & Engineering Dossier',
+  subtitle: 'Curriculum Vitae',
   filename: 'RONALD REX CV.pdf',
   href: '/documents/RONALD%20REX%20CV.pdf',
   sourcePath: 'RONALD REX CV.pdf',
   format: 'PDF',
   pageCount: 3,
-  bytes: 220039,
-  sizeLabel: '3 pages · 215 KB',
-  sha256: '869EC3AF887036F3C425D62E1927FB35DD6CB7CCDEC81EE96C2427083B55E990',
+  bytes: 190145,
+  sizeLabel: '3 pages · 186 KB',
+  sha256: '0861080FCBE1512BB1588171E4C16322F54CB13AC04E937BB4EB09B9CF361132',
   description:
-    'Complete three-page curriculum vitae documenting laboratory hardware practice, register-level simulation work, relevant ECE coursework, technical competitions, recognitions, and community affiliations.',
+    'Three-page academic and technical dossier detailing hardware bench experiments, software simulations, ECE coursework, awards, and recognitions.',
   ctaLabel: 'Download CV',
 };
 

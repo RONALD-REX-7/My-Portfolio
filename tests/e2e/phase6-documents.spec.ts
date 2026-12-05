@@ -37,29 +37,31 @@ test.describe('Phase 6 - Resume & CV Integration & Strict Download Policy', () =
     await page.goto('/', { waitUntil: 'load' });
 
     const heroSection = page.locator('#home');
-    const resumeBtn = heroSection.getByRole('link', { name: /download resume/i });
+    const resumeBtn = heroSection.getByRole('button', { name: /^resume$/i });
     await expect(resumeBtn).toBeVisible();
-    await expect(resumeBtn).toHaveAttribute('href', RESUME_DOCUMENT.href);
-    await expect(resumeBtn).toHaveAttribute('download', RESUME_DOCUMENT.filename);
 
     // Hero must not expose CV download; CV lives in #professional-documents
     await expect(heroSection.locator(`a[href="${CV_DOCUMENT.href}"]`)).toHaveCount(0);
     await expect(heroSection.getByRole('link', { name: /download cv|curriculum vitae/i })).toHaveCount(0);
-    await expect(heroSection.getByRole('button', { name: /view resume online/i })).toBeVisible();
 
     // Explore Projects & About links stay visible
     await expect(heroSection.getByRole('link', { name: /explore projects/i })).toBeVisible();
     await expect(heroSection.getByRole('link', { name: /^about$/i })).toBeVisible();
 
-    const downloadPromise = page.waitForEvent('download');
+    await expect(page.locator('[role="dialog"][data-hydrated="true"]')).toBeAttached();
     await resumeBtn.click();
-    const download = await downloadPromise;
-    expect(download.suggestedFilename()).toBe(RESUME_DOCUMENT.filename);
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toContainText('Resume Document Viewer');
+    const downloadLink = dialog.locator('a[download]').first();
+    await expect(downloadLink).toHaveAttribute('href', RESUME_DOCUMENT.href);
+    await dialog.locator('button[aria-label="Close resume viewer"]').click();
+    await expect(dialog).toBeHidden();
 
     expect(consoleErrors).toEqual([]);
   });
 
-  test('P6-03: Global navigation Resume link functions across desktop & mobile on every route', async ({
+  test('P6-03: Top navigation bar excludes Resume download link cleanly across desktop & mobile', async ({
     page,
   }) => {
     const viewport = page.viewportSize();
@@ -67,24 +69,8 @@ test.describe('Phase 6 - Resume & CV Integration & Strict Download Policy', () =
 
     for (const route of ['/', '/projects/sih26025', '/projects/lumaguard']) {
       await page.goto(route, { waitUntil: 'load' });
-
-      if (viewport && viewport.width < 768) {
-        const toggle = page.locator('#mobile-menu-toggle');
-        await expect(toggle).toBeVisible();
-        await toggle.click();
-      }
-
-      const navResume = page.locator('header nav a[download]').first();
-      await expect(navResume, `${route}: nav Resume link should be visible`).toBeVisible();
-      await expect(navResume).toHaveAttribute('href', RESUME_DOCUMENT.href);
-      await expect(navResume).toHaveAttribute('download', RESUME_DOCUMENT.filename);
-
-      if (route === '/projects/sih26025') {
-        const downloadPromise = page.waitForEvent('download');
-        await navResume.click();
-        const download = await downloadPromise;
-        expect(download.suggestedFilename()).toBe(RESUME_DOCUMENT.filename);
-      }
+      await expect(page.locator('header nav a[download]')).toHaveCount(0);
+      await expect(page.locator('header')).toContainText('Open to Internships');
     }
   });
 
@@ -131,7 +117,11 @@ test.describe('Phase 6 - Resume & CV Integration & Strict Download Policy', () =
         .locator('a[download]')
         .evaluateAll((els) => els.map((el) => el.getAttribute('href') ?? ''));
 
-      expect(downloadHrefs.length, `${route}: expected at least header Resume link`).toBeGreaterThanOrEqual(1);
+      if (route === '/') {
+        expect(downloadHrefs.length, `${route}: expected Resume & CV download links`).toBe(2);
+      } else {
+        expect(downloadHrefs.length, `${route}: header Resume download removed per design`).toBe(0);
+      }
       for (const href of downloadHrefs) {
         expect(
           ALLOWED_DOWNLOAD_URLS.has(href),

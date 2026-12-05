@@ -10,20 +10,12 @@
 
 <figure
   id="hero-telemetry-stage"
-  class="group relative overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] shadow-[var(--shadow-md)]"
+  class="group relative overflow-visible"
 >
-  <div class="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5 font-mono text-xs text-[var(--ink-secondary)]">
-    <span class="inline-flex min-w-0 items-center gap-2 font-semibold text-[var(--ink-primary)]">
-      <span class="h-2 w-2 shrink-0 rounded-full bg-[var(--blue-accent)]" aria-hidden="true" />
-      <span id="telemetry-mode-label" class="whitespace-nowrap">RR Monogram - SVG</span>
-    </span>
-    <span class="shrink-0 whitespace-nowrap text-[var(--copper-ink)]">MCU - Cloud - Edge</span>
-  </div>
-
   <div
     id="telemetry-viewport"
-    data-cursor-label="Inspect RR"
-    class="relative aspect-[5/4] w-full overflow-hidden bg-gradient-to-br from-[#F7F7F4] via-[#ECEEF2] to-[#E4EEF8]/55"
+    data-liquid-reveal
+    class="relative aspect-[5/4] w-full overflow-hidden rounded-[var(--radius-lg)] bg-transparent"
   >
     <!-- Immediate SSR Faceted Crystal RR Monogram SVG Fallback (Mobile / Reduced-Motion / Pre-WebGL2) -->
     <svg
@@ -35,22 +27,22 @@
     >
       <defs>
         <linearGradient id="rr-navy-core" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#1A2B4C" />
-          <stop offset="100%" stop-color="#0F1B33" />
+          <stop offset="0%" stop-color="#1746B5" />
+          <stop offset="100%" stop-color="#10338A" />
         </linearGradient>
         <linearGradient id="rr-crystal-face" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#E4EEF8" />
-          <stop offset="52%" stop-color="#9EBCE0" />
-          <stop offset="100%" stop-color="#1E4E8C" />
+          <stop offset="0%" stop-color="#FFFFFF" />
+          <stop offset="52%" stop-color="#E9E6F7" />
+          <stop offset="100%" stop-color="#1746B5" />
         </linearGradient>
         <linearGradient id="rr-copper-edge" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#E8A88C" />
-          <stop offset="100%" stop-color="#B25D3D" />
+          <stop offset="0%" stop-color="#D6B44A" />
+          <stop offset="100%" stop-color="#D99AA8" />
         </linearGradient>
         <radialGradient id="rr-stage-glow" cx="50%" cy="46%" r="54%">
-          <stop offset="0%" stop-color="#9EBCE0" stop-opacity="0.34" />
-          <stop offset="70%" stop-color="#E4EEF8" stop-opacity="0.12" />
-          <stop offset="100%" stop-color="#ECEEF2" stop-opacity="0" />
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92" />
+          <stop offset="55%" stop-color="#E9E6F7" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#F4E3F7" stop-opacity="0" />
         </radialGradient>
       </defs>
 
@@ -95,39 +87,6 @@
       class="pointer-events-auto absolute inset-0 h-full w-full opacity-0 transition-opacity duration-500"
     />
   </div>
-
-  <figcaption
-    class="grid grid-cols-3 divide-x divide-[var(--border-subtle)] border-t border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] font-mono text-xs"
-    aria-label="Inspect system architecture focus"
-  >
-    <button
-      type="button"
-      data-telemetry-layer="0"
-      aria-pressed="false"
-      class="px-3 py-2.5 text-left transition-colors hover:bg-[var(--bg-surface)] aria-[pressed=true]:bg-[var(--ice-surface)]"
-    >
-      <span class="block font-semibold text-[var(--ink-primary)]">01 · Silicon</span>
-      <span class="mt-0.5 block text-[var(--ink-secondary)]">ATmega / ESP32</span>
-    </button>
-    <button
-      type="button"
-      data-telemetry-layer="1"
-      aria-pressed="false"
-      class="px-3 py-2.5 text-left transition-colors hover:bg-[var(--bg-surface)] aria-[pressed=true]:bg-[var(--ice-surface)]"
-    >
-      <span class="block font-semibold text-[var(--ink-primary)]">02 · Cloud/IoT</span>
-      <span class="mt-0.5 block text-[var(--ink-secondary)]">AWS &amp; LoRa</span>
-    </button>
-    <button
-      type="button"
-      data-telemetry-layer="2"
-      aria-pressed="false"
-      class="px-3 py-2.5 text-left transition-colors hover:bg-[var(--bg-surface)] aria-[pressed=true]:bg-[var(--ice-surface)]"
-    >
-      <span class="block font-semibold text-[var(--ink-primary)]">03 · Edge AI</span>
-      <span class="mt-0.5 block text-[var(--ink-secondary)]">EWMA / TinyML</span>
-    </button>
-  </figcaption>
 </figure>
 
 <script>
@@ -200,7 +159,7 @@
 
         mount.classList.remove('opacity-0');
         mount.classList.add('opacity-100');
-        if (svg) svg.style.opacity = '0.06';
+        if (svg) svg.style.opacity = '0';
         if (label && activeIdx === null) {
           label.textContent = 'RR Monogram - WebGL2';
         }

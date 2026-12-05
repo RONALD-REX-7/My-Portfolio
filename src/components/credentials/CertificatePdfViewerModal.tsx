@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
-import { ExternalLink, FileWarning, Loader2, X } from 'lucide-react';
+import { Download, ExternalLink, FileText, FileWarning, Loader2, X } from 'lucide-react';
 
 export type DocumentViewerKind = 'certificate' | 'resume' | 'cv';
 
@@ -110,52 +110,62 @@ export function CertificatePdfViewerModal() {
   }, [openDocument]);
 
   useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-
-    if (activeDoc) {
-      document.body.style.overflow = 'hidden';
-      if (!dialog.open) {
-        dialog.showModal();
-      }
-      requestAnimationFrame(() => closeBtnRef.current?.focus());
-    } else {
+    if (!activeDoc) {
       document.body.style.overflow = '';
-      if (dialog.open) {
-        dialog.close();
-      }
+      return;
     }
+
+    document.body.style.overflow = 'hidden';
+    const isPdf = !/\.(png|jpe?g|webp)$/i.test(activeDoc.pdfUrl);
+    if (isPdf && typeof window !== 'undefined' && window.innerWidth < 640) {
+      setLoadState('loaded');
+    }
+
+    requestAnimationFrame(() => closeBtnRef.current?.focus());
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeViewer();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
 
     return () => {
       document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKeyDown);
     };
-  }, [activeDoc]);
+  }, [activeDoc, closeViewer]);
+
+  const isImageAsset = activeDoc ? /\.(png|jpe?g|webp)$/i.test(activeDoc.pdfUrl) : false;
+  const allowDownload = activeDoc?.docType === 'resume' || activeDoc?.docType === 'cv';
 
   return (
-    <dialog
-      ref={dialogRef}
+    <div
+      role="dialog"
       aria-labelledby={titleId}
       aria-modal="true"
       data-hydrated={hydrated ? 'true' : undefined}
-      onCancel={(event) => {
-        event.preventDefault();
-        closeViewer();
-      }}
       onClick={(event) => {
         if (event.target === dialogRef.current) {
           closeViewer();
         }
       }}
-      className="m-auto h-[90dvh] w-[calc(100%-1rem)] max-w-5xl flex-col overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] p-0 text-[var(--ink-primary)] shadow-[var(--shadow-lg)] backdrop:bg-[#0F1B33]/70 open:flex sm:w-[calc(100%-3rem)]"
+      ref={dialogRef as unknown as React.RefObject<HTMLDivElement>}
+      className={
+        activeDoc
+          ? 'fixed inset-0 z-[var(--z-modal)] flex items-center justify-center bg-[#1F2430]/55 p-2 backdrop-blur-[2px] sm:p-6'
+          : 'hidden'
+      }
     >
       {activeDoc && (
-        <>
-          <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 sm:px-6">
+        <div className="flex h-[90dvh] w-full max-w-5xl flex-col overflow-hidden rounded-[var(--radius-lg)] border-2 border-[var(--gold)] bg-[var(--bg-surface-elevated)] text-[var(--ink-primary)] shadow-[var(--glow-gold),var(--shadow-lg)]">
+          <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--silver)] bg-[var(--bg-surface)] px-4 py-3 sm:px-6">
             <div className="min-w-0 flex-1">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--copper-ink)]">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--blue-accent)]">
                 {DOC_TYPE_META[activeDoc?.docType ?? 'certificate'].label}
               </p>
-              <h2 id={titleId} className="truncate text-base font-bold text-[var(--ink-primary)] sm:text-lg">
+              <h2 id={titleId} className="font-editorial truncate text-base font-bold text-[var(--ink-primary)] sm:text-lg">
                 {activeDoc.title}
               </h2>
               {activeDoc.issuer && (
@@ -169,17 +179,27 @@ export function CertificatePdfViewerModal() {
                   href={activeDoc.verificationUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-3 py-1.5 font-mono text-xs font-semibold text-[var(--blue-accent)] transition-colors hover:border-[var(--blue-accent)]"
+                  className="inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--bg-surface-elevated)] px-3 py-1.5 text-xs font-semibold text-[var(--blue-accent)] transition-colors hover:border-[var(--blue-accent)]"
                 >
                   Verify Externally
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              )}
+              {allowDownload && (
+                <a
+                  href={activeDoc.pdfUrl}
+                  download
+                  className="inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--highlight-ivory)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--gold)]"
+                >
+                  Download PDF
+                  <Download className="h-3.5 w-3.5 text-[var(--blue-accent)]" aria-hidden="true" />
                 </a>
               )}
               <a
                 href={activeDoc.pdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--navy-surface)] bg-[var(--navy-surface)] px-3 py-1.5 font-mono text-xs font-semibold text-[var(--ink-on-navy)] transition-colors hover:bg-[var(--blue-accent)]"
+                className="inline-flex items-center gap-1 rounded-[var(--radius-sm)] bg-[var(--blue-accent)] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[var(--blue-accent-hover)]"
               >
                 Open in New Tab
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -189,86 +209,118 @@ export function CertificatePdfViewerModal() {
                 type="button"
                 onClick={closeViewer}
                 aria-label={DOC_TYPE_META[activeDoc?.docType ?? 'certificate'].closeAriaLabel}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-canvas)]"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--bg-surface-elevated)] text-[var(--ink-primary)] transition-colors hover:border-[var(--blue-accent)] hover:bg-[var(--bg-surface)]"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
           </header>
 
-          <div className="relative flex-1 overflow-hidden bg-[var(--bg-canvas)]">
+          <div className="relative flex-1 overflow-auto bg-[var(--bg-surface)]">
             {loadState === 'loading' && (
               <div
                 aria-live="polite"
-                className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-[var(--bg-canvas)]/90 text-center"
+                className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-[var(--bg-surface)]/92 text-center"
               >
                 <Loader2 className="h-6 w-6 animate-spin text-[var(--blue-accent)]" aria-hidden="true" />
-                <p className="font-mono text-xs font-medium text-[var(--ink-secondary)]">
-                  Loading original PDF document…
+                <p className="text-xs font-medium text-[var(--ink-secondary)]">
+                  Loading document…
                 </p>
               </div>
             )}
 
             {loadState === 'error' ? (
               <div className="flex h-full flex-col items-center justify-center gap-4 p-6 text-center">
-                <FileWarning className="h-8 w-8 text-[var(--copper-ink)]" aria-hidden="true" />
+                <FileWarning className="h-8 w-8 text-[var(--blue-accent)]" aria-hidden="true" />
                 <div className="max-w-md space-y-1.5">
                   <p className="text-base font-bold text-[var(--ink-primary)]">
-                    Inline PDF preview unavailable in this browser
+                    Inline preview unavailable in this browser
                   </p>
                   <p className="text-xs leading-relaxed text-[var(--ink-secondary)]">
-                    Use the fallback action below to open the original certificate PDF directly in a new browser tab.
+                    Open the document directly in a new tab using the button below.
                   </p>
                 </div>
                 <a
                   href={activeDoc.pdfUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] bg-[var(--navy-surface)] px-4 py-2 text-xs font-semibold text-[var(--ink-on-navy)]"
+                  className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] bg-[var(--blue-accent)] px-4 py-2 text-xs font-semibold text-white"
                 >
                   Open in New Tab
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </div>
-            ) : /\.(png|jpe?g|webp)$/i.test(activeDoc.pdfUrl) ? (
-              <div className="flex h-full w-full items-center justify-center overflow-auto p-4">
+            ) : isImageAsset ? (
+              <div className="flex min-h-full w-full items-center justify-center p-3 sm:p-5">
                 <img
                   key={activeDoc.pdfUrl}
                   src={activeDoc.pdfUrl}
                   alt={`${activeDoc.title} certificate`}
-                  className="max-h-full max-w-full rounded-[var(--radius-sm)] object-contain shadow-[var(--shadow-sm)]"
+                  className="max-h-[75dvh] w-auto max-w-full rounded-[var(--radius-sm)] object-contain shadow-[var(--shadow-sm)] sm:max-h-[78dvh]"
                   onLoad={() => setLoadState('loaded')}
                   onError={() => setLoadState('error')}
                 />
               </div>
             ) : (
-              <iframe
-                key={activeDoc.pdfUrl}
-                src={`${activeDoc.pdfUrl}#navpanes=0&view=FitH`}
-                title={`${activeDoc.title} PDF viewer`}
-                className="h-full w-full border-0"
-                onLoad={() => setLoadState('loaded')}
-                onError={() => setLoadState('error')}
-              />
+              <>
+                <div className="flex h-full flex-col items-center justify-center gap-4 p-6 text-center sm:hidden">
+                  <FileText className="h-10 w-10 text-[var(--blue-accent)]" aria-hidden="true" />
+                  <div className="space-y-1">
+                    <p className="font-editorial text-lg font-bold text-[var(--ink-primary)]">{activeDoc.title}</p>
+                    <p className="text-xs text-[var(--ink-secondary)]">
+                      Mobile browsers open PDF files natively via a full viewer tab or download.
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap justify-center gap-3">
+                    <a
+                      href={activeDoc.pdfUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] bg-[var(--blue-accent)] px-4 py-2.5 text-xs font-semibold text-white"
+                    >
+                      Open PDF
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                    {allowDownload && (
+                      <a
+                        href={activeDoc.pdfUrl}
+                        download
+                        className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--gold)] bg-[var(--highlight-ivory)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)]"
+                      >
+                        Download
+                        <Download className="h-3.5 w-3.5 text-[var(--blue-accent)]" aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+                <iframe
+                  key={activeDoc.pdfUrl}
+                  src={`${activeDoc.pdfUrl}#navpanes=0&view=FitH`}
+                  title={`${activeDoc.title} PDF viewer`}
+                  className="hidden h-full w-full border-0 sm:block"
+                  onLoad={() => setLoadState('loaded')}
+                  onError={() => setLoadState('error')}
+                />
+              </>
             )}
           </div>
 
-          <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs text-[var(--ink-secondary)] sm:px-6">
-            <span className="font-mono">On mobile browsers without inline PDF plugins, select “Open in New Tab”.</span>
+          <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--silver)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs text-[var(--ink-secondary)] sm:px-6">
+            <span>{isImageAsset ? 'High-resolution verified credential preview.' : 'Select Open in New Tab if your browser disables inline PDF rendering.'}</span>
             {activeDoc.secondaryVerificationUrl && (
               <a
                 href={activeDoc.secondaryVerificationUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-mono font-semibold text-[var(--blue-accent)] hover:underline"
+                className="inline-flex items-center gap-1 font-semibold text-[var(--blue-accent)] hover:underline"
               >
                 {activeDoc.secondaryVerificationLabel ?? 'Verification Portal'}
                 <ExternalLink className="h-3 w-3" aria-hidden="true" />
               </a>
             )}
           </footer>
-        </>
+        </div>
       )}
-    </dialog>
+    </div>
   );
 }

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('Phase 7 — FormSubmit Contact Form & CSP Verification', () => {
-  test('P7-01: Contact form renders accessible FormSubmit fields, honeypot, privacy notice, and HTML POST fallback', async ({
+test.describe('Phase 7 & V2 — /api/contact (Resend + Turnstile) & Zero Direct-Email Exposure', () => {
+  test('P7-01: Contact form posts to /api/contact, has honeypot, and excludes Direct email text', async ({
     page,
   }) => {
     await page.goto('/', { waitUntil: 'load' });
@@ -11,25 +11,19 @@ test.describe('Phase 7 — FormSubmit Contact Form & CSP Verification', () => {
     const form = contact.locator('form[data-hydrated="true"]');
     await expect(form).toBeVisible();
     await expect(form).toHaveAttribute('method', /post/i);
-    await expect(form).toHaveAttribute(
-      'action',
-      /^https:\/\/formsubmit\.co\/(ronaldrexch@gmail\.com|99cf63248af830fb03a917997d03a47f)$/,
-    );
+    await expect(form).toHaveAttribute('action', '/api/contact');
 
-    // Required inputs + hidden FormSubmit metadata & honeypot
     await expect(form.locator('input[name="name"][required]')).toBeVisible();
     await expect(form.locator('input[name="email"][type="email"][required]')).toBeVisible();
     await expect(form.locator('input[name="subject"][required]')).toBeVisible();
     await expect(form.locator('textarea[name="message"][required]')).toBeVisible();
-    await expect(form.locator('input[name="_honey"]')).toHaveCount(1);
-    await expect(form.locator('input[name="_template"][value="table"]')).toHaveCount(1);
+    await expect(form.locator('input[name="honeypot"]')).toHaveCount(1);
 
-    // Privacy notice visible inside contact section
-    await expect(contact).toContainText(/FormSubmit/i);
-    await expect(contact).toContainText(/never shared or tracked/i);
+    await expect(contact).not.toContainText(/direct email/i);
+    await expect(contact).not.toContainText('ronaldrexch@gmail.com');
   });
 
-  test('P7-02: FormSubmit AJAX submission handles validation, duplicate-click guard, success string, and errors without sending test spam', async ({
+  test('P7-02: /api/contact submission handles validation, duplicate-click guard, success, and error responses cleanly', async ({
     page,
   }) => {
     await page.goto('/', { waitUntil: 'load' });
@@ -39,26 +33,24 @@ test.describe('Phase 7 — FormSubmit Contact Form & CSP Verification', () => {
     const form = contact.locator('form[data-hydrated="true"]');
     await expect(form).toBeVisible();
 
-    let ajaxRequestCount = 0;
+    let apiCallCount = 0;
     let capturedBody: Record<string, unknown> | null = null;
 
-    await page.route('https://formsubmit.co/ajax/**', async (route) => {
-      ajaxRequestCount += 1;
-      const postData = route.request().postDataJSON() as Record<string, unknown>;
-      capturedBody = postData;
-      // Delay briefly to exercise duplicate-submission prevention lock
-      await new Promise((r) => setTimeout(r, 300));
+    await page.route('**/api/contact', async (route) => {
+      apiCallCount += 1;
+      capturedBody = route.request().postDataJSON() as Record<string, unknown>;
+      await new Promise((r) => setTimeout(r, 250));
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
-        body: JSON.stringify({ success: 'true', message: 'Form submitted successfully' }),
+        body: JSON.stringify({ ok: true, message: 'Message delivered. Thank you for reaching out.' }),
       });
     });
 
     await form.locator('input[name="name"]').fill('Recruiter QA');
     await form.locator('input[name="email"]').fill('recruiter@example.com');
     await form.locator('input[name="subject"]').fill('Embedded Internship Inquiry');
-    await form.locator('textarea[name="message"]').fill('Testing FormSubmit progressive submission cleanly.');
+    await form.locator('textarea[name="message"]').fill('Testing Cloudflare /api/contact submission cleanly.');
 
     const submitBtn = form.getByRole('button', { name: /send message/i });
     await submitBtn.evaluate((btn) => {
@@ -67,40 +59,35 @@ test.describe('Phase 7 — FormSubmit Contact Form & CSP Verification', () => {
       button.click();
     });
 
-    await expect(form.getByRole('status')).toContainText(/your message has been sent/i);
-    expect(ajaxRequestCount).toBe(1);
+    await expect(form.getByRole('status')).toContainText(/message delivered/i);
+    expect(apiCallCount).toBe(1);
     expect(capturedBody).toMatchObject({
       name: 'Recruiter QA',
       email: 'recruiter@example.com',
       subject: 'Embedded Internship Inquiry',
-      _template: 'table',
-      _captcha: 'false',
-      _honey: '',
+      honeypot: '',
     });
 
-    // Inputs cleared on verified success
     await expect(form.locator('input[name="name"]')).toHaveValue('');
     await expect(form.locator('textarea[name="message"]')).toHaveValue('');
 
-    // Error state preserves user draft cleanly
-    await page.unroute('https://formsubmit.co/ajax/**');
-    await page.route('https://formsubmit.co/ajax/**', async (route) => {
+    // Error state preserves user draft
+    await page.unroute('**/api/contact');
+    await page.route('**/api/contact', async (route) => {
       await route.fulfill({
-        status: 400,
+        status: 503,
         contentType: 'application/json',
-        body: JSON.stringify({ success: 'false', message: 'This form needs Activation.' }),
+        body: JSON.stringify({ ok: false, error: 'Email delivery unavailable in test mode.' }),
       });
     });
 
     await form.locator('input[name="name"]').fill('Second Tester');
     await form.locator('input[name="email"]').fill('second@example.com');
-    await form.locator('input[name="subject"]').fill('Activation Check');
-    await form.locator('textarea[name="message"]').fill('Verifying pending activation error fallback copy.');
+    await form.locator('input[name="subject"]').fill('Error Guard Check');
+    await form.locator('textarea[name="message"]').fill('Verifying draft preservation on API error.');
     await submitBtn.click();
 
-    await expect(form.getByRole('status')).toContainText(/awaiting email confirmation/i);
-    await expect(form.locator('textarea[name="message"]')).toHaveValue(
-      'Verifying pending activation error fallback copy.',
-    );
+    await expect(form.getByRole('status')).toContainText(/email delivery unavailable/i);
+    await expect(form.locator('input[name="name"]')).toHaveValue('Second Tester');
   });
 });

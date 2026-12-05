@@ -23,7 +23,7 @@ test.describe('Phase 5 — Signature Intro, WebGL2 Telemetry Core, Cursor & Edit
     await ctx.close();
   });
 
-  test('P5-02: Hero Telemetry Stage renders SVG fallback on mobile/reduced-motion and interactive layers on desktop', async ({
+  test('P5-02: Hero Telemetry Stage renders frameless RR monogram SVG on mobile/reduced-motion and WebGL2 canvas on desktop', async ({
     page,
   }) => {
     const viewport = page.viewportSize();
@@ -32,16 +32,7 @@ test.describe('Phase 5 — Signature Intro, WebGL2 Telemetry Core, Cursor & Edit
     const stage = page.locator('#hero-telemetry-stage');
     await expect(stage).toBeVisible();
     await expect(stage.locator('#telemetry-fallback-svg')).toBeAttached();
-
-    // Interactive architectural layer buttons work across all viewports
-    const siliconBtn = stage.getByRole('button', { name: /01 · Silicon/i });
-    const cloudBtn = stage.getByRole('button', { name: /02 · Cloud\/IoT/i });
-    await expect(siliconBtn).toHaveAttribute('aria-pressed', 'false');
-    await siliconBtn.click();
-    await expect(siliconBtn).toHaveAttribute('aria-pressed', 'true');
-    await cloudBtn.click();
-    await expect(siliconBtn).toHaveAttribute('aria-pressed', 'false');
-    await expect(cloudBtn).toHaveAttribute('aria-pressed', 'true');
+    await expect(stage.locator('button')).toHaveCount(0);
 
     if (viewport && viewport.width < 768) {
       await expect(stage.locator('#telemetry-webgl-mount canvas')).toHaveCount(0);

@@ -26,7 +26,19 @@ export function initCustomCursor(): () => void {
   overlay.id = 'rr-cursor-layer';
   overlay.setAttribute('aria-hidden', 'true');
   overlay.style.cssText =
-    'position:fixed;inset:0;pointer-events:none;z-index:var(--z-cursor,95);overflow:hidden;opacity:0;transition:opacity 180ms ease;';
+    'position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;opacity:0;transition:opacity 180ms ease;';
+
+  // Frosted ice crystal freezing particles on movement bursts (pooled, zero churn)
+  const FREEZE_POOL_SIZE = 10;
+  const freezeCrystals: { el: HTMLSpanElement; life: number; x: number; y: number }[] = [];
+  for (let i = 0; i < FREEZE_POOL_SIZE; i++) {
+    const flake = document.createElement('span');
+    flake.style.cssText =
+      'position:fixed;top:0;left:0;width:6px;height:6px;transform:rotate(45deg);border:1px solid rgba(255,255,255,0.9);background:radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(233,230,247,0.75) 60%, rgba(23,70,181,0.2) 100%);box-shadow:0 0 8px rgba(233,230,247,0.85), 0 0 4px rgba(214,180,74,0.35);pointer-events:none;opacity:0;will-change:transform,opacity;';
+    overlay.appendChild(flake);
+    freezeCrystals.push({ el: flake, life: 0, x: -100, y: -100 });
+  }
+  let freezeIdx = 0;
 
   // 5-node kinetic light trail behind pointer motion (fades cleanly when stationary)
   const TRAIL_COUNT = 5;
@@ -70,12 +82,7 @@ export function initCustomCursor(): () => void {
     </svg>
   `;
 
-  const badge = document.createElement('div');
-  badge.style.cssText =
-    'position:fixed;top:0;left:0;padding:3px 9px;border-radius:9999px;background:#0F1B33;color:#F7F7F4;border:1px solid rgba(158,188,224,0.45);font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap;opacity:0;pointer-events:none;box-shadow:0 4px 14px rgba(15,27,51,0.22);transition:opacity 140ms ease,transform 160ms ease;will-change:transform,opacity;';
-
   overlay.appendChild(arrowWrapper);
-  overlay.appendChild(badge);
   document.body.appendChild(overlay);
 
   let mouseX = -100;
@@ -88,9 +95,8 @@ export function initCustomCursor(): () => void {
   let speedEnergy = 0;
   let rafId = 0;
   let idleFrames = 0;
-  let currentLabel = '';
 
-  const interactiveSelector = 'a, button, summary, [role="button"], [data-magnetic], [data-cursor-label]';
+  const interactiveSelector = 'a, button, summary, [role="button"], [data-magnetic]';
   const nativeCursorSelector = 'input, textarea, select, option, iframe';
 
   const setActive = (state: boolean) => {
@@ -143,14 +149,22 @@ export function initCustomCursor(): () => void {
       leadY = node.y;
     }
 
-    if (currentLabel) {
-      badge.style.transform = `translate3d(${arrowX + 20}px, ${arrowY + 20}px, 0)`;
-      badge.style.opacity = active ? '1' : '0';
-    } else {
-      badge.style.opacity = '0';
+    // Update frosted-ice freezing crystal shimmer particles along pointer trail
+    let crystalAlive = false;
+    for (let i = 0; i < FREEZE_POOL_SIZE; i++) {
+      const crystal = freezeCrystals[i];
+      if (crystal.life > 0.02) {
+        crystalAlive = true;
+        crystal.life *= 0.88;
+        const cScale = 0.5 + crystal.life * 0.8;
+        crystal.el.style.opacity = (crystal.life * 0.78).toFixed(3);
+        crystal.el.style.transform = `translate3d(${crystal.x}px, ${crystal.y}px, 0) rotate(${(i * 22 + crystal.life * 45).toFixed(1)}deg) scale(${cScale.toFixed(2)})`;
+      } else if (crystal.el.style.opacity !== '0') {
+        crystal.el.style.opacity = '0';
+      }
     }
 
-    const stillMoving = Math.abs(dx) > 0.25 || Math.abs(dy) > 0.25 || speedEnergy > 0.03;
+    const stillMoving = Math.abs(dx) > 0.25 || Math.abs(dy) > 0.25 || speedEnergy > 0.03 || crystalAlive;
     if (stillMoving) {
       idleFrames = 0;
       ensureLoop();
@@ -180,15 +194,36 @@ export function initCustomCursor(): () => void {
       setActive(true);
     } else if (stepDist > 1.5) {
       speedEnergy = Math.min(1, speedEnergy + Math.min(0.45, stepDist / 45));
+      if (stepDist > 5) {
+        const c = freezeCrystals[freezeIdx];
+        freezeIdx = (freezeIdx + 1) % FREEZE_POOL_SIZE;
+        c.x = mouseX + ((freezeIdx % 3) - 1) * 5;
+        c.y = mouseY + ((freezeIdx % 2) === 0 ? 6 : -4);
+        c.life = Math.min(1, 0.55 + stepDist / 60);
+      }
     }
+
+    // Update Liquid Cursor Reveal strictly on Hero Logo & RONALD REX C H
+    document.querySelectorAll<HTMLElement>('[data-liquid-reveal]').forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      const inside =
+        mouseX >= rect.left - 32 &&
+        mouseX <= rect.right + 32 &&
+        mouseY >= rect.top - 32 &&
+        mouseY <= rect.bottom + 32;
+      if (inside) {
+        const lx = (((mouseX - rect.left) / Math.max(1, rect.width)) * 100).toFixed(2);
+        const ly = (((mouseY - rect.top) / Math.max(1, rect.height)) * 100).toFixed(2);
+        el.style.setProperty('--lx', `${lx}%`);
+        el.style.setProperty('--ly', `${ly}%`);
+        el.setAttribute('data-liquid-active', 'true');
+      } else if (el.getAttribute('data-liquid-active') === 'true') {
+        el.removeAttribute('data-liquid-active');
+      }
+    });
 
     const interactive = target?.closest(interactiveSelector);
     hovering = Boolean(interactive);
-    const nextLabel = interactive?.getAttribute('data-cursor-label')?.trim() || '';
-    if (nextLabel !== currentLabel) {
-      currentLabel = nextLabel;
-      badge.textContent = nextLabel;
-    }
 
     ensureLoop();
   };
@@ -208,8 +243,10 @@ export function initCustomCursor(): () => void {
   const onMouseLeave = () => {
     setActive(false);
     hovering = false;
-    currentLabel = '';
     speedEnergy = 0;
+    document.querySelectorAll<HTMLElement>('[data-liquid-reveal]').forEach((el) => {
+      el.removeAttribute('data-liquid-active');
+    });
     ensureLoop();
   };
 

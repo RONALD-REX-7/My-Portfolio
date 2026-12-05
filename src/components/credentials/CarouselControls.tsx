@@ -30,7 +30,7 @@ export function CarouselControls({
           type="button"
           onClick={onPrev}
           aria-label="Previous certificate"
-          className="inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-3 py-1.5 font-mono text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--blue-accent)] hover:text-[var(--blue-accent)]"
+          className="animate-btn-shimmer inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--bg-surface-elevated)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--blue-accent)] hover:text-[var(--blue-accent)]"
         >
           <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Previous</span>
@@ -40,7 +40,7 @@ export function CarouselControls({
           type="button"
           onClick={onNext}
           aria-label="Next certificate"
-          className="inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-3 py-1.5 font-mono text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--blue-accent)] hover:text-[var(--blue-accent)]"
+          className="animate-btn-shimmer inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--bg-surface-elevated)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--blue-accent)] hover:text-[var(--blue-accent)]"
         >
           <span>Next</span>
           <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -58,7 +58,7 @@ export function CarouselControls({
                 ? 'Resume automatic rotation'
                 : 'Pause automatic rotation'
           }
-          className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-3 py-1.5 font-mono text-xs font-semibold text-[var(--ink-secondary)] transition-colors hover:border-[var(--navy-surface)] hover:text-[var(--ink-primary)] disabled:cursor-not-allowed disabled:opacity-55"
+          className="animate-btn-shimmer inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--bg-surface-elevated)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-secondary)] hover:border-[var(--blue-accent)] hover:text-[var(--ink-primary)] disabled:cursor-not-allowed disabled:opacity-55"
         >
           {isPaused || reducedMotion ? (
             <>

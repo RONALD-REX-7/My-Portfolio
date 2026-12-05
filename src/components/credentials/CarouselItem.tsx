@@ -11,6 +11,7 @@ interface CarouselItemProps {
   isActive: boolean;
   relativeDeg: number;
   onSelectIndex: (index: number) => void;
+  onCardClickPause?: () => void;
 }
 
 const CATEGORY_META: Record<
@@ -80,6 +81,7 @@ export function CarouselItem({
   isActive,
   relativeDeg,
   onSelectIndex,
+  onCardClickPause,
 }: CarouselItemProps) {
   const meta = CATEGORY_META[credential.category];
   const itemAngle = index * (360 / total);
@@ -101,26 +103,27 @@ export function CarouselItem({
       style={{
         width: `${cardWidthPx}px`,
         marginLeft: `-${cardWidthPx / 2}px`,
-        transform: `rotateY(${itemAngle}deg) translateZ(${radiusPx}px) scale(${isActive ? 1 : 0.92})`,
+        transform: `rotateY(${itemAngle}deg) translateZ(${radiusPx}px) scale(${isActive ? 1 : 0.9})`,
         opacity,
+        zIndex: isActive ? 30 : isFrontFacing ? Math.max(5, 20 - Math.round(Math.abs(relativeDeg) / 10)) : 1,
         backfaceVisibility: 'hidden',
         pointerEvents: isFrontFacing ? 'auto' : 'none',
       }}
-      className={`absolute left-1/2 top-4 flex h-[470px] select-none flex-col justify-between overflow-hidden rounded-[var(--radius-md)] border bg-[var(--bg-surface-elevated)] p-4 shadow-[var(--shadow-sm)] transition-[opacity,transform] duration-300 sm:h-[372px] sm:p-5 ${meta.accentClass} ${
+      className={`absolute left-1/2 top-4 flex h-[456px] select-none flex-col justify-between overflow-hidden rounded-[var(--radius-md)] border bg-[var(--bg-surface-elevated)] p-4 shadow-[var(--shadow-sm)] transition-[opacity,transform] duration-500 sm:h-[432px] sm:p-5 ${meta.accentClass} ${
         isActive
-          ? 'border-[var(--navy-surface)] ring-1 ring-[var(--navy-surface)]/20 shadow-[var(--shadow-md)]'
-          : 'cursor-pointer border-[var(--border-subtle)] hover:border-[var(--blue-accent)]/60'
+          ? 'border-[var(--gold)] ring-1 ring-[var(--gold)]/40 shadow-[var(--glow-gold),var(--shadow-md)]'
+          : 'cursor-pointer border-[var(--silver)] hover:border-[var(--blue-accent)]'
       }`}
     >
-      <div className="grid h-full min-w-0 grid-cols-1 gap-3 sm:grid-cols-12 sm:items-center sm:gap-5">
-        {/* Authentic Certificate Artwork Frame (Direct Click to Open PDF) */}
+      <div className="flex h-full min-w-0 flex-col justify-between gap-3">
+        {/* Horizontal Split: Certificate Image on Top */}
         <button
           type="button"
           tabIndex={isActive ? 0 : -1}
-          data-cursor-label="Inspect PDF"
-          aria-label={`Open ${credential.title} certificate PDF`}
+          aria-label={`Open ${credential.title} certificate preview`}
           onClick={(e) => {
             e.stopPropagation();
+            onCardClickPause?.();
             dispatchOpenCertificatePdf({
               title: credential.title,
               issuer: credential.issuer,
@@ -131,7 +134,7 @@ export function CarouselItem({
               triggerEl: e.currentTarget,
             });
           }}
-          className="group flex min-w-0 items-center justify-center overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1.5 text-left transition hover:border-[var(--blue-accent)] sm:col-span-5 sm:h-full"
+          className="group flex h-[178px] w-full shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--bg-surface)] p-2 text-left transition hover:border-[var(--blue-accent)] sm:h-[190px]"
         >
           {credential.previewImageUrl ? (
             <img
@@ -139,28 +142,28 @@ export function CarouselItem({
               alt={`${credential.title} certificate preview`}
               loading="eager"
               decoding="async"
-              className="max-h-[150px] w-full object-contain transition-transform duration-300 group-hover:scale-[1.02] sm:max-h-[296px]"
+              className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
             />
           ) : (
-            <span className="text-xs text-[var(--ink-muted)]">PDF Certificate</span>
+            <span className="text-xs text-[var(--ink-muted)]">Certificate Image</span>
           )}
         </button>
 
-        {/* Readable Details & Direct Actions */}
-        <div className="flex h-full min-w-0 flex-col justify-between sm:col-span-7">
-          <div className="space-y-2">
+        {/* Readable Bottom Details & Verify Action */}
+        <div className="flex min-w-0 flex-1 flex-col justify-between gap-2">
+          <div className="space-y-1.5">
             <div className="flex items-center justify-between gap-2">
-              <span className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-xs)] border px-2 py-0.5 font-mono text-xs font-semibold ${meta.badgeClass}`}>
+              <span className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-xs)] border px-2 py-0.5 text-xs font-semibold ${meta.badgeClass}`}>
                 {renderIcon(credential.id)}
                 <span>{meta.label}</span>
               </span>
-              <span className="shrink-0 whitespace-nowrap font-mono text-xs font-semibold text-[var(--ink-muted)]">
-                0{index + 1} / 0{total}
+              <span className="shrink-0 whitespace-nowrap text-xs font-semibold text-[var(--ink-muted)]">
+                {index + 1} / {total}
               </span>
             </div>
 
             <div>
-              <h3 className="line-clamp-2 text-base font-bold leading-snug text-[var(--ink-primary)] sm:text-lg">
+              <h3 className="font-editorial line-clamp-2 text-base font-bold leading-snug text-[var(--ink-primary)] sm:text-lg">
                 {credential.title}
               </h3>
               {credential.distinction && (
