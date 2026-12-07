@@ -37,11 +37,57 @@ interface Props {
 }
 
 const { project, prevProject, nextProject } = Astro.props;
+const productionOrigin = 'https://ronaldrex-portfolio.pages.dev';
+const projectCanonical = `${productionOrigin}/projects/${project.slug}/`;
+const primaryImage = project.media.find((m) => m.src.startsWith('/images/'));
+const projectJsonLd: Record<string, unknown>[] = [
+  {
+    '@type': 'CreativeWork',
+    '@id': `${projectCanonical}#work`,
+    name: project.title,
+    headline: project.tagline,
+    description: project.objective,
+    url: projectCanonical,
+    codeRepository: project.repoUrl,
+    keywords: project.technologies.join(', '),
+    author: { '@id': `${productionOrigin}/#person` },
+    image: primaryImage
+      ? `${productionOrigin}${primaryImage.src}`
+      : `${productionOrigin}/og-preview.png`,
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: `${productionOrigin}/`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Projects',
+        item: `${productionOrigin}/#projects`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: project.title,
+        item: projectCanonical,
+      },
+    ],
+  },
+];
 ---
 
 <BaseLayout
-  title={`${project.title} - ${SITE_META.displayName}`}
-  description={project.tagline}
+  title={`${project.title} (${project.category}) - ${SITE_META.displayName}`}
+  description={`${project.tagline} - ${project.maturityStage}. ${project.objective}`}
+  ogType="article"
+  ogImage={primaryImage?.src ?? '/og-preview.png'}
+  ogImageAlt={primaryImage?.alt ?? `${project.title} technical case study - ${SITE_META.displayName}`}
+  extraJsonLd={projectJsonLd}
 >
   <!-- Case Study Hero & Breadcrumbs -->
   <section class="bg-eng-canvas border-b border-[var(--border-subtle)] py-12 sm:py-16">

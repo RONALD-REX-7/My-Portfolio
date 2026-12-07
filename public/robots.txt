@@ -1,4 +1,15 @@
 # Allow verified search engine indexing of portfolio & case studies while blocking automated site cloners and AI dataset harvesters
+User-agent: Googlebot
+Allow: /
+Allow: /projects/
+Disallow: /api/
+
+User-agent: Googlebot-Image
+Allow: /og-preview.png
+Allow: /images/
+Allow: /custom/
+Disallow: /api/
+
 User-agent: HTTrack
 Disallow: /
 

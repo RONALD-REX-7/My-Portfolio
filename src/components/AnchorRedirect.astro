@@ -7,7 +7,7 @@ interface Props {
 
 const { title, sectionLabel, targetHash } = Astro.props;
 const targetPath = `/${targetHash}`;
-const canonicalUrl = `https://ronaldrex-portfolio.pages.dev${targetPath}`;
+const canonicalUrl = 'https://ronaldrex-portfolio.pages.dev/';
 ---
 
 <!doctype html>
@@ -17,7 +17,7 @@ const canonicalUrl = `https://ronaldrex-portfolio.pages.dev${targetPath}`;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta http-equiv="refresh" content={`0;url=${targetPath}`} />
-    <meta name="robots" content="noindex" />
+    <meta name="robots" content="noindex, follow" />
     <link rel="canonical" href={canonicalUrl} />
     <script is:inline define:vars={{ targetPath }}>
       window.location.replace(targetPath);
