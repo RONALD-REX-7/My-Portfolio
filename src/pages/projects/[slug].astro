@@ -345,9 +345,11 @@ const projectJsonLd: Record<string, unknown>[] = [
                       <img
                         src={item.src}
                         alt={item.alt}
+                        width="1280"
+                        height="720"
                         loading="lazy"
                         decoding="async"
-                        class="w-full object-cover"
+                        class="h-auto w-full object-cover"
                       />
                       <figcaption class="border-t border-[var(--border-subtle)] px-3 py-2 font-mono text-xs text-[var(--ink-secondary)]">
                         {item.caption}
