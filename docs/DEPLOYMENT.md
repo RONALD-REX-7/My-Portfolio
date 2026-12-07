@@ -5,14 +5,14 @@ This runbook documents the free-tier Cloudflare Pages & Workers architecture for
 ## 1. Branch & Deployment Governance
 - **Repository**: GitHub repository (`RONALD-REX-7/my-portfolio`), protected default branch `main`.
 - **Active Development Branch**: `corrections-and-enhancements` (merged via PR after green CI).
-- **Cloudflare Pages Project**: `ronaldrex-portfolio` (`https://ronaldrex-portfolio.pages.dev`, Git-integrated builds + automatic non-production previews `*.ronaldrex-portfolio.pages.dev`).
-- **Required Runtime Secrets (Cloudflare Dashboard -> Settings -> Environment Variables)**:
-  - `RESEND_API_KEY`: Production Resend API key for `POST /api/contact`.
-  - `PUBLIC_TURNSTILE_SITE_KEY` & `TURNSTILE_SECRET_KEY`: Cloudflare Turnstile anti-bot keys (optional when local dev bypasses, required for live Turnstile verification).
+- **Cloudflare Pages Project**: `ronaldrex-portfolio` (`https://ronaldrex-portfolio.pages.dev`, Build output directory: `dist/client`, with native Cloudflare Pages Functions at `functions/api/contact.ts` and `functions/_middleware.ts`).
+- **Required Runtime Secrets (Cloudflare Dashboard -> Workers & Pages -> ronaldrex-portfolio -> Settings -> Variables and Secrets -> Production)**:
+  - `RESEND_API_KEY`: Production Resend API key from https://resend.com/api-keys for `POST /api/contact`.
+  - `PUBLIC_TURNSTILE_SITE_KEY` & `TURNSTILE_SECRET_KEY`: Optional Cloudflare Turnstile anti-bot keys (form still validates with Zod, honeypot, same-origin checks, and IP rate limiting when omitted).
 
 ## 2. Cloudflare Free-Tier Load Balancing, Anti-Cloning & Rate Limiting
 - **Global Anycast Load Distribution**: All static HTML/CSS/JS/Media assets (`/_astro/*`, `/custom/*`, `/images/*`, `/certificates/*`) are distributed across Cloudflare's global Anycast edge network automatically at zero additional cost, absorbing traffic spikes without origin bottlenecks.
-- **Origin & Edge Middleware (`src/middleware.ts` + `public/_headers`)**:
+- **Origin & Edge Middleware (`functions/_middleware.ts` + `src/middleware.ts` + `public/_headers`)**:
   - Enforces strict `X-Frame-Options: SAMEORIGIN`, `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Resource-Policy: same-origin`, `Strict-Transport-Security`, and strict CSP (`frame-ancestors 'self'`).
   - Rejects automated probe paths (`/.env`, `/.git`, `/wp-login`, etc.), known site-cloning automation signatures (`HTTrack`, `SiteSucker`, `WebCopier`, `nikto`, `sqlmap`), and cross-origin `POST /api/contact` submissions.
   - Enforces per-isolate sliding-window rate limiting on `/api/*` (`checkInMemoryRateLimit`).

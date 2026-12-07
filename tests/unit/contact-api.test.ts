@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { POST } from '../../src/pages/api/contact';
+import { onRequest, onRequestPost } from '../../functions/api/contact';
 
 function makeRequest(body: unknown, ip = '198.51.100.10'): Request {
   return new Request('http://127.0.0.1/api/contact', {
@@ -12,7 +13,11 @@ function makeRequest(body: unknown, ip = '198.51.100.10'): Request {
   });
 }
 
-describe('POST /api/contact handler', () => {
+describe('POST /api/contact (Astro SSR & Cloudflare Pages Function)', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it('returns 400 on invalid JSON', async () => {
     const res = await POST({
       request: makeRequest('not-json', '198.51.100.11'),
@@ -23,7 +28,10 @@ describe('POST /api/contact handler', () => {
 
   it('returns 400 on invalid form payload', async () => {
     const res = await POST({
-      request: makeRequest({ name: 'A', email: 'bad', subject: 'x', message: 'short', turnstileToken: '' }, '198.51.100.12'),
+      request: makeRequest(
+        { name: 'A', email: 'bad', subject: 'x', message: 'short', turnstileToken: '' },
+        '198.51.100.12',
+      ),
       locals: {},
     } as never);
     expect(res.status).toBe(400);
@@ -49,21 +57,62 @@ describe('POST /api/contact handler', () => {
     expect(json.ok).toBe(true);
   });
 
-  it('returns 503 when TURNSTILE_SECRET_KEY is not configured', async () => {
-    const res = await POST({
+  it('returns 503 with clear RESEND_API_KEY message when RESEND_API_KEY is missing (Turnstile optional)', async () => {
+    const res = await onRequestPost({
       request: makeRequest(
         {
           name: 'Valid User',
           email: 'user@example.com',
           subject: 'Internship Inquiry',
           message: 'Hello, we would like to connect regarding an ECE internship.',
-          turnstileToken: 'token-123',
+          turnstileToken: 'direct-api-token',
           honeypot: '',
         },
         '198.51.100.14',
       ),
-      locals: { runtime: { env: { TURNSTILE_SECRET_KEY: '' } } },
-    } as never);
+      env: { TURNSTILE_SECRET_KEY: '', RESEND_API_KEY: '' },
+    });
     expect(res.status).toBe(503);
+    const json = (await res.json()) as { ok?: boolean; error?: string };
+    expect(json.ok).toBe(false);
+    expect(json.error).toContain('RESEND_API_KEY');
+  });
+
+  it('dispatches email cleanly via Resend REST API when RESEND_API_KEY is set without Turnstile', async () => {
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValue(new Response(JSON.stringify({ id: 'email_123' }), { status: 200 }));
+
+    const res = await onRequestPost({
+      request: makeRequest(
+        {
+          name: 'Recruiter QA',
+          email: 'recruiter@example.com',
+          subject: 'Embedded Systems Role',
+          message: 'Interested in discussing your portfolio projects.',
+          turnstileToken: 'direct-api-token',
+          honeypot: '',
+        },
+        '198.51.100.15',
+      ),
+      env: {
+        RESEND_API_KEY: 're_test_valid_key',
+        CONTACT_FROM_EMAIL: 'onboarding@resend.dev',
+        CONTACT_TO_EMAIL: 'ronaldrexch@gmail.com',
+      },
+    });
+
+    expect(res.status).toBe(200);
+    const json = (await res.json()) as { ok?: boolean; message?: string };
+    expect(json.ok).toBe(true);
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    expect(fetchSpy.mock.calls[0]?.[0]).toBe('https://api.resend.com/emails');
+  });
+
+  it('returns JSON 405 for non-POST requests on Pages Function', async () => {
+    const res = await onRequest();
+    expect(res.status).toBe(405);
+    const json = (await res.json()) as { ok?: boolean; error?: string };
+    expect(json.ok).toBe(false);
   });
 });
