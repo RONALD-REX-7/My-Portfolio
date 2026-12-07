@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { SITE_META, PUBLIC_PROFILES } from '../data/profile';
+import { AWS_CERTIFICATIONS } from '../data/credentials';
 import SignatureIntro from '../components/SignatureIntro.astro';
 import ContactSection from '../components/ContactSection.astro';
 import { ThemeToggle } from '../components/ThemeToggle';
@@ -9,43 +10,113 @@ interface Props {
   title: string;
   description: string;
   noindex?: boolean;
+  ogType?: 'website' | 'profile' | 'article';
+  ogImage?: string;
+  ogImageAlt?: string;
+  extraJsonLd?: Record<string, unknown>[];
 }
 
-const { title, description, noindex = false } = Astro.props;
-const currentPath = Astro.url.pathname;
+const {
+  title,
+  description,
+  noindex = false,
+  ogType = 'website',
+  ogImage = '/og-preview.png',
+  ogImageAlt = `${SITE_META.displayName} - ECE Undergraduate Portfolio in Embedded Systems, IoT, Cloud Computing, Cybersecurity and Edge AI`,
+  extraJsonLd = [],
+} = Astro.props;
+
+const currentPath = Astro.url.pathname || '/';
 const productionOrigin = 'https://ronaldrex-portfolio.pages.dev';
-const canonicalUrl = new URL(currentPath, Astro.site ?? productionOrigin).toString();
+const normalizedPath =
+  currentPath === '/' || currentPath === ''
+    ? '/'
+    : currentPath.endsWith('/') || currentPath.includes('.')
+      ? currentPath
+      : `${currentPath}/`;
+const canonicalUrl = new URL(normalizedPath, Astro.site ?? productionOrigin).toString();
+const ogImageUrl = ogImage.startsWith('http')
+  ? ogImage
+  : new URL(ogImage, Astro.site ?? productionOrigin).toString();
 const cfAnalyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN ?? '';
-const isHomepage = currentPath === '/' || currentPath === '';
+const gscVerification = import.meta.env.PUBLIC_GSC_VERIFICATION ?? '';
+const isHomepage = normalizedPath === '/';
 const awsBuilderProfile = PUBLIC_PROFILES.find((p) => p.label === 'AWS Builder Center' && p.url);
 const githubProfile = PUBLIC_PROFILES.find((p) => p.label === 'GitHub' && p.url);
 
+const personSchema = {
+  '@type': 'Person',
+  '@id': `${productionOrigin}/#person`,
+  name: SITE_META.displayName,
+  alternateName: ['Ronald Rex', 'RONALD REX', 'Ronald Rex C H'],
+  url: `${productionOrigin}/`,
+  image: ogImageUrl,
+  jobTitle: 'Electronics and Communication Engineering Undergraduate',
+  description:
+    'Electronics and Communication Engineering undergraduate (expected May 2028) interested in Embedded Systems, IoT, Cloud Computing, Cybersecurity, and Edge AI / TinyML.',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Chennai',
+    addressRegion: 'Tamil Nadu',
+    addressCountry: 'IN',
+  },
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: 'S.A. Engineering College (Autonomous)',
+  },
+  knowsAbout: [
+    'Embedded Systems',
+    'Internet of Things (IoT)',
+    'Cloud Computing',
+    'Amazon Web Services (AWS)',
+    'Cybersecurity',
+    'Edge AI',
+    'TinyML',
+    'ESP32-S3',
+    'ATmega328P',
+    'FreeRTOS',
+    'Embedded C/C++',
+  ],
+  hasCredential: AWS_CERTIFICATIONS.map((cert) => ({
+    '@type': 'EducationalOccupationalCredential',
+    name: cert.title,
+    credentialCategory: cert.distinction ?? 'Certification',
+    recognizedBy: {
+      '@type': 'Organization',
+      name: cert.issuer,
+    },
+    url: cert.verificationUrl,
+  })),
+  sameAs: PUBLIC_PROFILES.filter((p) => p.status === 'active' && p.url).map((p) => p.url),
+};
+
+const websiteSchema = {
+  '@type': 'WebSite',
+  '@id': `${productionOrigin}/#website`,
+  name: `${SITE_META.displayName} - Engineering Portfolio`,
+  url: `${productionOrigin}/`,
+  publisher: { '@id': `${productionOrigin}/#person` },
+};
+
+const baseGraph: Record<string, unknown>[] = isHomepage
+  ? [
+      websiteSchema,
+      personSchema,
+      {
+        '@type': 'ProfilePage',
+        '@id': `${productionOrigin}/#profilepage`,
+        url: `${productionOrigin}/`,
+        name: title,
+        description,
+        mainEntity: { '@id': `${productionOrigin}/#person` },
+      },
+      ...extraJsonLd,
+    ]
+  : [websiteSchema, personSchema, ...extraJsonLd];
+
 const structuredData = {
   '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'WebSite',
-      name: `${SITE_META.displayName} - Engineering Portfolio`,
-      url: `${productionOrigin}/`,
-    },
-    {
-      '@type': 'Person',
-      name: SITE_META.displayName,
-      url: `${productionOrigin}/`,
-      jobTitle: 'Electronics and Communication Engineering Undergraduate',
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Chennai',
-        addressRegion: 'Tamil Nadu',
-        addressCountry: 'IN',
-      },
-      alumniOf: {
-        '@type': 'CollegeOrUniversity',
-        name: 'S.A. Engineering College (Autonomous)',
-      },
-      sameAs: PUBLIC_PROFILES.filter((p) => p.status === 'active' && p.url).map((p) => p.url),
-    },
-  ],
+  '@graph': baseGraph,
 };
 
 const navItems = [
@@ -70,9 +141,25 @@ function isNavActive(sectionId: string): boolean {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="author" content={SITE_META.displayName} />
+    {noindex ? (
+      <meta name="robots" content="noindex, nofollow" />
+    ) : (
+      <>
+        <meta
+          name="robots"
+          content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        />
+        <meta
+          name="googlebot"
+          content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        />
+      </>
+    )}
+    {gscVerification && <meta name="google-site-verification" content={gscVerification} />}
     <meta name="theme-color" content="#F4E3F7" />
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
     <link rel="icon" type="image/png" href="/custom/portfolio-favicon.png" />
     <link rel="apple-touch-icon" href="/custom/portfolio-favicon.png" />
     <script is:inline>
@@ -88,10 +175,23 @@ function isNavActive(sectionId: string): boolean {
         }
       })();
     </script>
+    <meta property="og:site_name" content={`${SITE_META.displayName} Portfolio`} />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@RONALDREXCH" />
+    <meta name="twitter:creator" content="@RONALDREXCH" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
   <body class="flex min-h-screen flex-col">

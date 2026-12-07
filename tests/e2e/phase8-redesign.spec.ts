@@ -436,4 +436,89 @@ test.describe('Phase 8 - Single-Page Redesign, 3D RR, Crystal Cursor & 13 Real C
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
     await expect(page.locator('main a[href="/"]')).toBeVisible();
   });
+
+  test('P8-15: Complete SEO metadata, OG/Twitter cards, unique titles/descriptions, JSON-LD, sitemap, and robots.txt', async ({
+    page,
+    request,
+  }) => {
+    // 1. OG preview PNG & SEO discovery endpoints
+    const ogImgRes = await request.get('/og-preview.png');
+    expect(ogImgRes.status()).toBe(200);
+    expect(ogImgRes.headers()['content-type'] ?? '').toContain('image/png');
+
+    const sitemapRes = await request.get('/sitemap.xml');
+    expect(sitemapRes.status()).toBe(200);
+    const sitemapText = await sitemapRes.text();
+    expect(sitemapText).toContain('<loc>https://ronaldrex-portfolio.pages.dev/</loc>');
+
+    const robotsRes = await request.get('/robots.txt');
+    expect(robotsRes.status()).toBe(200);
+    const robotsText = await robotsRes.text();
+    expect(robotsText).toContain('User-agent: Googlebot');
+    expect(robotsText).toContain('Sitemap: https://ronaldrex-portfolio.pages.dev/sitemap.xml');
+
+    // 2. Verify all 5 indexable routes have unique titles, descriptions, OG, Twitter, canonical, and valid JSON-LD
+    const routes = [
+      '/',
+      '/projects/sih26025/',
+      '/projects/lumaguard/',
+      '/projects/quartzsentry/',
+      '/projects/embeddedlab-os/',
+    ] as const;
+
+    const seenTitles = new Set<string>();
+    const seenDescriptions = new Set<string>();
+
+    for (const route of routes) {
+      await page.goto(route, { waitUntil: 'load' });
+
+      const title = await page.title();
+      const desc = await page.locator('meta[name="description"]').getAttribute('content');
+      expect(title.length).toBeGreaterThan(20);
+      expect(desc && desc.length).toBeGreaterThan(40);
+      expect(seenTitles.has(title), `Duplicate title on ${route}`).toBe(false);
+      expect(seenDescriptions.has(desc!), `Duplicate description on ${route}`).toBe(false);
+      seenTitles.add(title);
+      seenDescriptions.add(desc!);
+
+      // Canonical URL matches exact origin + path
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+        'href',
+        `https://ronaldrex-portfolio.pages.dev${route}`,
+      );
+      await expect(page.locator('link[rel="sitemap"]')).toHaveAttribute('href', '/sitemap.xml');
+
+      // Explicit indexable robots & googlebot tags (no accidental noindex)
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /index,\s*follow/i);
+      await expect(page.locator('meta[name="googlebot"]')).toHaveAttribute('content', /index,\s*follow/i);
+
+      // Open Graph & Twitter/X Cards
+      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+        'content',
+        /^https:\/\/ronaldrex-portfolio\.pages\.dev\//,
+      );
+      await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+        'content',
+        'summary_large_image',
+      );
+      await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
+        'content',
+        /^https:\/\/ronaldrex-portfolio\.pages\.dev\//,
+      );
+
+      // Valid parsed JSON-LD @graph
+      const jsonLdRaw = await page.locator('script[type="application/ld+json"]').textContent();
+      expect(jsonLdRaw).toBeTruthy();
+      const parsed = JSON.parse(jsonLdRaw!) as { '@graph': Array<{ '@type': string }> };
+      const types = parsed['@graph'].map((node) => node['@type']);
+      expect(types).toContain('WebSite');
+      expect(types).toContain('Person');
+      if (route === '/') {
+        expect(types).toContain('ProfilePage');
+      } else {
+        expect(types).toContain('CreativeWork');
+        expect(types).toContain('BreadcrumbList');
+      }
+    }
+  });
 });
