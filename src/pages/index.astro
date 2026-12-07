@@ -344,8 +344,11 @@ const AWS_DISPLAY_TITLES = [
                     <img
                       src={proj.previewImage.src}
                       alt={proj.previewImage.alt}
+                      width="1280"
+                      height="720"
                       loading="lazy"
-                      class="aspect-[16/9] w-full object-cover transition-transform duration-300 hover:scale-[1.02]"
+                      decoding="async"
+                      class="aspect-[16/9] h-auto w-full object-cover transition-transform duration-300 hover:scale-[1.02]"
                     />
                   </a>
                 ) : (
@@ -687,8 +690,11 @@ const AWS_DISPLAY_TITLES = [
                       <img
                         src={cert.previewImageUrl}
                         alt={`${cert.title} certificate preview`}
+                        width="1100"
+                        height="852"
                         loading="lazy"
-                        class="aspect-[1100/852] w-full object-contain transition-transform duration-300 group-hover:scale-[1.015]"
+                        decoding="async"
+                        class="aspect-[1100/852] h-auto w-full object-contain transition-transform duration-300 group-hover:scale-[1.015]"
                       />
                     </button>
                   )}
@@ -750,8 +756,11 @@ const AWS_DISPLAY_TITLES = [
                       <img
                         src={cred.previewImageUrl}
                         alt={`${cred.title} certificate preview`}
+                        width="1100"
+                        height="780"
                         loading="lazy"
-                        class="aspect-[1100/780] w-full object-contain transition-transform duration-300 group-hover:scale-[1.015]"
+                        decoding="async"
+                        class="aspect-[1100/780] h-auto w-full object-contain transition-transform duration-300 group-hover:scale-[1.015]"
                       />
                     </button>
                   )}
