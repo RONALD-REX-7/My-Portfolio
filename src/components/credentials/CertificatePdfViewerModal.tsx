@@ -140,6 +140,13 @@ export function CertificatePdfViewerModal() {
 
   const isImageAsset = activeDoc ? /\.(png|jpe?g|webp)$/i.test(activeDoc.pdfUrl) : false;
   const allowDownload = activeDoc?.docType === 'resume' || activeDoc?.docType === 'cv';
+  const isAwsBadge = activeDoc
+    ? activeDoc.title.toLowerCase().includes('aws badge') || activeDoc.pdfUrl.includes('AWS%20-%20Badges')
+    : false;
+  const isFixedReaderDoc = activeDoc
+    ? activeDoc.docType === 'resume' || activeDoc.docType === 'cv' || isAwsBadge
+    : false;
+  const isDynamicCertificate = Boolean(activeDoc && !isFixedReaderDoc);
 
   return (
     <div
@@ -160,7 +167,16 @@ export function CertificatePdfViewerModal() {
       }
     >
       {activeDoc && (
-        <div className="flex h-[90dvh] w-full max-w-5xl flex-col overflow-hidden rounded-[var(--radius-lg)] border-2 border-[var(--gold)] bg-[var(--bg-surface-elevated)] text-[var(--ink-primary)] shadow-[var(--glow-gold),var(--shadow-lg)]">
+        <div
+          data-modal-sizing={isDynamicCertificate ? 'dynamic-fit' : 'standard-reader'}
+          className={
+            isDynamicCertificate
+              ? isImageAsset
+                ? 'flex h-auto max-h-[94dvh] w-auto max-w-[94vw] flex-col overflow-hidden rounded-[var(--radius-lg)] border-2 border-[var(--gold)] bg-[var(--bg-surface-elevated)] text-[var(--ink-primary)] shadow-[var(--glow-gold),var(--shadow-lg)] sm:max-w-5xl'
+                : 'flex h-[94dvh] w-full max-w-[94vw] flex-col overflow-hidden rounded-[var(--radius-lg)] border-2 border-[var(--gold)] bg-[var(--bg-surface-elevated)] text-[var(--ink-primary)] shadow-[var(--glow-gold),var(--shadow-lg)] sm:max-w-6xl'
+              : 'flex h-[90dvh] w-full max-w-5xl flex-col overflow-hidden rounded-[var(--radius-lg)] border-2 border-[var(--gold)] bg-[var(--bg-surface-elevated)] text-[var(--ink-primary)] shadow-[var(--glow-gold),var(--shadow-lg)]'
+          }
+        >
           <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--silver)] bg-[var(--bg-surface)] px-4 py-3 sm:px-6">
             <div className="min-w-0 flex-1">
               <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--blue-accent)]">
@@ -220,7 +236,13 @@ export function CertificatePdfViewerModal() {
             </div>
           </header>
 
-          <div className="relative flex-1 overflow-auto bg-[var(--bg-surface)]">
+          <div
+            className={
+              isDynamicCertificate
+                ? 'relative flex-1 overflow-hidden bg-[var(--bg-surface)]'
+                : 'relative flex-1 overflow-auto bg-[var(--bg-surface)]'
+            }
+          >
             {loadState === 'loading' && (
               <div
                 aria-live="polite"
@@ -255,12 +277,16 @@ export function CertificatePdfViewerModal() {
                 </a>
               </div>
             ) : isImageAsset ? (
-              <div className="flex min-h-full w-full items-center justify-center p-3 sm:p-5">
+              <div className="flex min-h-full w-full items-center justify-center p-2.5 sm:p-4">
                 <img
                   key={activeDoc.pdfUrl}
                   src={activeDoc.pdfUrl}
                   alt={`${activeDoc.title} certificate`}
-                  className="max-h-[75dvh] w-auto max-w-full rounded-[var(--radius-sm)] object-contain shadow-[var(--shadow-sm)] sm:max-h-[78dvh]"
+                  className={
+                    isDynamicCertificate
+                      ? 'max-h-[calc(94dvh-8.5rem)] w-auto max-w-full rounded-[var(--radius-sm)] object-contain shadow-[var(--shadow-sm)]'
+                      : 'max-h-[75dvh] w-auto max-w-full rounded-[var(--radius-sm)] object-contain shadow-[var(--shadow-sm)] sm:max-h-[78dvh]'
+                  }
                   onLoad={() => setLoadState('loaded')}
                   onError={() => setLoadState('error')}
                 />
@@ -299,7 +325,11 @@ export function CertificatePdfViewerModal() {
                 </div>
                 <iframe
                   key={activeDoc.pdfUrl}
-                  src={`${activeDoc.pdfUrl}#navpanes=0&view=FitH`}
+                  src={
+                    isDynamicCertificate
+                      ? `${activeDoc.pdfUrl}#navpanes=0&toolbar=0&view=Fit`
+                      : `${activeDoc.pdfUrl}#navpanes=0&view=FitH`
+                  }
                   title={`${activeDoc.title} PDF viewer`}
                   className="hidden h-full w-full border-0 sm:block"
                   onLoad={() => setLoadState('loaded')}
