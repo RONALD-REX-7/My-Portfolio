@@ -51,7 +51,7 @@ export function initScrollReveals(): () => void {
     if (delay) el.style.setProperty('--reveal-delay', `${delay}ms`);
 
     if (doneSet.has(storageKey)) {
-      el.setAttribute('data-reveal-state', 'visible');
+      el.setAttribute('data-reveal-state', 'settled');
       return;
     }
 

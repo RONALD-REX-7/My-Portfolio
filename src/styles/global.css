@@ -462,42 +462,120 @@ h1[data-liquid-reveal][data-liquid-active='true'] {
   transform: translateY(0);
 }
 
-/* Scroll-triggered progressive reveal: content stays visible by default when JS fails or before observer init */
+/* Scroll-triggered progressive reveal: keeps resting contrast >= 4.5:1 while playing full fade-in keyframes once on scroll */
 [data-reveal-state="pending"] {
-  opacity: 0.08;
-  transform: translate3d(0, 22px, 0);
+  opacity: 0.92;
+  transform: translate3d(0, 20px, 0);
 }
 
 [data-reveal="fade-left"][data-reveal-state="pending"] {
-  opacity: 0.08;
-  transform: translate3d(-26px, 0, 0);
+  opacity: 0.92;
+  transform: translate3d(-24px, 0, 0);
 }
 
 [data-reveal="fade-right"][data-reveal-state="pending"] {
-  opacity: 0.08;
-  transform: translate3d(26px, 0, 0);
+  opacity: 0.92;
+  transform: translate3d(24px, 0, 0);
 }
 
 [data-reveal="zoom-fade"][data-reveal-state="pending"] {
-  opacity: 0.08;
-  transform: scale(0.95) translate3d(0, 14px, 0);
+  opacity: 0.92;
+  transform: scale(0.96) translate3d(0, 14px, 0);
 }
 
 [data-reveal="blur-fade"][data-reveal-state="pending"] {
-  opacity: 0.08;
-  filter: blur(4px);
+  opacity: 0.92;
   transform: translate3d(0, 18px, 0);
+}
+
+@keyframes rr-reveal-fade-up {
+  from {
+    opacity: 0.18;
+    transform: translate3d(0, 26px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes rr-reveal-fade-left {
+  from {
+    opacity: 0.18;
+    transform: translate3d(-28px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes rr-reveal-fade-right {
+  from {
+    opacity: 0.18;
+    transform: translate3d(28px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes rr-reveal-zoom-fade {
+  from {
+    opacity: 0.18;
+    transform: scale(0.93) translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes rr-reveal-blur-fade {
+  from {
+    opacity: 0.18;
+    filter: blur(5px);
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 [data-reveal-state="visible"] {
   opacity: 1;
   filter: blur(0);
   transform: translate3d(0, 0, 0) scale(1);
-  transition:
-    opacity 540ms var(--ease-expo),
-    transform 580ms var(--ease-expo),
-    filter 540ms var(--ease-expo);
-  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal-state="settled"] {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate3d(0, 0, 0) scale(1);
+  animation: none;
+}
+
+[data-reveal="fade-up"][data-reveal-state="visible"] {
+  animation: rr-reveal-fade-up 600ms var(--ease-expo) var(--reveal-delay, 0ms) both;
+}
+
+[data-reveal="fade-left"][data-reveal-state="visible"] {
+  animation: rr-reveal-fade-left 620ms var(--ease-expo) var(--reveal-delay, 0ms) both;
+}
+
+[data-reveal="fade-right"][data-reveal-state="visible"] {
+  animation: rr-reveal-fade-right 620ms var(--ease-expo) var(--reveal-delay, 0ms) both;
+}
+
+[data-reveal="zoom-fade"][data-reveal-state="visible"] {
+  animation: rr-reveal-zoom-fade 620ms var(--ease-expo) var(--reveal-delay, 0ms) both;
+}
+
+[data-reveal="blur-fade"][data-reveal-state="visible"] {
+  animation: rr-reveal-blur-fade 640ms var(--ease-expo) var(--reveal-delay, 0ms) both;
 }
 
 /* First-visit intro registration line keyframe */
