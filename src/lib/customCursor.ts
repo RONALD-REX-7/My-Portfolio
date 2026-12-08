@@ -28,18 +28,28 @@ export function initCustomCursor(): () => void {
   overlay.style.cssText =
     'position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;opacity:0;transition:opacity 180ms ease;';
 
-  // Frosted ice crystal freezing particles on movement (pooled, zero churn)
-  const FREEZE_POOL_SIZE = 14;
+  // Frosted ice crystal freezing particles on movement (high-contrast glacial sapphire/cyan in light mode, icy prism in dark mode)
+  const isDarkTheme = () => root.dataset.theme === 'dark';
+  const FREEZE_POOL_SIZE = 22;
   const freezeCrystals: { el: HTMLSpanElement; life: number; x: number; y: number; vx: number; vy: number }[] = [];
   for (let i = 0; i < FREEZE_POOL_SIZE; i++) {
     const flake = document.createElement('span');
-    const size = i % 3 === 0 ? 7 : 5;
+    const size = i % 3 === 0 ? 10 : i % 2 === 0 ? 8 : 6;
     flake.style.cssText =
-      `position:fixed;top:0;left:0;width:${size}px;height:${size}px;border-radius:1px;border:1px solid rgba(255,255,255,0.95);background:radial-gradient(circle, rgba(255,255,255,0.98) 0%, rgba(199,205,214,0.85) 55%, rgba(23,70,181,0.28) 100%);box-shadow:0 0 10px rgba(249,247,252,0.92), 0 0 6px rgba(23,70,181,0.38);pointer-events:none;opacity:0;will-change:transform,opacity;`;
+      `position:fixed;top:0;left:0;width:${size}px;height:${size}px;clip-path:polygon(50% 0%, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0% 50%, 36% 36%);background:radial-gradient(circle, #E0F2FE 0%, #38BDF8 48%, #1746B5 100%);filter:drop-shadow(0 0 6px rgba(2,132,199,0.68)) drop-shadow(0 0 3px rgba(23,70,181,0.52));pointer-events:none;opacity:0;will-change:transform,opacity;`;
     overlay.appendChild(flake);
     freezeCrystals.push({ el: flake, life: 0, x: -100, y: -100, vx: 0, vy: 0 });
   }
   let freezeIdx = 0;
+
+  // Expanding glacial frost ring on brisk movement / click
+  const frostRing = document.createElement('span');
+  frostRing.style.cssText =
+    'position:fixed;top:0;left:0;width:34px;height:34px;border-radius:9999px;border:1.5px solid rgba(2,132,199,0.75);box-shadow:0 0 14px rgba(56,189,248,0.52), inset 0 0 10px rgba(23,70,181,0.22);pointer-events:none;opacity:0;will-change:transform,opacity;';
+  overlay.appendChild(frostRing);
+  let frostRingLife = 0;
+  let frostRingX = -100;
+  let frostRingY = -100;
 
   // 5-node kinetic light trail behind pointer motion (fades cleanly when stationary)
   const TRAIL_COUNT = 5;
@@ -152,22 +162,33 @@ export function initCustomCursor(): () => void {
     }
 
     // Frosted-ice freezing crystal shimmer particles crystallizing along pointer path
+    const dark = isDarkTheme();
     let crystalAlive = false;
     for (let i = 0; i < FREEZE_POOL_SIZE; i++) {
       const crystal = freezeCrystals[i];
       if (crystal.life > 0.02) {
         crystalAlive = true;
-        crystal.life *= 0.9;
+        crystal.life *= 0.935;
         crystal.x += crystal.vx;
         crystal.y += crystal.vy;
-        crystal.vx *= 0.92;
-        crystal.vy *= 0.92;
-        const cScale = 0.55 + crystal.life * 0.85;
-        crystal.el.style.opacity = (crystal.life * 0.84).toFixed(3);
-        crystal.el.style.transform = `translate3d(${crystal.x.toFixed(1)}px, ${crystal.y.toFixed(1)}px, 0) rotate(${(i * 30 + crystal.life * 45).toFixed(1)}deg) scale(${cScale.toFixed(2)})`;
+        crystal.vx *= 0.93;
+        crystal.vy *= 0.93;
+        const cScale = 0.65 + crystal.life * 0.95;
+        crystal.el.style.opacity = (crystal.life * (dark ? 0.88 : 0.96)).toFixed(3);
+        crystal.el.style.transform = `translate3d(${crystal.x.toFixed(1)}px, ${crystal.y.toFixed(1)}px, 0) rotate(${(i * 30 + crystal.life * 55).toFixed(1)}deg) scale(${cScale.toFixed(2)})`;
       } else if (crystal.el.style.opacity !== '0') {
         crystal.el.style.opacity = '0';
       }
+    }
+
+    if (frostRingLife > 0.02) {
+      crystalAlive = true;
+      frostRingLife *= 0.88;
+      const ringScale = 0.55 + (1 - frostRingLife) * 1.15;
+      frostRing.style.opacity = (frostRingLife * (dark ? 0.65 : 0.78)).toFixed(3);
+      frostRing.style.transform = `translate3d(${(frostRingX - 17).toFixed(1)}px, ${(frostRingY - 17).toFixed(1)}px, 0) scale(${ringScale.toFixed(2)})`;
+    } else if (frostRing.style.opacity !== '0') {
+      frostRing.style.opacity = '0';
     }
 
     const stillMoving = speedEnergy > 0.03 || crystalAlive;
@@ -203,14 +224,22 @@ export function initCustomCursor(): () => void {
       setActive(true);
     } else if (stepDist > 1) {
       speedEnergy = Math.min(1, speedEnergy + Math.min(0.48, stepDist / 38));
-      if (stepDist > 3) {
-        const c = freezeCrystals[freezeIdx];
-        freezeIdx = (freezeIdx + 1) % FREEZE_POOL_SIZE;
-        c.x = mouseX + ((freezeIdx % 3) - 1) * 4;
-        c.y = mouseY + ((freezeIdx % 2) === 0 ? 5 : -3);
-        c.vx = ((mouseX - prevX) / Math.max(1, stepDist)) * -0.45;
-        c.vy = ((mouseY - prevY) / Math.max(1, stepDist)) * -0.45 + 0.18;
-        c.life = Math.min(1, 0.62 + stepDist / 50);
+      if (stepDist > 1.8) {
+        const count = stepDist > 18 ? 2 : 1;
+        for (let n = 0; n < count; n++) {
+          const c = freezeCrystals[freezeIdx];
+          freezeIdx = (freezeIdx + 1) % FREEZE_POOL_SIZE;
+          c.x = mouseX + ((freezeIdx % 5) - 2) * 4.5;
+          c.y = mouseY + ((freezeIdx % 3) - 1) * 4.5;
+          c.vx = ((mouseX - prevX) / Math.max(1, stepDist)) * -0.55 + ((freezeIdx % 3) - 1) * 0.14;
+          c.vy = ((mouseY - prevY) / Math.max(1, stepDist)) * -0.55 + 0.24;
+          c.life = Math.min(1, 0.78 + stepDist / 42);
+        }
+        if (stepDist > 26 && frostRingLife < 0.25) {
+          frostRingX = mouseX;
+          frostRingY = mouseY;
+          frostRingLife = 0.72;
+        }
       }
     }
 
@@ -244,6 +273,9 @@ export function initCustomCursor(): () => void {
     if (!active) return;
     pressed = true;
     speedEnergy = Math.max(speedEnergy, 0.35);
+    frostRingX = mouseX;
+    frostRingY = mouseY;
+    frostRingLife = 0.95;
     syncArrowTransform();
     ensureLoop();
   };

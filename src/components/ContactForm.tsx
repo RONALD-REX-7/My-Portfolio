@@ -323,7 +323,8 @@ export function ContactForm({ turnstileSiteKey = '' }: ContactFormProps) {
           whileHover={{ y: -1.5, scale: 1.01 }}
           whileTap={{ scale: 0.97 }}
           transition={{ type: 'spring', stiffness: 420, damping: 24 }}
-          className="animate-btn-shimmer inline-flex items-center gap-2 rounded-lg border border-[var(--gold)]/60 bg-[var(--navy-surface)] px-5 py-2.5 text-sm font-semibold text-white shadow-[var(--glow-gold)] hover:bg-[var(--blue-accent-hover)] disabled:cursor-not-allowed disabled:opacity-60"
+          data-btn-variant="aurora"
+          className="btn-anim-aurora inline-flex items-center gap-2 rounded-lg border border-[var(--gold)]/60 bg-[var(--navy-surface)] px-5 py-2.5 text-sm font-semibold text-white shadow-[var(--glow-gold)] hover:bg-[var(--blue-accent-hover)] disabled:cursor-not-allowed disabled:opacity-60"
         >
           <Send className="h-4 w-4" aria-hidden="true" />
           {status === 'submitting' ? 'Sending…' : 'Send Message'}

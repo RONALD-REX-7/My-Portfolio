@@ -23,9 +23,9 @@ const {
 
 const variantClasses =
   variant === 'primary'
-    ? 'animate-btn-shimmer bg-[var(--navy-surface)] text-[var(--ink-on-navy)] border border-[var(--gold)]/45 hover:bg-[var(--blue-accent-hover)] shadow-[var(--glow-gold),var(--shadow-xs)] active:translate-y-[1px] motion-reduce:active:translate-y-0'
+    ? 'btn-anim-aurora bg-[var(--navy-surface)] text-[var(--ink-on-navy)] border border-[var(--gold)]/45 hover:bg-[var(--blue-accent-hover)] shadow-[var(--glow-gold),var(--shadow-xs)] active:translate-y-[1px] motion-reduce:active:translate-y-0'
     : variant === 'secondary'
-      ? 'animate-btn-shimmer border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] text-[var(--ink-primary)] hover:border-[var(--gold)] hover:bg-[var(--highlight-ivory)] shadow-[var(--shadow-xs)] active:translate-y-[1px] motion-reduce:active:translate-y-0'
+      ? 'btn-anim-slide-arrow border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] text-[var(--ink-primary)] hover:border-[var(--gold)] hover:bg-[var(--highlight-ivory)] shadow-[var(--shadow-xs)] active:translate-y-[1px] motion-reduce:active:translate-y-0'
       : 'text-[var(--blue-accent)] underline-offset-4 hover:text-[var(--blue-accent-hover)] hover:underline';
 ---
 
@@ -36,6 +36,7 @@ const variantClasses =
   download={download === true ? '' : download || undefined}
   aria-label={ariaLabel}
   data-magnetic={magnetic ? '' : undefined}
+  data-btn-variant={variant === 'primary' ? 'aurora' : variant === 'secondary' ? 'slide-arrow' : undefined}
   data-cursor-label={cursorLabel}
   class={`inline-flex items-center gap-2 rounded-[var(--radius-sm)] px-4 py-2.5 text-sm font-semibold transition-[background-color,border-color,color,transform,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-expo)] focus-visible:outline-[var(--focus-ring-width)] focus-visible:outline-offset-[var(--focus-ring-offset)] focus-visible:outline-[var(--focus-ring-color)] ${variantClasses} ${className}`}
 >

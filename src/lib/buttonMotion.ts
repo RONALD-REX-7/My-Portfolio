@@ -17,7 +17,7 @@ export function initButtonMotion(): () => void {
 
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const selector =
-    'button:not([disabled]):not([data-view-pdf] img), a[data-magnetic], a.animate-btn-shimmer, button.animate-btn-shimmer';
+    'button:not([disabled]):not([data-view-pdf] img), a[data-magnetic], a.animate-btn-shimmer, button.animate-btn-shimmer, a.btn-anim-aurora, button.btn-anim-aurora, a.btn-anim-pulse-ring, button.btn-anim-pulse-ring, a.btn-anim-slide-arrow, button.btn-anim-slide-arrow, a.btn-anim-prism, button.btn-anim-prism, button.btn-anim-eclipse';
 
   const resolveButtonTarget = (rawTarget: EventTarget | null): HTMLElement | null => {
     if (!(rawTarget instanceof Element)) return null;
@@ -34,7 +34,7 @@ export function initButtonMotion(): () => void {
     if (style.position === 'static') {
       el.style.position = 'relative';
     }
-    if (style.overflow !== 'hidden') {
+    if (!el.classList.contains('btn-anim-pulse-ring') && style.overflow !== 'hidden') {
       el.style.overflow = 'hidden';
     }
 
@@ -66,7 +66,16 @@ export function initButtonMotion(): () => void {
     const el = resolveButtonTarget(e.target);
     if (!el || el === activeMagnetic) return;
     activeMagnetic = el;
-    animate(el, { y: -1.5, scale: 1.015 }, { type: 'spring', stiffness: 460, damping: 24 });
+    const variant = el.getAttribute('data-btn-variant');
+    if (variant === 'prism') {
+      animate(el, { y: -2.5, scale: 1.02 }, { type: 'spring', stiffness: 420, damping: 20 });
+    } else if (variant === 'aurora') {
+      animate(el, { y: -2, scale: 1.025 }, { type: 'spring', stiffness: 480, damping: 22 });
+    } else if (variant === 'slide-arrow') {
+      animate(el, { y: -1.5, scale: 1.01 }, { type: 'spring', stiffness: 440, damping: 24 });
+    } else {
+      animate(el, { y: -1.5, scale: 1.015 }, { type: 'spring', stiffness: 460, damping: 24 });
+    }
   };
 
   const onPointerMove = (e: PointerEvent) => {
