@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { Send, CheckCircle2, AlertCircle, ShieldCheck } from 'lucide-react';
+import { Send, CheckCircle2, AlertCircle } from 'lucide-react';
+import { trackEvent } from '../lib/analytics';
 
 interface ContactFormProps {
   turnstileSiteKey?: string;
@@ -170,6 +171,7 @@ export function ContactForm({ turnstileSiteKey = '' }: ContactFormProps) {
 
       setStatus('success');
       setFeedback(result.message || 'Your message has been sent. Thank you for reaching out.');
+      trackEvent('contact_submit', { form: 'portfolio_contact' });
       setName('');
       setEmail('');
       setSubject('');
@@ -288,13 +290,6 @@ export function ContactForm({ turnstileSiteKey = '' }: ContactFormProps) {
       {turnstileSiteKey && (
         <div ref={turnstileRef} className="min-h-[65px]" aria-label="Cloudflare security verification" />
       )}
-
-      <p className="flex items-start gap-2 text-xs leading-relaxed text-[var(--ink-muted)]">
-        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-verified-ink)]" aria-hidden="true" />
-        <span>
-          Delivered continuously via Cloudflare Pages Functions &amp; Resend — encrypted in transit with zero marketing trackers.
-        </span>
-      </p>
 
       {feedback && (
         <div

@@ -558,7 +558,7 @@ h1[data-liquid-reveal][data-liquid-active='true'] {
 
 @keyframes rr-reveal-fade-up {
   from {
-    opacity: 0.14;
+    opacity: 0.9;
     transform: translate3d(0, 42px, 0);
   }
   to {
@@ -569,7 +569,7 @@ h1[data-liquid-reveal][data-liquid-active='true'] {
 
 @keyframes rr-reveal-fade-left {
   from {
-    opacity: 0.14;
+    opacity: 0.9;
     transform: translate3d(-44px, 0, 0);
   }
   to {
@@ -580,7 +580,7 @@ h1[data-liquid-reveal][data-liquid-active='true'] {
 
 @keyframes rr-reveal-fade-right {
   from {
-    opacity: 0.14;
+    opacity: 0.9;
     transform: translate3d(44px, 0, 0);
   }
   to {
@@ -591,7 +591,7 @@ h1[data-liquid-reveal][data-liquid-active='true'] {
 
 @keyframes rr-reveal-zoom-fade {
   from {
-    opacity: 0.14;
+    opacity: 0.9;
     transform: scale(0.91) translate3d(0, 24px, 0);
   }
   to {
@@ -602,7 +602,7 @@ h1[data-liquid-reveal][data-liquid-active='true'] {
 
 @keyframes rr-reveal-blur-fade {
   from {
-    opacity: 0.14;
+    opacity: 0.9;
     filter: blur(6px);
     transform: translate3d(0, 30px, 0);
   }
@@ -615,7 +615,7 @@ h1[data-liquid-reveal][data-liquid-active='true'] {
 
 @keyframes rr-reveal-clip {
   from {
-    opacity: 0.18;
+    opacity: 0.9;
     clip-path: inset(0 0 28% 0);
     transform: translate3d(0, 24px, 0);
   }
@@ -661,10 +661,6 @@ h1[data-liquid-reveal][data-liquid-active='true'] {
 
 [data-reveal="clip-reveal"][data-reveal-state="visible"] {
   animation: rr-reveal-clip 700ms var(--ease-expo) var(--reveal-delay, 0ms) both;
-}
-
-[data-reveal="blur-fade"][data-reveal-state="visible"] {
-  animation: rr-reveal-blur-fade 640ms var(--ease-expo) var(--reveal-delay, 0ms) both;
 }
 
 /* First-visit intro registration line keyframe */

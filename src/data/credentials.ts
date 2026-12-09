@@ -40,7 +40,7 @@ export const AWS_CERTIFICATIONS: Credential[] = [
     pdfUrl: '/certificates/aws/global/AWS%20Certified%20AI%20Practitioner%20Certificate.png',
     previewImageUrl: '/images/certificates/aws-aif.webp',
     previewImageAvailable: true,
-    note: 'Active AWS Foundational certification covering AI/ML and generative AI concepts.',
+    note: 'Foundational certification covering AI/ML and generative AI concepts.',
   },
   {
     id: 'aws-cp',
@@ -57,7 +57,7 @@ export const AWS_CERTIFICATIONS: Credential[] = [
     pdfUrl: '/certificates/aws/global/AWS%20Certified%20Cloud%20Practitioner%20Certificate.png',
     previewImageUrl: '/images/certificates/aws-cp.webp',
     previewImageAvailable: true,
-    note: 'Active AWS Foundational certification across core cloud architecture, billing, and operations.',
+    note: 'Foundational certification covering core AWS architecture, billing, and operations.',
   },
   {
     id: 'aws-dev-associate',
@@ -74,7 +74,7 @@ export const AWS_CERTIFICATIONS: Credential[] = [
     pdfUrl: '/certificates/aws/global/AWS%20Certified%20Developer%20-%20Associate%20Certificate.png',
     previewImageUrl: '/images/certificates/aws-dev-associate.webp',
     previewImageAvailable: true,
-    note: 'Active AWS Associate certification for cloud application development, serverless, and APIs.',
+    note: 'Associate certification for cloud application development, serverless, and APIs.',
   },
   {
     id: 'aws-saa',
@@ -91,7 +91,7 @@ export const AWS_CERTIFICATIONS: Credential[] = [
     pdfUrl: '/certificates/aws/global/AWS%20Certified%20Solutions%20Architect%20-%20Associate%20Certificate.png',
     previewImageUrl: '/images/certificates/aws-saa.webp',
     previewImageAvailable: true,
-    note: 'Active AWS Associate certification for resilient, scalable distributed AWS architectures.',
+    note: 'Associate certification for resilient, scalable distributed AWS architectures.',
   },
 ];
 
@@ -112,7 +112,7 @@ export const NPTEL_CREDENTIALS: Credential[] = [
     pdfUrl: '/certificates/nptel/NPTEL%20Cloud%20Computing.png',
     previewImageUrl: '/images/certificates/nptel-cloud-computing.webp',
     previewImageAvailable: true,
-    note: 'Consolidated score 85% (Online Assignments: 25/25, Proctored Exam: 60/75; 46,098 registered; 4 credits recommended).',
+    note: 'Score: 85% (Assignments: 25/25, Exam: 60/75; 46,098 registered; 4 credits).',
   },
   {
     id: 'nptel-intro-ml',
@@ -126,7 +126,7 @@ export const NPTEL_CREDENTIALS: Credential[] = [
     pdfUrl: '/certificates/nptel/NPTEL%20Introduction%20to%20Machine%20Learning.png',
     previewImageUrl: '/images/certificates/nptel-intro-ml.webp',
     previewImageAvailable: true,
-    note: 'Consolidated score 62% (Online Assignments: 23.44/25, Proctored Exam: 39/75; 6,928 certified; 3 or 4 credits recommended).',
+    note: 'Score: 62% (Assignments: 23.44/25, Exam: 39/75; 6,928 certified; 3-4 credits).',
   },
 ];
 
@@ -144,7 +144,7 @@ export const TANCAM_CREDENTIAL: Credential = {
   pdfUrl: '/certificates/internship/111924EC01135%20RONALD%20REX%20C%20H%20TANCAM%20Internship.png',
   previewImageUrl: '/images/certificates/tancam-internship-cert.webp',
   previewImageAvailable: true,
-  note: 'Conducted at S.A. Engineering College (Spoke Centre of TANCAM). Presented as a historical undergraduate internship credential alongside Team METRYPHOR exhibition work on ECHO VISION.',
+  note: 'Completed at S.A. Engineering College TANCAM Spoke Centre alongside Team METRYPHOR ECHO VISION exhibition work.',
 };
 
 /**
@@ -161,7 +161,7 @@ export const CAROUSEL_CREDENTIALS: Credential[] = [
     pdfUrl: '/certificates/recognitions/RONALD%20REX%20C%20H%20-%20BIS%20RUNNER.png',
     previewImageUrl: '/images/certificates/bis-world-standards-day.webp',
     previewImageAvailable: true,
-    note: 'Secured Second Place / Runner-up in the Innovation Showcase for Project QUARTZSENTRY.',
+    note: 'Second Place / Runner-up in the Innovation Showcase for Project QUARTZSENTRY.',
   },
   {
     id: 'ai-jailbreak-winner',
@@ -173,7 +173,7 @@ export const CAROUSEL_CREDENTIALS: Credential[] = [
     pdfUrl: '/certificates/recognitions/Winner%20-%20AI%20JailBreak.png',
     previewImageUrl: '/images/certificates/ai-jailbreak-winner.webp',
     previewImageAvailable: true,
-    note: 'Won First Prize in AI Jailbreak organized by White Hat Hackers Club, Dept. of CSE (Emerging Technologies).',
+    note: 'First Prize in AI Jailbreak, White Hat Hackers Club, Dept. of CSE (Emerging Technologies).',
   },
   {
     id: 'aws-badge-collection',
@@ -186,7 +186,7 @@ export const CAROUSEL_CREDENTIALS: Credential[] = [
     pdfUrl: '/certificates/aws/badges/AWS%20-%20Badges.png',
     previewImageUrl: '/images/certificates/aws-badge-collection.webp',
     previewImageAvailable: true,
-    note: 'Digital badge collection comprising the 4 active AWS certification badges plus 4 AWS Cloud Quest Training Badges (Serverless Developer, Solutions Architect, Generative AI Practitioner, Cloud Practitioner).',
+    note: 'Includes 4 active AWS certification badges plus 4 AWS Cloud Quest Training Badges.',
   },
   {
     id: 'aakruti-2026',
@@ -198,7 +198,7 @@ export const CAROUSEL_CREDENTIALS: Credential[] = [
     pdfUrl: '/certificates/recognitions/RONALD%20REX%20-%20AAKRUTI%202026.png',
     previewImageUrl: '/images/certificates/aakruti-2026.webp',
     previewImageAvailable: true,
-    note: 'Participated in the Dassault Systèmes SOLIDWORKS Worldwide Product Design Contest.',
+    note: 'Participated in the Dassault Systèmes SOLIDWORKS Product Design Contest.',
   },
   {
     id: 'pearson-mepro-10',
@@ -213,7 +213,7 @@ export const CAROUSEL_CREDENTIALS: Credential[] = [
     pdfUrl: '/certificates/additional-credentials/Pearson%20MePro%20Level%2010%20Expert.png',
     previewImageUrl: '/images/certificates/pearson-mepro-10.webp',
     previewImageAvailable: true,
-    note: 'English proficiency certification issued by Pearson MePro and verified on Credly.',
+    note: 'English proficiency certification verified on Credly.',
   },
   {
     id: 'c-programming-hands-on',
@@ -227,7 +227,7 @@ export const CAROUSEL_CREDENTIALS: Credential[] = [
     pdfUrl: '/certificates/additional-credentials/C%20Programming%20Course%20(Hands-On).png',
     previewImageUrl: '/images/certificates/c-programming-hands-on.webp',
     previewImageAvailable: true,
-    note: 'Completed hands-on C programming track verified via SkillRack certificate portal.',
+    note: 'Hands-on C programming certification verified on SkillRack.',
   },
 ];
 
