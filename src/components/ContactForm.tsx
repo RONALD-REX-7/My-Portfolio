@@ -64,11 +64,19 @@ export function ContactForm({ turnstileSiteKey = '' }: ContactFormProps) {
       return;
     }
 
+    const handleLoadError = () => {
+      setStatus('error');
+      setFeedback(
+        'Cloudflare verification could not load. Please disable strict script blockers for this page or reach out via LinkedIn.',
+      );
+    };
+
     const existingScript = document.querySelector<HTMLScriptElement>(
       'script[src^="https://challenges.cloudflare.com/turnstile/v0/api.js"]',
     );
     if (existingScript) {
       existingScript.addEventListener('load', mountWidget, { once: true });
+      existingScript.addEventListener('error', handleLoadError, { once: true });
       return;
     }
 
@@ -77,6 +85,7 @@ export function ContactForm({ turnstileSiteKey = '' }: ContactFormProps) {
     script.async = true;
     script.defer = true;
     script.addEventListener('load', mountWidget, { once: true });
+    script.addEventListener('error', handleLoadError, { once: true });
     document.head.appendChild(script);
   }, [turnstileSiteKey]);
 

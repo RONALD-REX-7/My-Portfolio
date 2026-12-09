@@ -111,6 +111,10 @@ export function SignatureSculpture3D() {
     }, LONG_PRESS_MS);
   };
 
+  const handlePointerEnter = () => {
+    engineRef.current?.setHovered(true);
+  };
+
   const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
     const container = containerRef.current;
     if (container && engineRef.current) {
@@ -118,7 +122,9 @@ export function SignatureSculpture3D() {
       if (rect.width > 0 && rect.height > 0) {
         const nx = (e.clientX - rect.left) / rect.width - 0.5;
         const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        engineRef.current.setHovered(true);
         engineRef.current.setPointer(nx, ny);
+        engineRef.current.setHoverSpin(nx);
       }
     }
 
@@ -150,6 +156,7 @@ export function SignatureSculpture3D() {
       engineRef.current?.releaseHoldExplosion();
     }
     pressOriginRef.current = null;
+    engineRef.current?.setHovered(false);
     engineRef.current?.setPointer(0, 0);
   };
 
@@ -183,14 +190,15 @@ export function SignatureSculpture3D() {
       id="hero-signature-sculpture"
       role="img"
       tabIndex={0}
-      aria-label="Interactive 3D Vortexa Prism signature sculpture. Click or press Enter to spin; press and hold to disperse and reassemble."
+      aria-label="Interactive 3D Vortexa Prism signature sculpture. Hover to illuminate and steer spin, click or press Enter to spin, press and hold to disperse and reassemble."
+      onPointerEnter={handlePointerEnter}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerEnd}
       onPointerCancel={handlePointerLeave}
       onPointerLeave={handlePointerLeave}
       onKeyDown={handleKeyDown}
-      className="relative flex aspect-[5/4] w-full max-w-[440px] cursor-pointer touch-pan-y select-none items-center justify-center overflow-visible focus-visible:outline-[var(--focus-ring-width)] focus-visible:outline-offset-[var(--focus-ring-offset)] focus-visible:outline-[var(--focus-ring-color)]"
+      className="relative flex aspect-[5/4] w-full max-w-[440px] touch-pan-y select-none items-center justify-center overflow-visible focus-visible:outline-[var(--focus-ring-width)] focus-visible:outline-offset-[var(--focus-ring-offset)] focus-visible:outline-[var(--focus-ring-color)]"
     >
       {!ready && (
         <span

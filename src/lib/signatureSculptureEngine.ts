@@ -63,6 +63,7 @@ function resolveViewportTier(width: number): SculptureViewportTier {
 export class SignatureSculptureEngine {
   private readonly canvas: HTMLCanvasElement;
   private readonly onReady?: () => void;
+  private readonly onError?: (error: unknown) => void;
   private renderer: THREE.WebGLRenderer | null = null;
   private scene: THREE.Scene | null = null;
   private camera: THREE.PerspectiveCamera | null = null;
@@ -103,6 +104,12 @@ export class SignatureSculptureEngine {
   private currentPointerY = 0;
   private spinVelocity = 0;
   private accumulatedSpin = 0;
+  private isHovered = false;
+  private hoverGlow = 0;
+  private targetHoverSpin = 0;
+  private currentHoverSpin = 0;
+  private contextLostHandler: ((event: Event) => void) | null = null;
+  private contextRestoredHandler: (() => void) | null = null;
 
   // Explosion / reassembly state machine: 0 = intact, 1 = peak dispersion
   private explosionPhase: 'idle' | 'exploding' | 'holding' | 'reassembling' = 'idle';
@@ -113,6 +120,7 @@ export class SignatureSculptureEngine {
     this.canvas = options.canvas;
     this.theme = options.theme ?? 'light';
     this.onReady = options.onReady;
+    this.onError = options.onError;
 
     try {
       this.init();
@@ -340,6 +348,18 @@ export class SignatureSculptureEngine {
     this.disposables.push(pGeo, pMat);
 
     this.applyThemePalette(this.theme);
+
+    this.contextLostHandler = (event: Event) => {
+      event.preventDefault();
+      this.setPaused(true);
+      this.onError?.(new Error('WebGL context lost'));
+    };
+    this.contextRestoredHandler = () => {
+      this.setPaused(false);
+    };
+    this.canvas.addEventListener('webglcontextlost', this.contextLostHandler);
+    this.canvas.addEventListener('webglcontextrestored', this.contextRestoredHandler);
+
     this.startLoop();
     this.onReady?.();
   }
@@ -382,6 +402,19 @@ export class SignatureSculptureEngine {
   public setPointer(nx: number, ny: number): void {
     this.targetPointerX = Math.max(-0.5, Math.min(0.5, nx));
     this.targetPointerY = Math.max(-0.5, Math.min(0.5, ny));
+  }
+
+  public setHovered(hovered: boolean): void {
+    this.isHovered = hovered;
+    if (!hovered) {
+      this.targetHoverSpin = 0;
+    }
+  }
+
+  public setHoverSpin(nx: number): void {
+    const clamped = Math.max(-0.5, Math.min(0.5, nx));
+    // Steers spin speed & direction cleanly as cursor glides across the sculpture
+    this.targetHoverSpin = clamped * 4.4;
   }
 
   public triggerSpin(): void {
@@ -494,9 +527,30 @@ export class SignatureSculptureEngine {
         ? 2 * this.explosionAmount * this.explosionAmount
         : 1 - Math.pow(-2 * this.explosionAmount + 2, 2) / 2;
 
-    // 2. Smooth pointer parallax & tilt
-    this.currentPointerX += (this.targetPointerX - this.currentPointerX) * Math.min(1, dt * 8.5);
-    this.currentPointerY += (this.targetPointerY - this.currentPointerY) * Math.min(1, dt * 8.5);
+    // 2. Smooth pointer parallax, hover ring luminosity, and pointer-driven spin control
+    const lerpRate = Math.min(1, dt * 8.5);
+    this.currentPointerX += (this.targetPointerX - this.currentPointerX) * lerpRate;
+    this.currentPointerY += (this.targetPointerY - this.currentPointerY) * lerpRate;
+    this.hoverGlow += ((this.isHovered ? 1 : 0) - this.hoverGlow) * Math.min(1, dt * 6.5);
+    this.currentHoverSpin += (this.targetHoverSpin - this.currentHoverSpin) * Math.min(1, dt * 5.5);
+
+    if (Math.abs(this.currentHoverSpin) > 0.01) {
+      this.accumulatedSpin += this.currentHoverSpin * dt;
+    }
+
+    // Apply luminous ring glow when cursor is placed on the 3D element
+    const isDark = this.theme === 'dark';
+    if (this.prismMat) {
+      this.prismMat.emissiveIntensity = (isDark ? 0.36 : 0.24) + this.hoverGlow * 0.72;
+      this.prismMat.opacity = Math.min(0.96, 0.74 + this.hoverGlow * 0.18);
+    }
+    if (this.roseMat) {
+      this.roseMat.emissiveIntensity = (isDark ? 0.32 : 0.22) + this.hoverGlow * 0.68;
+      this.roseMat.opacity = Math.min(0.96, 0.76 + this.hoverGlow * 0.16);
+    }
+    if (this.coreMat) {
+      this.coreMat.emissiveIntensity = (isDark ? 0.48 : 0.34) + this.hoverGlow * 0.56;
+    }
 
     // 3. Click-to-spin velocity decay
     if (this.spinVelocity > 0.01) {
@@ -546,6 +600,7 @@ export class SignatureSculptureEngine {
     }
     if (this.fresnelUniforms) {
       this.fresnelUniforms.uTime.value = elapsed;
+      this.fresnelUniforms.uIntensity.value = (isDark ? 0.88 : 0.68) + this.hoverGlow * 0.55;
     }
 
     // 7. Dynamic orbital point light
@@ -555,7 +610,7 @@ export class SignatureSculptureEngine {
         1.1 + Math.sin(elapsed * 1.2) * 0.8,
         Math.sin(elapsed * 0.9) * 2.2,
       );
-      this.orbitLight.intensity = 2.8 + expEase * 3.5;
+      this.orbitLight.intensity = 2.8 + this.hoverGlow * 2.4 + expEase * 3.5;
     }
 
     // Smooth camera pullback during peak explosion so outer rings never clip canvas edges
@@ -596,6 +651,14 @@ export class SignatureSculptureEngine {
   public dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
+    if (this.contextLostHandler) {
+      this.canvas.removeEventListener('webglcontextlost', this.contextLostHandler);
+      this.contextLostHandler = null;
+    }
+    if (this.contextRestoredHandler) {
+      this.canvas.removeEventListener('webglcontextrestored', this.contextRestoredHandler);
+      this.contextRestoredHandler = null;
+    }
     if (this.rafId) {
       cancelAnimationFrame(this.rafId);
       this.rafId = 0;

@@ -49,7 +49,14 @@ const personSchema = {
   '@type': 'Person',
   '@id': `${productionOrigin}/#person`,
   name: SITE_META.displayName,
-  alternateName: ['Ronald Rex', 'RONALD REX', 'Ronald Rex C H'],
+  alternateName: [
+    'Ronald Rex',
+    'RONALD REX',
+    'Ronald Rex C H',
+    'RONALD REX C H',
+    'Ronald Rex Portfolio',
+    'Ronald Rex C H Portfolio',
+  ],
   url: `${productionOrigin}/`,
   image: ogImageUrl,
   jobTitle: 'Electronics and Communication Engineering Undergraduate',
@@ -94,6 +101,7 @@ const websiteSchema = {
   '@type': 'WebSite',
   '@id': `${productionOrigin}/#website`,
   name: `${SITE_META.displayName} - Engineering Portfolio`,
+  alternateName: ['Ronald Rex Portfolio', 'Ronald Rex C H Portfolio', 'RONALD REX Portfolio'],
   url: `${productionOrigin}/`,
   publisher: { '@id': `${productionOrigin}/#person` },
 };
@@ -170,6 +178,9 @@ function isNavActive(sectionId: string): boolean {
     )}
     {gscVerification && <meta name="google-site-verification" content={gscVerification} />}
     <meta name="theme-color" content="#F4E3F7" />
+    <meta name="application-name" content="Ronald Rex C H Portfolio" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
     <link rel="icon" type="image/png" href="/custom/portfolio-favicon.png" />
