@@ -1,0 +1,32 @@
+# RONALD REX C H - Engineering Portfolio
+
+> Electronics and Communication Engineering (B.E. ECE) undergraduate at S.A. Engineering College (Autonomous), Chennai, India (Expected Graduation: May 2028). Aspiring engineer focused on Embedded Systems, Cloud Computing, Internet of Things (IoT), and Edge AI / TinyML.
+
+## Canonical URL & Identity
+- Portfolio: https://ronaldrex-portfolio.pages.dev/
+- GitHub: https://github.com/RONALD-REX-7
+- LinkedIn: https://www.linkedin.com/in/ron-rex
+- AWS Builder Center: https://builder.aws.com/community/ronaldrex
+- Credly: https://www.credly.com/users/ronaldrex
+- Location: Chennai, Tamil Nadu, India
+
+## Verified Cloud & Academic Credentials
+- AWS Certified Solutions Architect - Associate (Valid Aug 2026 - Aug 2029)
+- AWS Certified Developer - Associate (Valid Aug 2026 - Aug 2029)
+- AWS Certified Cloud Practitioner - Foundation (Valid Aug 2026 - Aug 2029)
+- AWS Certified AI Practitioner - Foundation (Valid Aug 2026 - Aug 2029)
+- NPTEL Cloud Computing (IIT Kharagpur, Elite + Silver, Oct 2026)
+- NPTEL Introduction to Machine Learning (IIT Madras, Oct 2026)
+- TANCAM Engineering Internship (25 May 2026 - 25 June 2026, S.A. Engineering College Spoke Centre)
+
+## Project Case Studies (With Explicit Maturity Stages)
+- [LumaGuard](https://ronaldrex-portfolio.pages.dev/projects/lumaguard/): Stage 4 Hardware Bench Tested. ATmega328P non-blocking millis() safety node with HC-SR04 ultrasonic, IR flame sensor, SSD1306 I2C OLED, and EEPROM persistence.
+- [EmbeddedLab OS](https://ronaldrex-portfolio.pages.dev/projects/embeddedlab-os/): Stage 3 Software Tested (169+ Vitest tests). Deterministic browser-based MCU register, Timer1 PWM, SAR ADC, and UART/I2C/SPI lab simulator built with Next.js 16 and TypeScript.
+- [MINE GUARD (SIH26025)](https://ronaldrex-portfolio.pages.dev/projects/sih26025/): Stage 2-3 Implemented & Software Tested (SIH 2026 Internal Selection). ESP32-S3 FreeRTOS + SX1262 LoRa telemetry pipeline with Next.js Zod ingestion, Supabase PostgreSQL RLS, and EWMA/MAD Z-score anomaly scoring.
+- [QUARTZSENTRY](https://ronaldrex-portfolio.pages.dev/projects/quartzsentry/): Stage 3 Software Tested (BIS World Standards Day 2026 Runner-Up). Multimodal Li-ion thermal runaway monitoring simulation combining thermal, impedance, acoustic RMS, and off-gas precursors.
+
+## Documents & Verification
+- Resume (1-Page): https://ronaldrex-portfolio.pages.dev/documents/RONALD%20REX%20RESUME.pdf
+- Curriculum Vitae (3-Page): https://ronaldrex-portfolio.pages.dev/documents/RONALD%20REX%20CV.pdf
+- Sitemap: https://ronaldrex-portfolio.pages.dev/sitemap.xml
+

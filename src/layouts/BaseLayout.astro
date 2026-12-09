@@ -22,7 +22,7 @@ const {
   noindex = false,
   ogType = 'website',
   ogImage = '/og-preview.png',
-  ogImageAlt = `${SITE_META.displayName} - ECE Undergraduate Portfolio in Embedded Systems, IoT, Cloud Computing, Cybersecurity and Edge AI`,
+  ogImageAlt = `${SITE_META.displayName} - ECE Undergraduate Portfolio in Embedded Systems, IoT, Cloud Computing and Edge AI`,
   extraJsonLd = [],
 } = Astro.props;
 
@@ -39,6 +39,7 @@ const ogImageUrl = ogImage.startsWith('http')
   ? ogImage
   : new URL(ogImage, Astro.site ?? productionOrigin).toString();
 const cfAnalyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN ?? '';
+const ga4MeasurementId = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID ?? '';
 const gscVerification = import.meta.env.PUBLIC_GSC_VERIFICATION ?? '';
 const isHomepage = normalizedPath === '/';
 const awsBuilderProfile = PUBLIC_PROFILES.find((p) => p.label === 'AWS Builder Center' && p.url);
@@ -53,7 +54,7 @@ const personSchema = {
   image: ogImageUrl,
   jobTitle: 'Electronics and Communication Engineering Undergraduate',
   description:
-    'Electronics and Communication Engineering undergraduate (expected May 2028) interested in Embedded Systems, IoT, Cloud Computing, Cybersecurity, and Edge AI / TinyML.',
+    'Electronics and Communication Engineering undergraduate (expected May 2028) pursuing Embedded Systems, IoT, Cloud Computing, and Edge AI / TinyML.',
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Chennai',
@@ -69,7 +70,6 @@ const personSchema = {
     'Internet of Things (IoT)',
     'Cloud Computing',
     'Amazon Web Services (AWS)',
-    'Cybersecurity',
     'Edge AI',
     'TinyML',
     'ESP32-S3',
@@ -98,10 +98,22 @@ const websiteSchema = {
   publisher: { '@id': `${productionOrigin}/#person` },
 };
 
+const webPageSchema = {
+  '@type': 'WebPage',
+  '@id': `${canonicalUrl}#webpage`,
+  url: canonicalUrl,
+  name: title,
+  description,
+  inLanguage: 'en-US',
+  isPartOf: { '@id': `${productionOrigin}/#website` },
+  about: { '@id': `${productionOrigin}/#person` },
+};
+
 const baseGraph: Record<string, unknown>[] = isHomepage
   ? [
       websiteSchema,
       personSchema,
+      webPageSchema,
       {
         '@type': 'ProfilePage',
         '@id': `${productionOrigin}/#profilepage`,
@@ -112,7 +124,7 @@ const baseGraph: Record<string, unknown>[] = isHomepage
       },
       ...extraJsonLd,
     ]
-  : [websiteSchema, personSchema, ...extraJsonLd];
+  : [websiteSchema, personSchema, webPageSchema, ...extraJsonLd];
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -491,13 +503,68 @@ function isNavActive(sectionId: string): boolean {
       import { initCustomCursor } from '../lib/customCursor';
       import { initScrollReveals } from '../lib/revealObserver';
       import { initButtonMotion } from '../lib/buttonMotion';
+      import { trackEvent } from '../lib/analytics';
 
       initScrollReveals();
       initButtonMotion();
       if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
         initCustomCursor();
       }
+
+      document.addEventListener('click', (event) => {
+        const target = event.target instanceof Element ? event.target : null;
+        if (!target) return;
+
+        const pdfTrigger = target.closest('[data-view-pdf]');
+        if (pdfTrigger) {
+          const docType = pdfTrigger.getAttribute('data-doc-type') ?? 'certificate';
+          const title = pdfTrigger.getAttribute('data-pdf-title') ?? 'unknown';
+          trackEvent(docType === 'resume' || docType === 'cv' ? 'resume_view' : 'certificate_inspect', {
+            item_title: title,
+            doc_type: docType,
+          });
+          return;
+        }
+
+        const downloadLink = target.closest('a[download]');
+        if (downloadLink) {
+          const file = downloadLink.getAttribute('download') ?? 'document';
+          trackEvent(file.toLowerCase().includes('cv') ? 'cv_download' : 'resume_download', {
+            file_name: file,
+          });
+          return;
+        }
+
+        const projectLink = target.closest('a[href^="/projects/"]');
+        if (projectLink) {
+          trackEvent('project_open', {
+            project_path: projectLink.getAttribute('href') ?? '',
+          });
+        }
+      });
     </script>
+
+    {ga4MeasurementId && (
+      <>
+        <script
+          async
+          src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4MeasurementId)}`}
+        />
+        <script is:inline define:vars={{ ga4MeasurementId }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            // eslint-disable-next-line prefer-rest-params
+            window.dataLayer.push(arguments);
+          }
+          window.gtag = gtag;
+          gtag('js', new Date());
+          gtag('config', ga4MeasurementId, {
+            anonymize_ip: true,
+            allow_google_signals: false,
+          });
+        </script>
+      </>
+    )}
 
     {cfAnalyticsToken && (
       <script

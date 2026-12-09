@@ -29,12 +29,7 @@ export function initCustomCursor(): () => void {
   overlay.style.cssText =
     'position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;opacity:0;';
 
-  // Fluid organic liquid reveal lens following the pointer smoothly without blocking selection/clicks
-  const liquidLens = document.createElement('div');
-  liquidLens.id = 'rr-liquid-lens';
-  liquidLens.style.cssText =
-    'position:fixed;top:0;left:0;width:190px;height:190px;border-radius:44% 56% 52% 48% / 48% 44% 56% 52%;pointer-events:none;opacity:0;will-change:transform,opacity;background:radial-gradient(circle at 38% 38%, rgba(56,189,248,0.16) 0%, rgba(214,180,74,0.12) 44%, rgba(23,70,181,0.06) 72%, transparent 100%);filter:blur(6px);';
-  overlay.appendChild(liquidLens);
+  // Fluid organic liquid reveal lens removed per user preference (zero luminous circle around cursor)
 
   // Glacial sapphire/frost-cyan crystal trail pool (14 pooled nodes, zero allocation churn)
   const isDarkTheme = () => root.dataset.theme === 'dark';
@@ -115,9 +110,6 @@ export function initCustomCursor(): () => void {
 
   let mouseX = -100;
   let mouseY = -100;
-  let lensX = -100;
-  let lensY = -100;
-  let lensMorphPhase = 0;
   let active = false;
   let hovering = false;
   let pressed = false;
@@ -183,15 +175,6 @@ export function initCustomCursor(): () => void {
     rafId = 0;
     speedEnergy = Math.min(1, speedEnergy * 0.82);
 
-    // Smooth liquid lens glide (follows immediately without pulling the arrow itself)
-    lensX += (mouseX - lensX) * 0.28;
-    lensY += (mouseY - lensY) * 0.28;
-    lensMorphPhase += 0.08 + speedEnergy * 0.14;
-    const lensScale = 0.86 + speedEnergy * 0.26 + (hovering ? 0.12 : 0);
-    const lensOpacity = active ? Math.min(0.92, 0.34 + speedEnergy * 0.52 + (hovering ? 0.18 : 0)) : 0;
-    liquidLens.style.opacity = lensOpacity.toFixed(3);
-    liquidLens.style.transform = `translate3d(${(lensX - 95).toFixed(1)}px, ${(lensY - 95).toFixed(1)}px, 0) scale(${lensScale.toFixed(2)}) rotate(${(lensMorphPhase * 12).toFixed(1)}deg)`;
-
     // Update cached liquid reveal surfaces cleanly inside RAF
     updateLiquidSurfaces();
 
@@ -244,7 +227,7 @@ export function initCustomCursor(): () => void {
       frostRing.style.opacity = '0';
     }
 
-    const stillMoving = speedEnergy > 0.04 || crystalAlive || Math.abs(mouseX - lensX) > 0.8;
+    const stillMoving = speedEnergy > 0.04 || crystalAlive;
     if (stillMoving) {
       idleFrames = 0;
       ensureLoop();
@@ -272,8 +255,6 @@ export function initCustomCursor(): () => void {
     syncArrowImmediate();
 
     if (!active) {
-      lensX = mouseX;
-      lensY = mouseY;
       for (const node of trailNodes) {
         node.x = mouseX;
         node.y = mouseY;

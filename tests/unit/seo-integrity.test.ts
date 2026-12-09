@@ -33,4 +33,11 @@ describe('Technical SEO & Sitemap Integrity', () => {
     expect(robots).toContain('Disallow: /api/');
     expect(robots).toContain('Sitemap: https://ronaldrex-portfolio.pages.dev/sitemap.xml');
   });
+
+  it('serves a factual public/llms.txt without excluded specializations', () => {
+    const llms = readFileSync(resolve(process.cwd(), 'public/llms.txt'), 'utf-8');
+    expect(llms).toContain('RONALD REX C H');
+    expect(llms).toContain('https://ronaldrex-portfolio.pages.dev/');
+    expect(llms).not.toMatch(/cybersecurity|pcb design|robotics/i);
+  });
 });

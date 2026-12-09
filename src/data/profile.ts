@@ -91,18 +91,18 @@ export const TECHNICAL_PROGRAMS = [
   {
     title: 'Smart India Hackathon (SIH) 2026 Internal Selection',
     detail:
-      'Qualified through S.A. Engineering College internal selection for Ministry of Coal problem statement SIH26025 (MINE GUARD).',
+      'Qualified in S.A. Engineering College internal selection for Ministry of Coal SIH26025 (MINE GUARD).',
     date: 'September 2026',
   },
   {
     title: 'NIELIT Calicut - VLSI for Beginners (C2S SMART Lab Project)',
-    detail: 'Completed introductory structured VLSI & digital design training track.',
+    detail: 'Completed introductory VLSI & digital design training.',
     date: '2026',
   },
   {
     title: 'Google Cloud Gen AI Academy (APAC Edition) & Hackathons',
     detail:
-      'Completed Gen AI Academy coursework and participated in Bharatiya Antariksh Hackathon 2026, Adobe University Hackathon 2026, TechCircuit, Rush Hour (SIST), and Aakruti Innovation Competition 2026.',
+      'Completed Gen AI Academy coursework and competed in Bharatiya Antariksh, Adobe University, TechCircuit, Rush Hour, and Aakruti 2026.',
     date: '2026',
   },
 ] as const;
@@ -116,13 +116,13 @@ export const INTERNSHIP = {
   softwareExposure: ['SOLIDWORKS'],
   teamContext: '4-member team (Team METRYPHOR)',
   teamProject:
-    'ECHO VISION - AI assistive smart glasses concept combining multi-directional ToF sensors, smartphone AI camera assistance, bone conduction audio, and haptic alerts',
+    'ECHO VISION - Assistive smart glasses concept with ToF sensors, AI camera, bone conduction audio, and haptic alerts',
   verifiedContributions: [
-    'Applied SOLIDWORKS mechanical modeling, design tolerances, and iterative product prototyping workflows during the 1-month internship',
-    'Collaborated in Team METRYPHOR on system concept engineering, enclosure geometry planning, and technical documentation',
-    'Presented ECHO VISION at the TANCAM June 2026 Student Project Exhibition alongside team coordination duties',
+    'Applied SOLIDWORKS modeling, tolerances, and iterative prototyping during the 1-month internship',
+    'Collaborated in Team METRYPHOR on enclosure geometry planning and technical documentation',
+    'Presented ECHO VISION at the TANCAM June 2026 Student Project Exhibition',
   ],
-  evidenceNote: 'Verified internship completion and exhibition participation (non-downloadable proof reserved for Credentials).',
+  evidenceNote: 'Verified internship completion and exhibition proof in Credentials.',
 } as const;
 
 export interface ProjectReference {
@@ -149,7 +149,7 @@ export const TECHNICAL_CAPABILITIES: CapabilityGroup[] = [
     id: 'embedded-systems',
     domain: 'Embedded Systems',
     summary:
-      'Firmware design, register-level peripheral interfacing, and deterministic state machines validated on lab breadboards.',
+      'Register-level firmware, peripheral interfacing, and deterministic state machines validated on lab breadboards.',
     currentCapabilities: [
       'C & Embedded C / C++',
       'ATmega328P (Arduino Nano / Uno)',
@@ -179,7 +179,7 @@ export const TECHNICAL_CAPABILITIES: CapabilityGroup[] = [
       'C - Programming Course (Hands-On) - July 2026',
     ],
     foundationalPractice: [
-      'Breadboard prototyping on ESP32-S3 (N16R8), Arduino Uno R3, and Arduino Nano V3.0 (rails, pull-ups, servos, relays, 16x2 LCD)',
+      'Breadboard prototyping on ESP32-S3 (N16R8), Arduino Uno R3, and Nano V3.0 (rails, pull-ups, relays, 16x2 LCD)',
     ],
     exploring: ['FreeRTOS multi-task determinism', 'Watchdog (WDT) & brownout recovery patterns'],
   },
@@ -188,7 +188,7 @@ export const TECHNICAL_CAPABILITIES: CapabilityGroup[] = [
     id: 'cloud-and-iot',
     domain: 'Cloud Computing & IoT',
     summary:
-      'AWS cloud services paired with sub-GHz telemetry pipelines and schema-validated TypeScript interfaces.',
+      'AWS cloud services paired with sub-GHz telemetry pipelines and schema-validated TypeScript APIs.',
     currentCapabilities: [
       'Amazon Web Services (AWS)',
       'TypeScript, React, Next.js & Astro',
@@ -218,7 +218,7 @@ export const TECHNICAL_CAPABILITIES: CapabilityGroup[] = [
       'B.E. ECE Coursework: IoT-Based System Design & IoT Processors',
     ],
     foundationalPractice: [
-      'Schema-validated ingestion contracts, serverless/Workers deployment awareness, and static-first Astro architecture',
+      'Schema-validated ingestion contracts, serverless APIs, and static-first Astro architecture',
     ],
     exploring: ['Physical LoRa (SX1262 / IN865) field RF links', 'Cloudflare Workers telemetry APIs'],
   },
@@ -227,7 +227,7 @@ export const TECHNICAL_CAPABILITIES: CapabilityGroup[] = [
     id: 'edge-ai-tinyml',
     domain: 'Edge AI & TinyML',
     summary:
-      'Digital signal processing, lightweight statistical anomaly detection, and static thresholds exported for microcontrollers.',
+      'Digital signal processing, lightweight anomaly detection, and static thresholds exported for microcontrollers.',
     currentCapabilities: [
       'Python & MATLAB Signal Processing',
       'AI/ML Fundamentals',
@@ -251,7 +251,7 @@ export const TECHNICAL_CAPABILITIES: CapabilityGroup[] = [
       'B.E. ECE Coursework: Digital Signal Processing, Signals & Systems, Prompt Engineering',
     ],
     foundationalPractice: [
-      'Threshold filtering, time-series smoothing (EMA/EWMA), and offline synthetic benchmarking before target deployment',
+      'Threshold filtering, EMA/EWMA smoothing, and offline synthetic benchmarking before hardware deployment',
     ],
     exploring: ['Quantized TinyML inference on ESP32-S3', 'Multi-sensor temporal correlation'],
   },
@@ -261,9 +261,9 @@ export const ABOUT_NARRATIVE = {
   eyebrow: 'Engineering Profile',
   headline: 'Engineering connected systems from silicon registers to the cloud.',
   paragraphs: [
-    'As an Electronics and Communication Engineering undergraduate at S.A. Engineering College, Chennai (expected graduation May 2028), I build integrated pipelines spanning Embedded Systems, Cloud/IoT, and Edge AI.',
-    'My workflow connects low-level microcontroller timing and clean sensor acquisition with validated telemetry APIs, cloud architecture, and lightweight anomaly models.',
-    'Every build explicitly separates bench-tested hardware, software simulation, and planned integration so outcomes remain strictly factual.',
+    'As an Electronics and Communication Engineering undergraduate at S.A. Engineering College, Chennai (expected May 2028), I build integrated pipelines across Embedded Systems, Cloud/IoT, and Edge AI.',
+    'My work connects low-level microcontroller timing and sensor acquisition with validated telemetry APIs, cloud architecture, and lightweight anomaly models.',
+    'Every project separates bench-tested hardware, software simulation, and planned integration so outcomes remain strictly factual.',
   ],
   languages: [
     'English (Professional)',
@@ -305,7 +305,7 @@ export const RESUME_DOCUMENT: ProfessionalDocument = {
   sizeLabel: '1 page · 108 KB',
   sha256: '8A50C45655421352B3604C5A7F7E0FCB142209A8E9245D997ADDBD06556524B8',
   description:
-    'One-page engineering summary covering Embedded Systems, AWS certifications, key builds, TANCAM internship, and B.E. ECE coursework.',
+    'One-page summary covering Embedded Systems, AWS certifications, key builds, TANCAM internship, and ECE coursework.',
   ctaLabel: 'Download Resume',
 };
 
@@ -322,7 +322,7 @@ export const CV_DOCUMENT: ProfessionalDocument = {
   sizeLabel: '3 pages · 186 KB',
   sha256: '0861080FCBE1512BB1588171E4C16322F54CB13AC04E937BB4EB09B9CF361132',
   description:
-    'Three-page academic and technical dossier detailing hardware bench experiments, software simulations, ECE coursework, awards, and recognitions.',
+    'Three-page academic dossier detailing hardware bench tests, software simulations, coursework, awards, and recognitions.',
   ctaLabel: 'Download CV',
 };
 
