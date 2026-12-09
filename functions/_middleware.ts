@@ -19,7 +19,7 @@ const BLOCKED_PROBE_SEGMENTS = [
 ];
 
 const BLOCKED_AUTOMATION_UA =
-  /\b(httrack|webcopier|sitesucker|offline\s*explorer|teleport|nikto|sqlmap|masscan|zgrab|acunetix|nessus)\b/i;
+  /\b(httrack|winhttrack|webcopier|sitesucker|offline\s*explorer|teleport|cyotek|webzip|blackwidow|pavuk|wget|nikto|sqlmap|masscan|zgrab|acunetix|nessus|nuclei|gobuster|ffuf|dirbuster|wfuzz)\b/i;
 
 /**
  * Native Cloudflare Pages edge middleware providing exploit-probe rejection

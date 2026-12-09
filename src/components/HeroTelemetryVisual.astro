@@ -2,8 +2,7 @@
 /**
  * Hero Signature 3D Sculpture Stage:
  * - Renders the interactive Vortexa Prism 3D signature object directly in negative space
- * - Zero frames, borders, pedestals, drop shadows, or text overlays
- * - Integrates with portfolio-wide liquid cursor reveal ([data-liquid-reveal])
+ * - Zero frames, borders, pedestals, drop shadows, or hover circle overlays
  */
 import { SignatureSculpture3D } from './SignatureSculpture3D';
 ---
@@ -11,7 +10,6 @@ import { SignatureSculpture3D } from './SignatureSculpture3D';
 <figure id="hero-telemetry-stage" class="relative overflow-visible">
   <div
     id="telemetry-viewport"
-    data-liquid-reveal
     class="relative mx-auto flex aspect-[5/4] w-full max-w-[440px] items-center justify-center overflow-visible bg-transparent"
   >
     <SignatureSculpture3D client:idle />

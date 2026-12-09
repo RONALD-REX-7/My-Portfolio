@@ -17,7 +17,7 @@ const BLOCKED_PROBE_SEGMENTS = [
 ];
 
 const BLOCKED_AUTOMATION_UA =
-  /\b(httrack|webcopier|sitesucker|offline\s*explorer|teleport|nikto|sqlmap|masscan|zgrab|acunetix|nessus)\b/i;
+  /\b(httrack|winhttrack|webcopier|sitesucker|offline\s*explorer|teleport|cyotek|webzip|blackwidow|pavuk|wget|nikto|sqlmap|masscan|zgrab|acunetix|nessus|nuclei|gobuster|ffuf|dirbuster|wfuzz)\b/i;
 
 const SECURITY_HEADERS: Record<string, string> = {
   'X-Frame-Options': 'SAMEORIGIN',
@@ -25,6 +25,7 @@ const SECURITY_HEADERS: Record<string, string> = {
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'Cross-Origin-Opener-Policy': 'same-origin',
   'Cross-Origin-Resource-Policy': 'same-origin',
+  'X-DNS-Prefetch-Control': 'off',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
 };
 

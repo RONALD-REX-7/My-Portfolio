@@ -1,6 +1,6 @@
 # RONALD REX C H - Engineering Portfolio
 
-> Electronics and Communication Engineering (B.E. ECE) undergraduate at S.A. Engineering College (Autonomous), Chennai, India (Expected Graduation: May 2028). Aspiring engineer focused on Embedded Systems, Cloud Computing, Internet of Things (IoT), and Edge AI / TinyML.
+> Official portfolio of Ronald Rex C H (also searched as Ronald Rex, RONALD REX, Ronald Rex Portfolio, and Ronald Rex C H Portfolio) - Electronics and Communication Engineering (B.E. ECE) undergraduate at S.A. Engineering College (Autonomous), Chennai, India (Expected Graduation: May 2028). Aspiring engineer focused on Embedded Systems, Cloud Computing, Internet of Things (IoT), and Edge AI / TinyML.
 
 ## Canonical URL & Identity
 - Portfolio: https://ronaldrex-portfolio.pages.dev/

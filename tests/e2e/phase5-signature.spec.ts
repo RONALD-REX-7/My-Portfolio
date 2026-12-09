@@ -42,6 +42,17 @@ test.describe('Phase 5 — Signature Intro, WebGL2 Telemetry Core, Cursor & Edit
     const canvas = stage.locator('#hero-sculpture-canvas');
     if ((await canvas.count()) > 0) {
       await expect(canvas).toBeVisible();
+      // Hovering #telemetry-viewport must NOT trigger a liquid-reveal circle frame or overlapping hand cursor
+      await expect(stage.locator('#telemetry-viewport')).not.toHaveAttribute('data-liquid-reveal', '');
+      const boxForHover = await sculpture.boundingBox();
+      if (boxForHover) {
+        await page.mouse.move(boxForHover.x + boxForHover.width / 2, boxForHover.y + boxForHover.height / 2);
+        const viewportInfo = page.viewportSize();
+        if (viewportInfo && viewportInfo.width >= 1024) {
+          const cursorStyle = await sculpture.evaluate((el) => getComputedStyle(el).cursor);
+          expect(cursorStyle).toBe('none');
+        }
+      }
       // Click-to-spin and long-press hold should execute cleanly with zero console errors
       await sculpture.click();
       const cBox = await sculpture.boundingBox();
