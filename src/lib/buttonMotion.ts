@@ -2,8 +2,9 @@ import { animate } from 'motion';
 
 /**
  * Universal Button & CTA Micro-Interaction Controller
- * Combines motiondivision/motion spring physics with imskyleen/animate-ui
- * cursor-origin ripple, magnetic hover lift, and tactile press compression.
+ * - RAF-coalesced direction-aware spotlight (--bx, --by) without spring queuing overhead
+ * - Differentiated magnetic pull, tactile press compression, spring release & click ripple
+ * - Zero interference with disabled states, 3D carousel slides, or reduced-motion users
  */
 export function initButtonMotion(): () => void {
   if (typeof window === 'undefined' || typeof document === 'undefined') {
@@ -23,7 +24,6 @@ export function initButtonMotion(): () => void {
     if (!(rawTarget instanceof Element)) return null;
     const el = rawTarget.closest<HTMLElement>(selector);
     if (!el) return null;
-    // Skip full-bleed certificate preview image wrappers and 3D carousel slides
     if (el.hasAttribute('data-view-pdf') && el.querySelector('img')) return null;
     if (el.closest('#rr-signature-intro')) return null;
     return el;
@@ -41,7 +41,7 @@ export function initButtonMotion(): () => void {
     const rect = el.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
 
-    const size = Math.max(rect.width, rect.height) * 1.8;
+    const size = Math.max(rect.width, rect.height) * 2.05;
     const x = clientX ? clientX - rect.left - size / 2 : rect.width / 2 - size / 2;
     const y = clientY ? clientY - rect.top - size / 2 : rect.height / 2 - size / 2;
 
@@ -56,35 +56,61 @@ export function initButtonMotion(): () => void {
 
     window.setTimeout(() => {
       ripple.remove();
-    }, 560);
+    }, 580);
   };
 
   let activeMagnetic: HTMLElement | null = null;
+  let activeRect: DOMRect | null = null;
+  let pendingX = 0;
+  let pendingY = 0;
+  let moveRaf = 0;
+
+  const flushPointerMove = () => {
+    moveRaf = 0;
+    if (!finePointer || !activeMagnetic || !activeRect) return;
+    const relX = pendingX - activeRect.left;
+    const relY = pendingY - activeRect.top;
+    const pctX = Math.max(0, Math.min(100, (relX / Math.max(1, activeRect.width)) * 100));
+    const pctY = Math.max(0, Math.min(100, (relY / Math.max(1, activeRect.height)) * 100));
+    activeMagnetic.style.setProperty('--bx', `${pctX.toFixed(1)}%`);
+    activeMagnetic.style.setProperty('--by', `${pctY.toFixed(1)}%`);
+
+    const normX = relX / Math.max(1, activeRect.width) - 0.5;
+    const normY = relY / Math.max(1, activeRect.height) - 0.5;
+    const pullStrength = activeMagnetic.getAttribute('data-btn-variant') === 'aurora' ? 7 : 5.5;
+    activeMagnetic.style.setProperty('--mag-x', `${(normX * pullStrength).toFixed(2)}px`);
+    activeMagnetic.style.setProperty('--mag-y', `${(normY * 4).toFixed(2)}px`);
+  };
 
   const onPointerOver = (e: PointerEvent) => {
     if (!finePointer) return;
     const el = resolveButtonTarget(e.target);
     if (!el || el === activeMagnetic) return;
     activeMagnetic = el;
+    activeRect = el.getBoundingClientRect();
+    pendingX = e.clientX;
+    pendingY = e.clientY;
+    flushPointerMove();
+
     const variant = el.getAttribute('data-btn-variant');
     if (variant === 'prism') {
-      animate(el, { y: -2.5, scale: 1.02 }, { type: 'spring', stiffness: 420, damping: 20 });
+      animate(el, { y: -3, scale: 1.035 }, { type: 'spring', stiffness: 430, damping: 20 });
     } else if (variant === 'aurora') {
-      animate(el, { y: -2, scale: 1.025 }, { type: 'spring', stiffness: 480, damping: 22 });
+      animate(el, { y: -3.5, scale: 1.04 }, { type: 'spring', stiffness: 460, damping: 20 });
     } else if (variant === 'slide-arrow') {
-      animate(el, { y: -1.5, scale: 1.01 }, { type: 'spring', stiffness: 440, damping: 24 });
+      animate(el, { y: -2, scale: 1.02 }, { type: 'spring', stiffness: 440, damping: 22 });
     } else {
-      animate(el, { y: -1.5, scale: 1.015 }, { type: 'spring', stiffness: 460, damping: 24 });
+      animate(el, { y: -2.5, scale: 1.025 }, { type: 'spring', stiffness: 440, damping: 22 });
     }
   };
 
   const onPointerMove = (e: PointerEvent) => {
     if (!finePointer || !activeMagnetic) return;
-    const rect = activeMagnetic.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    const dx = ((e.clientX - (rect.left + rect.width / 2)) / rect.width) * 5;
-    const dy = ((e.clientY - (rect.top + rect.height / 2)) / rect.height) * 3;
-    animate(activeMagnetic, { x: dx, y: dy - 1.5, scale: 1.015 }, { duration: 0.14 });
+    pendingX = e.clientX;
+    pendingY = e.clientY;
+    if (!moveRaf) {
+      moveRaf = requestAnimationFrame(flushPointerMove);
+    }
   };
 
   const onPointerOut = (e: PointerEvent) => {
@@ -93,21 +119,35 @@ export function initButtonMotion(): () => void {
     if (related && activeMagnetic.contains(related)) return;
     const target = activeMagnetic;
     activeMagnetic = null;
-    animate(target, { x: 0, y: 0, scale: 1 }, { type: 'spring', stiffness: 380, damping: 24 });
+    activeRect = null;
+    if (moveRaf) {
+      cancelAnimationFrame(moveRaf);
+      moveRaf = 0;
+    }
+    target.style.removeProperty('--mag-x');
+    target.style.removeProperty('--mag-y');
+    animate(target, { x: 0, y: 0, scale: 1 }, { type: 'spring', stiffness: 360, damping: 22 });
   };
 
   const onPointerDown = (e: PointerEvent) => {
     const el = resolveButtonTarget(e.target);
     if (!el) return;
     spawnRipple(el, e.clientX, e.clientY);
-    animate(el, { scale: 0.96 }, { duration: 0.08 });
+    animate(el, { scale: 0.94, y: 1 }, { duration: 0.08 });
   };
 
   const onPointerUp = (e: PointerEvent) => {
     const el = resolveButtonTarget(e.target) ?? activeMagnetic;
     if (!el) return;
-    const restScale = finePointer && el === activeMagnetic ? 1.015 : 1;
-    animate(el, { scale: restScale }, { type: 'spring', stiffness: 460, damping: 22 });
+    const restScale = finePointer && el === activeMagnetic ? 1.03 : 1;
+    const restY = finePointer && el === activeMagnetic ? -2.5 : 0;
+    animate(el, { scale: restScale, y: restY }, { type: 'spring', stiffness: 480, damping: 20 });
+  };
+
+  const onWindowChange = () => {
+    if (activeMagnetic) {
+      activeRect = activeMagnetic.getBoundingClientRect();
+    }
   };
 
   document.addEventListener('pointerover', onPointerOver, { passive: true });
@@ -115,12 +155,17 @@ export function initButtonMotion(): () => void {
   document.addEventListener('pointerout', onPointerOut, { passive: true });
   document.addEventListener('pointerdown', onPointerDown, { passive: true });
   document.addEventListener('pointerup', onPointerUp, { passive: true });
+  window.addEventListener('scroll', onWindowChange, { passive: true });
+  window.addEventListener('resize', onWindowChange, { passive: true });
 
   return () => {
+    if (moveRaf) cancelAnimationFrame(moveRaf);
     document.removeEventListener('pointerover', onPointerOver);
     document.removeEventListener('pointermove', onPointerMove);
     document.removeEventListener('pointerout', onPointerOut);
     document.removeEventListener('pointerdown', onPointerDown);
     document.removeEventListener('pointerup', onPointerUp);
+    window.removeEventListener('scroll', onWindowChange);
+    window.removeEventListener('resize', onWindowChange);
   };
 }

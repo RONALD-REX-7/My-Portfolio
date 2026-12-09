@@ -37,123 +37,134 @@ export function ThemeToggle() {
   return (
     <motion.button
       type="button"
+      role="switch"
+      aria-checked={isDark}
       data-theme-toggle
       data-btn-variant="eclipse"
       data-hydrated={mounted ? 'true' : undefined}
-      data-magnetic
       onClick={handleToggle}
-      aria-pressed={isDark}
       aria-label={isDark ? 'Switch to Light Theme' : 'Switch to Dark Theme'}
-      title={isDark ? 'Switch to Light Theme (Solar Emergence)' : 'Switch to Dark Theme (Solar Eclipse)'}
-      whileHover={{ scale: 1.08, rotate: isDark ? -8 : 8 }}
-      whileTap={{ scale: 0.92 }}
-      transition={{ type: 'spring', stiffness: 420, damping: 22 }}
-      className={`btn-anim-eclipse relative inline-flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border transition-colors focus-visible:outline-[var(--focus-ring-width)] focus-visible:outline-offset-[var(--focus-ring-offset)] focus-visible:outline-[var(--focus-ring-color)] ${
+      title={isDark ? 'Dark Mode: Solar Eclipse active (click to switch to Light Mode)' : 'Light Mode: Golden Sun active (click to switch to Dark Mode)'}
+      whileHover={{ scale: 1.04 }}
+      whileTap={{ scale: 0.95 }}
+      transition={{ type: 'spring', stiffness: 420, damping: 24 }}
+      className={`btn-anim-eclipse group relative inline-flex h-[34px] w-[68px] shrink-0 cursor-pointer items-center rounded-full border p-[3px] transition-colors duration-300 focus-visible:outline-[var(--focus-ring-width)] focus-visible:outline-offset-[var(--focus-ring-offset)] focus-visible:outline-[var(--focus-ring-color)] ${
         isDark
-          ? 'border-[#D6B44A]/85 bg-[#0D1120] text-[#FDE68A] shadow-[0_0_18px_rgba(214,180,74,0.48),inset_0_0_10px_rgba(214,180,74,0.22)] hover:border-[#FDE68A]'
-          : 'border-[#D6B44A]/90 bg-[#FFFDF7] text-[#1746B5] shadow-[0_0_14px_rgba(214,180,74,0.42),0_2px_8px_rgba(23,70,181,0.16)] hover:border-[#1746B5]'
+          ? 'border-[#D6B44A]/85 bg-gradient-to-r from-[#070B16] via-[#111A33] to-[#1D2847] shadow-[0_0_18px_rgba(214,180,74,0.42),inset_0_1px_6px_rgba(0,0,0,0.65)]'
+          : 'border-[#D6B44A] bg-gradient-to-r from-[#FFFBEB] via-[#FEF3C7] to-[#E0F2FE] shadow-[0_2px_10px_rgba(214,180,74,0.34),inset_0_1px_3px_rgba(255,255,255,0.9)]'
       }`}
     >
-      {/* Orbital Corona Halo */}
+      {/* Atmospheric Track Accents: daylight glow on right vs starlight specks on left */}
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 overflow-hidden rounded-full transition-opacity duration-300 ${
+          isDark ? 'opacity-100' : 'opacity-0'
+        }`}
+      >
+        <span className="absolute left-2.5 top-2 h-1 w-1 rounded-full bg-[#FDE68A]/85 shadow-[0_0_4px_#FDE68A]" />
+        <span className="absolute left-5 top-5 h-[3px] w-[3px] rounded-full bg-[#93C5FD]/80" />
+        <span className="absolute left-7 top-2.5 h-[2px] w-[2px] rounded-full bg-white/80" />
+      </span>
+
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 overflow-hidden rounded-full transition-opacity duration-300 ${
+          isDark ? 'opacity-0' : 'opacity-100'
+        }`}
+      >
+        <span className="absolute right-2.5 top-2 h-2 w-3.5 rounded-full bg-white/85 blur-[0.5px]" />
+        <span className="absolute right-4 bottom-1.5 h-1.5 w-2.5 rounded-full bg-white/75 blur-[0.5px]" />
+      </span>
+
+      {/* Sliding Sun -> Eclipsed Sun Ellipse Orb */}
       <motion.span
         aria-hidden="true"
         animate={{
-          scale: isDark ? [1, 1.16, 1] : [0.94, 1.05, 0.94],
-          opacity: isDark ? [0.75, 1, 0.75] : [0.45, 0.7, 0.45],
+          x: isDark ? 34 : 0,
         }}
-        transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none absolute inset-1 rounded-full"
-        style={{
-          background: isDark
-            ? 'radial-gradient(circle, rgba(253,224,71,0.42) 32%, rgba(214,180,74,0.22) 60%, transparent 76%)'
-            : 'radial-gradient(circle, rgba(214,180,74,0.34) 28%, rgba(56,189,248,0.16) 62%, transparent 78%)',
-        }}
-      />
-
-      {/* Solar Eclipse SVG */}
-      <svg
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-        className="relative z-10 h-6 w-6 overflow-visible"
+        transition={{ type: 'spring', stiffness: 360, damping: 24 }}
+        className="relative z-10 flex h-[26px] w-[26px] items-center justify-center rounded-full"
       >
-        <defs>
-          <radialGradient id="rr-solar-corona" cx="50%" cy="50%" r="50%">
-            <stop offset="55%" stopColor="#FDE047" stopOpacity="0.95" />
-            <stop offset="82%" stopColor="#D6B44A" stopOpacity="0.7" />
-            <stop offset="100%" stopColor="#D6B44A" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-
-        {/* Outer Corona Flare Ring */}
-        <motion.circle
-          cx="12"
-          cy="12"
-          r="9.5"
-          fill="url(#rr-solar-corona)"
-          animate={{ scale: isDark ? 1.08 : 0.86, opacity: isDark ? 0.95 : 0.5 }}
-          transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-          style={{ transformOrigin: '12px 12px' }}
+        {/* Outer atmospheric corona aura */}
+        <motion.span
+          animate={{
+            scale: isDark ? [1.05, 1.22, 1.05] : [1, 1.12, 1],
+            opacity: isDark ? [0.75, 1, 0.75] : [0.55, 0.85, 0.55],
+          }}
+          transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
+          className="pointer-events-none absolute -inset-1 rounded-full"
+          style={{
+            background: isDark
+              ? 'radial-gradient(circle, rgba(253,224,71,0.58) 38%, rgba(214,180,74,0.28) 65%, transparent 78%)'
+              : 'radial-gradient(circle, rgba(250,204,21,0.62) 35%, rgba(245,158,11,0.22) 68%, transparent 80%)',
+          }}
         />
 
-        {/* Corona Rays */}
-        <motion.g
-          stroke={isDark ? '#FDE68A' : '#D6B44A'}
-          strokeWidth="1.3"
-          strokeLinecap="round"
-          animate={{ rotate: isDark ? 45 : 0, scale: isDark ? 1 : 0.9 }}
-          transition={{ type: 'spring', stiffness: 220, damping: 20 }}
-          style={{ transformOrigin: '12px 12px' }}
+        {/* Sun / Eclipsed Sun Ellipse SVG */}
+        <motion.svg
+          width="26"
+          height="26"
+          viewBox="0 0 26 26"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          animate={{
+            scaleX: isDark ? 0.94 : 1,
+            scaleY: isDark ? 1.04 : 1,
+          }}
+          transition={{ type: 'spring', stiffness: 320, damping: 22 }}
+          className="relative z-10 h-[26px] w-[26px] overflow-visible"
         >
-          <line x1="12" y1="1.6" x2="12" y2="3.4" />
-          <line x1="12" y1="20.6" x2="12" y2="22.4" />
-          <line x1="1.6" y1="12" x2="3.4" y2="12" />
-          <line x1="20.6" y1="12" x2="22.4" y2="12" />
-          <line x1="4.7" y1="4.7" x2="6.0" y2="6.0" />
-          <line x1="18.0" y1="18.0" x2="19.3" y2="19.3" />
-          <line x1="19.3" y1="4.7" x2="18.0" y2="6.0" />
-          <line x1="6.0" y1="18.0" x2="4.7" y2="19.3" />
-        </motion.g>
+          <defs>
+            <radialGradient id="rr-sun-core" cx="42%" cy="38%" r="60%">
+              <stop offset="0%" stopColor="#FEF08A" />
+              <stop offset="55%" stopColor="#FACC15" />
+              <stop offset="100%" stopColor="#D97706" />
+            </radialGradient>
+            <linearGradient id="rr-eclipse-rim" x1="2" y1="2" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#FEF08A" />
+              <stop offset="50%" stopColor="#F59E0B" />
+              <stop offset="100%" stopColor="#B45309" />
+            </linearGradient>
+          </defs>
 
-        {/* Golden Solar Photosphere */}
-        <circle
-          cx="12"
-          cy="12"
-          r="6.2"
-          fill={isDark ? '#FACC15' : '#F59E0B'}
-          stroke="#D6B44A"
-          strokeWidth="0.8"
-        />
+          {/* Solar Photosphere */}
+          <circle
+            cx="13"
+            cy="13"
+            r="11.2"
+            fill={isDark ? 'url(#rr-eclipse-rim)' : 'url(#rr-sun-core)'}
+            stroke={isDark ? '#FDE68A' : '#B45309'}
+            strokeWidth={isDark ? '1.1' : '0.8'}
+          />
 
-        {/* Occulting Lunar Disc (slides into totality in Dark Mode, slides away in Light Mode) */}
-        <motion.circle
-          r="5.4"
-          animate={{
-            cx: isDark ? 12 : 18.2,
-            cy: isDark ? 12 : 7.8,
-            opacity: isDark ? 1 : 0.92,
-          }}
-          transition={{ type: 'spring', stiffness: 310, damping: 24 }}
-          fill={isDark ? '#0D1120' : '#1746B5'}
-        />
+          {/* Eclipsing Dark Lunar Disc that glides across during Dark Mode */}
+          <motion.ellipse
+            cy="13"
+            rx="9.4"
+            ry="10.2"
+            animate={{
+              cx: isDark ? 13.8 : 28,
+              opacity: isDark ? 1 : 0,
+            }}
+            transition={{ type: 'spring', stiffness: 310, damping: 24 }}
+            fill="#0A0F1F"
+          />
 
-        {/* Diamond-Ring Flare on Totality Edge */}
-        <motion.circle
-          cx="16.4"
-          cy="7.6"
-          r="1.35"
-          fill="#FFFFFF"
-          animate={{
-            scale: isDark ? [0.9, 1.35, 0.9] : 0,
-            opacity: isDark ? [0.8, 1, 0.8] : 0,
-          }}
-          transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-          style={{ transformOrigin: '16.4px 7.6px' }}
-        />
-      </svg>
+          {/* Diamond-Ring Atmospheric Flare on Dark Eclipse Rim */}
+          <motion.circle
+            cx="5.2"
+            cy="8.2"
+            r="1.7"
+            fill="#FEF9C3"
+            animate={{
+              scale: isDark ? [0.85, 1.35, 0.85] : 0,
+              opacity: isDark ? [0.8, 1, 0.8] : 0,
+            }}
+            transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+            style={{ transformOrigin: '5.2px 8.2px' }}
+          />
+        </motion.svg>
+      </motion.span>
     </motion.button>
   );
 }
