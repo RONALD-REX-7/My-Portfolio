@@ -413,13 +413,52 @@ function isNavActive(sectionId: string): boolean {
           if (!btn || btn.getAttribute('data-hydrated') === 'true') return;
           const isDark = document.documentElement.dataset.theme === 'dark';
           const next = isDark ? 'light' : 'dark';
-          document.documentElement.dataset.theme = next;
-          btn.setAttribute('aria-checked', next === 'dark' ? 'true' : 'false');
-          try {
-            localStorage.setItem('rr_theme', next);
-          } catch {
-            // ignore
+          const commit = () => {
+            document.documentElement.dataset.theme = next;
+            btn.setAttribute('aria-checked', next === 'dark' ? 'true' : 'false');
+            try {
+              localStorage.setItem('rr_theme', next);
+            } catch {
+              // ignore
+            }
+          };
+
+          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (reduced || typeof document.startViewTransition !== 'function') {
+            commit();
+            return;
           }
+
+          const rect = btn.getBoundingClientRect();
+          const x = rect.left + rect.width / 2;
+          const y = rect.top + rect.height / 2;
+          const maxRadius = Math.hypot(
+            Math.max(x, window.innerWidth - x),
+            Math.max(y, window.innerHeight - y),
+          );
+          const root = document.documentElement;
+          root.classList.add('theme-transitioning');
+          const transition = document.startViewTransition(commit);
+          transition.ready
+            .then(() => {
+              root.animate(
+                {
+                  clipPath: [
+                    `circle(0px at ${x}px ${y}px)`,
+                    `circle(${maxRadius}px at ${x}px ${y}px)`,
+                  ],
+                },
+                {
+                  duration: 550,
+                  easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                  pseudoElement: '::view-transition-new(root)',
+                },
+              );
+            })
+            .catch(() => {});
+          transition.finished.finally(() => {
+            root.classList.remove('theme-transitioning');
+          });
         });
       })();
     </script>

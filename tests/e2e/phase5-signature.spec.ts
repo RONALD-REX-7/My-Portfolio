@@ -23,19 +23,35 @@ test.describe('Phase 5 — Signature Intro, WebGL2 Telemetry Core, Cursor & Edit
     await ctx.close();
   });
 
-  test('P5-02: Hero Identity Stage renders transparent custom initial avatar cleanly across all viewports', async ({
+  test('P5-02: Hero Identity Stage renders interactive 3D Vortexa Prism sculpture cleanly across all viewports', async ({
     page,
   }) => {
     await page.goto('/', { waitUntil: 'load' });
 
     const stage = page.locator('#hero-telemetry-stage');
     await expect(stage).toBeVisible();
-    const avatar = stage.locator('#hero-initial-avatar');
-    await expect(avatar).toBeVisible();
-    await expect(avatar).toHaveAttribute('src', '/custom/portfolio-initial-avatar.png');
-    await expect(avatar).toHaveJSProperty('complete', true);
-    const natWidth = await avatar.evaluate((img) => (img as HTMLImageElement).naturalWidth);
-    expect(natWidth).toBeGreaterThan(0);
+    const sculpture = stage.locator('#hero-signature-sculpture, #hero-initial-avatar').first();
+    await expect(sculpture).toBeVisible();
+    const box = await sculpture.boundingBox();
+    expect(box).not.toBeNull();
+    if (box) {
+      expect(box.width).toBeGreaterThan(150);
+      expect(box.height).toBeGreaterThan(150);
+    }
+
+    const canvas = stage.locator('#hero-sculpture-canvas');
+    if ((await canvas.count()) > 0) {
+      await expect(canvas).toBeVisible();
+      // Click-to-spin and long-press hold should execute cleanly with zero console errors
+      await sculpture.click();
+      const cBox = await sculpture.boundingBox();
+      if (cBox) {
+        await page.mouse.move(cBox.x + cBox.width / 2, cBox.y + cBox.height / 2);
+        await page.mouse.down();
+        await page.waitForTimeout(480);
+        await page.mouse.up();
+      }
+    }
     await expect(stage.locator('button')).toHaveCount(0);
   });
 

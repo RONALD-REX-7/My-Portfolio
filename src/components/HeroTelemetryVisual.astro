@@ -1,61 +1,19 @@
 ---
 /**
- * Hero Custom Initials Avatar Stage (/custom/portfolio-initial-avatar.png):
- * - Displays corner-transparent custom RR avatar mark with zero outer boxes/borders/captions
- * - Luminous Pearl, Silver & Rose-Gold ambient aura + Liquid Cursor Reveal
- * - Subtle interactive 3D pointer tilt on desktop fine pointers (honoring prefers-reduced-motion)
+ * Hero Signature 3D Sculpture Stage:
+ * - Renders the interactive Vortexa Prism 3D signature object directly in negative space
+ * - Zero frames, borders, pedestals, drop shadows, or text overlays
+ * - Integrates with portfolio-wide liquid cursor reveal ([data-liquid-reveal])
  */
+import { SignatureSculpture3D } from './SignatureSculpture3D';
 ---
 
-<figure id="hero-telemetry-stage" class="group relative overflow-visible">
+<figure id="hero-telemetry-stage" class="relative overflow-visible">
   <div
     id="telemetry-viewport"
     data-liquid-reveal
-    class="relative mx-auto flex aspect-[5/4] w-full max-w-[440px] items-center justify-center overflow-visible rounded-[var(--radius-lg)] bg-transparent p-4 transition-transform duration-200 ease-out"
+    class="relative mx-auto flex aspect-[5/4] w-full max-w-[440px] items-center justify-center overflow-visible bg-transparent"
   >
-    <div
-      aria-hidden="true"
-      class="pointer-events-none absolute inset-6 rounded-full opacity-75 blur-2xl"
-      style="background: radial-gradient(circle, rgba(249,247,252,0.92) 0%, rgba(217,154,168,0.22) 48%, rgba(214,180,74,0.14) 72%, transparent 100%);"
-    />
-    <img
-      id="hero-initial-avatar"
-      src="/custom/portfolio-initial-avatar.png"
-      alt="Custom RR monogram emblem"
-      width="400"
-      height="400"
-      loading="eager"
-      decoding="async"
-      class="relative z-10 h-auto max-h-[340px] w-full max-w-[340px] object-contain drop-shadow-[0_14px_34px_rgba(15,27,51,0.16)] transition-transform duration-300 ease-out group-hover:scale-[1.025]"
-    />
+    <SignatureSculpture3D client:idle />
   </div>
 </figure>
-
-<script>
-  (() => {
-    const viewport = document.getElementById('telemetry-viewport');
-    const avatar = document.getElementById('hero-initial-avatar');
-    if (!viewport || !avatar) return;
-
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    if (reducedMotion || !finePointer) return;
-
-    const onMove = (e: PointerEvent) => {
-      const rect = viewport.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const nx = (e.clientX - rect.left) / rect.width - 0.5;
-      const ny = (e.clientY - rect.top) / rect.height - 0.5;
-      const rx = (-ny * 10).toFixed(2);
-      const ry = (nx * 10).toFixed(2);
-      avatar.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.02)`;
-    };
-
-    const onLeave = () => {
-      avatar.style.transform = '';
-    };
-
-    viewport.addEventListener('pointermove', onMove, { passive: true });
-    viewport.addEventListener('pointerleave', onLeave);
-  })();
-</script>
