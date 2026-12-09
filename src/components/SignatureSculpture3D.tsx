@@ -172,7 +172,7 @@ export function SignatureSculpture3D() {
       <div className="relative flex aspect-[5/4] w-full max-w-[440px] items-center justify-center">
         <img
           id="hero-initial-avatar"
-          src="/custom/portfolio-initial-avatar.png"
+          src="/images/brand/portfolio-initial-avatar.png"
           alt="Custom RR signature mark"
           width="400"
           height="400"
