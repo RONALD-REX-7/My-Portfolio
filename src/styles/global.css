@@ -38,7 +38,21 @@
     background: rgba(30, 78, 140, 0.48);
   }
 
-  html[data-theme-transition="true"] *,
+  ::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9998;
+}
+
+html[data-theme-transition="true"] *,
 html[data-theme-transition="true"] *::before,
 html[data-theme-transition="true"] *::after {
   transition-property: background-color, color, border-color, box-shadow, fill, stroke !important;
@@ -258,6 +272,20 @@ html[data-theme-transition="true"] body {
 
 .rr-live-dot {
   animation: rr-blink-green 1.35s ease-in-out infinite;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9998;
 }
 
 html[data-theme-transition="true"] *,

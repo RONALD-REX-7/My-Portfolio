@@ -1,28 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-
-type PortfolioTheme = 'light' | 'dark';
+import { applyThemeWithTransition, type PortfolioTheme } from '../lib/themeTransition';
 
 function readActiveTheme(): PortfolioTheme {
   if (typeof document === 'undefined') return 'light';
   return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
 }
 
-function triggerThemeFadeTransition(): void {
-  if (typeof document === 'undefined') return;
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced) return;
-  const root = document.documentElement;
-  root.setAttribute('data-theme-transition', 'true');
-  window.setTimeout(() => {
-    root.removeAttribute('data-theme-transition');
-  }, 420);
-}
-
 export function ThemeToggle() {
   const [theme, setTheme] = useState<PortfolioTheme>('light');
   const [mounted, setMounted] = useState(false);
   const [dragOffset, setDragOffset] = useState(0);
+  const toggleBtnRef = useRef<HTMLButtonElement>(null);
   const dragStartXRef = useRef<number | null>(null);
   const didDragRef = useRef(false);
 
@@ -33,18 +22,8 @@ export function ThemeToggle() {
 
   const applyTheme = (next: PortfolioTheme) => {
     if (next === theme) return;
-    triggerThemeFadeTransition();
     setTheme(next);
-    document.documentElement.dataset.theme = next;
-    try {
-      localStorage.setItem('rr_theme', next);
-    } catch {
-      // Ignore storage failures in restricted contexts
-    }
-    const metaTheme = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-    if (metaTheme) {
-      metaTheme.content = next === 'dark' ? '#0D1120' : '#F4E3F7';
-    }
+    applyThemeWithTransition(next, toggleBtnRef.current);
   };
 
   const handleToggle = () => {
@@ -91,6 +70,7 @@ export function ThemeToggle() {
 
   return (
     <motion.button
+      ref={toggleBtnRef}
       type="button"
       role="switch"
       aria-checked={isDark}
