@@ -66,10 +66,10 @@ export function initCustomCursor(): () => void {
     trailNodes.push({ el: mote, x: -100, y: -100 });
   }
 
-  // Zero-lag Arrow SVG Silhouette (tip anchored precisely at (2, 2); no CSS transition on transform/filter)
+  // Zero-lag Arrow SVG Silhouette (tip anchored precisely at (2, 2); no CSS transition or drop-shadow rasterization delay)
   const arrowWrapper = document.createElement('div');
   arrowWrapper.style.cssText =
-    'position:fixed;top:0;left:0;width:28px;height:28px;pointer-events:none;will-change:transform;filter:drop-shadow(0 2px 5px rgba(23,70,181,0.34));';
+    'position:fixed;top:0;left:0;width:28px;height:28px;pointer-events:none;will-change:transform;';
   arrowWrapper.innerHTML = `
     <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
@@ -325,9 +325,9 @@ export function initCustomCursor(): () => void {
     rectsDirty = true;
   };
 
-  document.addEventListener('mousemove', onMouseMove, { passive: true });
-  document.addEventListener('mousedown', onMouseDown, { passive: true });
-  document.addEventListener('mouseup', onMouseUp, { passive: true });
+  document.addEventListener('pointermove', onMouseMove, { passive: true });
+  document.addEventListener('pointerdown', onMouseDown, { passive: true });
+  document.addEventListener('pointerup', onMouseUp, { passive: true });
   document.documentElement.addEventListener('mouseleave', onMouseLeave);
   window.addEventListener('touchstart', onTouchStart, { passive: true });
   window.addEventListener('scroll', onViewportChange, { passive: true });
@@ -335,9 +335,9 @@ export function initCustomCursor(): () => void {
 
   return () => {
     cancelAnimationFrame(rafId);
-    document.removeEventListener('mousemove', onMouseMove);
-    document.removeEventListener('mousedown', onMouseDown);
-    document.removeEventListener('mouseup', onMouseUp);
+    document.removeEventListener('pointermove', onMouseMove);
+    document.removeEventListener('pointerdown', onMouseDown);
+    document.removeEventListener('pointerup', onMouseUp);
     document.documentElement.removeEventListener('mouseleave', onMouseLeave);
     window.removeEventListener('touchstart', onTouchStart);
     window.removeEventListener('scroll', onViewportChange);
