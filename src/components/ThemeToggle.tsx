@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 
 type PortfolioTheme = 'light' | 'dark';
@@ -8,17 +8,32 @@ function readActiveTheme(): PortfolioTheme {
   return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
 }
 
+function triggerThemeFadeTransition(): void {
+  if (typeof document === 'undefined') return;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) return;
+  const root = document.documentElement;
+  root.setAttribute('data-theme-transition', 'true');
+  window.setTimeout(() => {
+    root.removeAttribute('data-theme-transition');
+  }, 420);
+}
+
 export function ThemeToggle() {
   const [theme, setTheme] = useState<PortfolioTheme>('light');
   const [mounted, setMounted] = useState(false);
+  const [dragOffset, setDragOffset] = useState(0);
+  const dragStartXRef = useRef<number | null>(null);
+  const didDragRef = useRef(false);
 
   useEffect(() => {
     setMounted(true);
     setTheme(readActiveTheme());
   }, []);
 
-  const handleToggle = () => {
-    const next: PortfolioTheme = theme === 'dark' ? 'light' : 'dark';
+  const applyTheme = (next: PortfolioTheme) => {
+    if (next === theme) return;
+    triggerThemeFadeTransition();
     setTheme(next);
     document.documentElement.dataset.theme = next;
     try {
@@ -32,7 +47,47 @@ export function ThemeToggle() {
     }
   };
 
+  const handleToggle = () => {
+    if (didDragRef.current) {
+      didDragRef.current = false;
+      return;
+    }
+    applyTheme(theme === 'dark' ? 'light' : 'dark');
+  };
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
+    dragStartXRef.current = e.clientX;
+    didDragRef.current = false;
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (dragStartXRef.current === null) return;
+    const dx = e.clientX - dragStartXRef.current;
+    if (Math.abs(dx) > 4) {
+      didDragRef.current = true;
+    }
+    const clamped = theme === 'dark' ? Math.max(-34, Math.min(0, dx)) : Math.max(0, Math.min(34, dx));
+    setDragOffset(clamped);
+  };
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (dragStartXRef.current === null) return;
+    const dx = e.clientX - dragStartXRef.current;
+    dragStartXRef.current = null;
+    setDragOffset(0);
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+    if (theme === 'light' && dx > 12) {
+      applyTheme('dark');
+    } else if (theme === 'dark' && dx < -12) {
+      applyTheme('light');
+    }
+  };
+
   const isDark = mounted ? theme === 'dark' : false;
+  const orbX = (isDark ? 34 : 0) + dragOffset;
 
   return (
     <motion.button
@@ -43,46 +98,70 @@ export function ThemeToggle() {
       data-btn-variant="eclipse"
       data-hydrated={mounted ? 'true' : undefined}
       onClick={handleToggle}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerUp}
+      onPointerCancel={() => {
+        dragStartXRef.current = null;
+        setDragOffset(0);
+      }}
       aria-label={isDark ? 'Switch to Light Theme' : 'Switch to Dark Theme'}
-      title={isDark ? 'Dark Mode: Solar Eclipse active (click to switch to Light Mode)' : 'Light Mode: Golden Sun active (click to switch to Dark Mode)'}
       whileHover={{ scale: 1.04 }}
       whileTap={{ scale: 0.95 }}
       transition={{ type: 'spring', stiffness: 420, damping: 24 }}
-      className={`btn-anim-eclipse group relative inline-flex h-[34px] w-[68px] shrink-0 cursor-pointer items-center rounded-full border p-[3px] transition-colors duration-300 focus-visible:outline-[var(--focus-ring-width)] focus-visible:outline-offset-[var(--focus-ring-offset)] focus-visible:outline-[var(--focus-ring-color)] ${
+      className={`btn-anim-eclipse group relative inline-flex h-[34px] w-[68px] shrink-0 cursor-grab touch-none items-center rounded-full border p-[3px] transition-colors duration-300 active:cursor-grabbing focus-visible:outline-[var(--focus-ring-width)] focus-visible:outline-offset-[var(--focus-ring-offset)] focus-visible:outline-[var(--focus-ring-color)] ${
         isDark
           ? 'border-[#D6B44A]/85 bg-gradient-to-r from-[#070B16] via-[#111A33] to-[#1D2847] shadow-[0_0_18px_rgba(214,180,74,0.42),inset_0_1px_6px_rgba(0,0,0,0.65)]'
           : 'border-[#D6B44A] bg-gradient-to-r from-[#FFFBEB] via-[#FEF3C7] to-[#E0F2FE] shadow-[0_2px_10px_rgba(214,180,74,0.34),inset_0_1px_3px_rgba(255,255,255,0.9)]'
       }`}
     >
-      {/* Atmospheric Track Accents: daylight glow on right vs starlight specks on left */}
+      {/* Dark Theme: Twinkling stars on the left side */}
       <span
         aria-hidden="true"
         className={`pointer-events-none absolute inset-0 overflow-hidden rounded-full transition-opacity duration-300 ${
           isDark ? 'opacity-100' : 'opacity-0'
         }`}
       >
-        <span className="absolute left-2.5 top-2 h-1 w-1 rounded-full bg-[#FDE68A]/85 shadow-[0_0_4px_#FDE68A]" />
-        <span className="absolute left-5 top-5 h-[3px] w-[3px] rounded-full bg-[#93C5FD]/80" />
-        <span className="absolute left-7 top-2.5 h-[2px] w-[2px] rounded-full bg-white/80" />
+        <motion.span
+          animate={{ opacity: [0.35, 1, 0.35], scale: [0.85, 1.25, 0.85] }}
+          transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute left-2.5 top-2 h-1 w-1 rounded-full bg-[#FDE68A] shadow-[0_0_5px_#FDE68A]"
+        />
+        <motion.span
+          animate={{ opacity: [0.9, 0.25, 0.9], scale: [1.1, 0.8, 1.1] }}
+          transition={{ duration: 2.3, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
+          className="absolute left-5 top-5 h-[3px] w-[3px] rounded-full bg-[#93C5FD] shadow-[0_0_4px_#93C5FD]"
+        />
+        <motion.span
+          animate={{ opacity: [0.4, 1, 0.4] }}
+          transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
+          className="absolute left-7 top-2.5 h-[2.5px] w-[2.5px] rounded-full bg-white"
+        />
       </span>
 
+      {/* Light Theme: White clouds on the right side */}
       <span
         aria-hidden="true"
         className={`pointer-events-none absolute inset-0 overflow-hidden rounded-full transition-opacity duration-300 ${
           isDark ? 'opacity-0' : 'opacity-100'
         }`}
       >
-        <span className="absolute right-2.5 top-2 h-2 w-3.5 rounded-full bg-white/85 blur-[0.5px]" />
-        <span className="absolute right-4 bottom-1.5 h-1.5 w-2.5 rounded-full bg-white/75 blur-[0.5px]" />
+        <span className="absolute right-2 top-2 h-2.5 w-4.5 rounded-full bg-white/95 shadow-[0_1px_3px_rgba(148,163,184,0.35)]" />
+        <span className="absolute right-3.5 top-1.5 h-2 w-2.5 rounded-full bg-white/95" />
+        <span className="absolute right-4.5 bottom-1.5 h-2 w-3.5 rounded-full bg-white/90" />
       </span>
 
       {/* Sliding Sun -> Eclipsed Sun Ellipse Orb */}
       <motion.span
         aria-hidden="true"
         animate={{
-          x: isDark ? 34 : 0,
+          x: orbX,
         }}
-        transition={{ type: 'spring', stiffness: 360, damping: 24 }}
+        transition={
+          dragOffset !== 0
+            ? { type: 'tween', duration: 0 }
+            : { type: 'spring', stiffness: 360, damping: 24 }
+        }
         className="relative z-10 flex h-[26px] w-[26px] items-center justify-center rounded-full"
       >
         {/* Outer atmospheric corona aura */}

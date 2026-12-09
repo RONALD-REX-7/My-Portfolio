@@ -142,8 +142,9 @@ export function CylindricalCertificateCarousel({ credentials }: CylindricalCerti
     const tick = (now: number) => {
       const dt = Math.min(64, now - lastTs);
       lastTs = now;
-      // Gentle idle clockwise rotation (~6.5 deg/sec)
-      setAngleDeg((prev) => prev - dt * 0.0065);
+      // Dynamic sinusoidal cadence (~7.5 deg/sec base with subtle organic momentum)
+      const dynamicRate = 0.0075 + Math.sin(now * 0.0012) * 0.0022;
+      setAngleDeg((prev) => prev - dt * dynamicRate);
       rafId = requestAnimationFrame(tick);
     };
 

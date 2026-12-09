@@ -45,14 +45,14 @@ export function initCustomCursor(): () => void {
   }
   let freezeIdx = 0;
 
-  // Expanding glacial frost ring on brisk movement / click
-  const frostRing = document.createElement('span');
-  frostRing.style.cssText =
-    'position:fixed;top:0;left:0;width:32px;height:32px;border-radius:9999px;border:1.5px solid rgba(2,132,199,0.72);pointer-events:none;opacity:0;will-change:transform,opacity;';
-  overlay.appendChild(frostRing);
-  let frostRingLife = 0;
-  let frostRingX = -100;
-  let frostRingY = -100;
+  // Expanding concentric water ripple rings on empty-space click
+  const waterRipples = [0, 1].map((idx) => {
+    const ring = document.createElement('span');
+    ring.style.cssText =
+      'position:fixed;top:0;left:0;width:44px;height:44px;border-radius:9999px;border:1.5px solid rgba(56,189,248,0.68);box-shadow:0 0 10px rgba(56,189,248,0.22);pointer-events:none;opacity:0;will-change:transform,opacity;';
+    overlay.appendChild(ring);
+    return { el: ring, life: 0, x: -100, y: -100, delayOffset: idx * 0.16 };
+  });
 
   // 4-node compact photon trail (no excessive latency accumulation)
   const TRAIL_COUNT = 4;
@@ -217,17 +217,21 @@ export function initCustomCursor(): () => void {
       }
     }
 
-    if (frostRingLife > 0.03) {
-      crystalAlive = true;
-      frostRingLife *= 0.86;
-      const ringScale = 0.55 + (1 - frostRingLife) * 1.15;
-      frostRing.style.opacity = (frostRingLife * (dark ? 0.65 : 0.78)).toFixed(3);
-      frostRing.style.transform = `translate3d(${(frostRingX - 16).toFixed(1)}px, ${(frostRingY - 16).toFixed(1)}px, 0) scale(${ringScale.toFixed(2)})`;
-    } else if (frostRing.style.opacity !== '0') {
-      frostRing.style.opacity = '0';
+    let rippleAlive = false;
+    for (const ripple of waterRipples) {
+      if (ripple.life > 0.02) {
+        rippleAlive = true;
+        ripple.life *= 0.89;
+        const progress = 1 - ripple.life;
+        const rScale = 0.28 + progress * 2.25;
+        ripple.el.style.opacity = (ripple.life * (dark ? 0.65 : 0.78)).toFixed(3);
+        ripple.el.style.transform = `translate3d(${(ripple.x - 22).toFixed(1)}px, ${(ripple.y - 22).toFixed(1)}px, 0) scale(${rScale.toFixed(2)})`;
+      } else if (ripple.el.style.opacity !== '0') {
+        ripple.el.style.opacity = '0';
+      }
     }
 
-    const stillMoving = speedEnergy > 0.04 || crystalAlive;
+    const stillMoving = speedEnergy > 0.04 || crystalAlive || rippleAlive;
     if (stillMoving) {
       idleFrames = 0;
       ensureLoop();
@@ -270,24 +274,27 @@ export function initCustomCursor(): () => void {
         c.vx = ((mouseX - prevX) / Math.max(1, stepDist)) * -0.5 + ((freezeIdx % 3) - 1) * 0.12;
         c.vy = ((mouseY - prevY) / Math.max(1, stepDist)) * -0.5 + 0.22;
         c.life = Math.min(1, 0.78 + stepDist / 44);
-        if (stepDist > 28 && frostRingLife < 0.22) {
-          frostRingX = mouseX;
-          frostRingY = mouseY;
-          frostRingLife = 0.7;
-        }
       }
     }
 
     ensureLoop();
   };
 
-  const onMouseDown = () => {
+  const onMouseDown = (event: MouseEvent) => {
     if (!active) return;
     pressed = true;
+    mouseX = event.clientX;
+    mouseY = event.clientY;
     speedEnergy = Math.max(speedEnergy, 0.35);
-    frostRingX = mouseX;
-    frostRingY = mouseY;
-    frostRingLife = 0.92;
+    const target = event.target instanceof Element ? event.target : null;
+    if (!target?.closest(interactiveSelector)) {
+      waterRipples[0].x = mouseX;
+      waterRipples[0].y = mouseY;
+      waterRipples[0].life = 0.96;
+      waterRipples[1].x = mouseX;
+      waterRipples[1].y = mouseY;
+      waterRipples[1].life = 0.72;
+    }
     syncArrowImmediate();
     ensureLoop();
   };
