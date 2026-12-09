@@ -199,7 +199,7 @@ function isNavActive(sectionId: string): boolean {
     <SignatureIntro />
 
     <header class="sticky top-0 z-[var(--z-sticky)] border-b border-[var(--silver)] bg-[var(--bg-surface-elevated)]/92 backdrop-blur-md shadow-[var(--shadow-xs)]">
-      <div class="mx-auto flex max-w-[var(--container-max)] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-8 md:justify-start md:gap-2.5 lg:px-12 xl:px-16">
+      <div class="mx-auto flex max-w-[var(--container-max)] flex-wrap items-center justify-between gap-2 px-3.5 py-3 sm:gap-3 sm:px-8 md:justify-start md:gap-2.5 lg:px-12 xl:px-16">
         <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 md:mr-auto">
           <a
             href="/#home"
@@ -402,7 +402,7 @@ function isNavActive(sectionId: string): boolean {
           const isDark = document.documentElement.dataset.theme === 'dark';
           const next = isDark ? 'light' : 'dark';
           document.documentElement.dataset.theme = next;
-          btn.setAttribute('aria-pressed', next === 'dark' ? 'true' : 'false');
+          btn.setAttribute('aria-checked', next === 'dark' ? 'true' : 'false');
           try {
             localStorage.setItem('rr_theme', next);
           } catch {
@@ -412,7 +412,7 @@ function isNavActive(sectionId: string): boolean {
       })();
     </script>
 
-    <main id="main-content" class="flex-1">
+    <main id="main-content" class="flex-1 overflow-x-clip">
       <slot />
     </main>
 

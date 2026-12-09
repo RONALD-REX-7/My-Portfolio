@@ -326,28 +326,29 @@ const AWS_DISPLAY_TITLES = [
       <!-- Deep Case Studies Index -->
       <nav
         aria-label="Deep Case Studies Index"
-        data-reveal="fade-up"
+        data-reveal="clip-reveal"
+        data-liquid-surface
         class="mb-8 rounded-[var(--radius-md)] border border-[var(--silver)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-xs)] sm:p-5"
       >
         <div class="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
           <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-[var(--blue-accent)]">
-            Deep Case Studies Index (01-04)
+            Deep Case Studies Index (1-4)
           </h3>
           <span class="font-mono text-xs text-[var(--ink-muted)]">
             Standalone engineering breakdowns · Architecture · Verification
           </span>
         </div>
         <ol class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-          {featuredMeta.map((proj) => (
-            <li>
+          {featuredMeta.map((proj, idx) => (
+            <li data-reveal="fade-up" data-reveal-delay={String(idx * 75)}>
               <a
                 href={`/projects/${proj.slug}`}
                 data-btn-variant="slide-arrow"
-                class="group flex h-full flex-col justify-between rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] p-3 transition-colors hover:border-[var(--blue-accent)]"
+                class="btn-anim-slide-arrow group flex h-full flex-col justify-between rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] p-3 transition-colors hover:border-[var(--blue-accent)]"
               >
                 <div class="space-y-1">
                   <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-[var(--copper-ink)]">
-                    <span class="font-bold">CASE {proj.number}</span>
+                    <span class="whitespace-nowrap font-bold">Case {idx + 1}</span>
                     <span class="truncate text-[var(--ink-muted)]">{proj.maturityStage}</span>
                   </div>
                   <p class="text-sm font-bold text-[var(--ink-primary)] group-hover:text-[var(--blue-accent)]">
@@ -366,12 +367,14 @@ const AWS_DISPLAY_TITLES = [
       </nav>
 
       <div class="grid gap-6 md:grid-cols-2">
-        {featuredMeta.map((proj) => (
+        {featuredMeta.map((proj, idx) => (
           <article
             data-project-card
             data-maturity={proj.maturityBadgeType}
             data-reveal="zoom-fade"
+            data-reveal-delay={String((idx % 2) * 90)}
             data-reveal-id={`project-${proj.slug}`}
+            data-liquid-surface
             class="surface-lift-trigger flex flex-col justify-between"
           >
             <div class="surface-lift-inner flex h-full flex-col justify-between rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] p-6 shadow-[var(--shadow-xs)] hover:border-[var(--blue-accent)]/60 hover:shadow-[var(--shadow-md)]">

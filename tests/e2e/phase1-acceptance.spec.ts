@@ -143,9 +143,9 @@ async function settleScrollReveals(page: Page): Promise<void> {
       await new Promise((resolve) => setTimeout(resolve, 60));
     }
     window.scrollTo(0, maxScroll);
-    await new Promise((resolve) => setTimeout(resolve, 180));
+    await new Promise((resolve) => setTimeout(resolve, 780));
     window.scrollTo(0, 0);
-    await new Promise((resolve) => setTimeout(resolve, 180));
+    await new Promise((resolve) => setTimeout(resolve, 220));
     root.style.scrollBehavior = previousScrollBehavior;
   });
 }
