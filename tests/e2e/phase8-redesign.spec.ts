@@ -111,7 +111,7 @@ test.describe('Phase 8 - Single-Page Redesign, 3D RR, Crystal Cursor & 13 Real C
     await expect(intro.locator('button')).toHaveCount(0);
     const introVideo = intro.locator('video#rr-intro-video');
     if (await introVideo.count()) {
-      await expect(introVideo).toHaveAttribute('src', '/custom/portfolio-intro.mp4');
+      await expect(introVideo).toHaveAttribute('src', '/media/portfolio-intro.mp4');
       await expect(introVideo).not.toHaveAttribute('poster', /.+/);
     }
     await expect(intro).toHaveCount(0, { timeout: 6000 });
@@ -348,9 +348,9 @@ test.describe('Phase 8 - Single-Page Redesign, 3D RR, Crystal Cursor & 13 Real C
   }) => {
     // 1. Custom PNG & MP4 assets load HTTP 200
     for (const asset of [
-      '/custom/portfolio-favicon.png',
-      '/custom/portfolio-initial-avatar.png',
-      '/custom/portfolio-intro.mp4',
+      '/images/brand/portfolio-favicon.png',
+      '/images/brand/portfolio-initial-avatar.png',
+      '/media/portfolio-intro.mp4',
     ]) {
       const res = await request.get(asset);
       expect(res.status(), `Asset ${asset} expected HTTP 200`).toBe(200);

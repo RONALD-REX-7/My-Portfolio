@@ -11,7 +11,7 @@ This runbook documents the free-tier Cloudflare Pages & Workers architecture for
   - `PUBLIC_TURNSTILE_SITE_KEY` & `TURNSTILE_SECRET_KEY`: Optional Cloudflare Turnstile anti-bot keys (form still validates with Zod, honeypot, same-origin checks, and IP rate limiting when omitted).
 
 ## 2. Cloudflare Free-Tier Load Balancing, Anti-Cloning & Rate Limiting
-- **Global Anycast Load Distribution**: All static HTML/CSS/JS/Media assets (`/_astro/*`, `/custom/*`, `/images/*`, `/certificates/*`) are distributed across Cloudflare's global Anycast edge network automatically at zero additional cost, absorbing traffic spikes without origin bottlenecks.
+- **Global Anycast Load Distribution**: All static HTML/CSS/JS/Media assets (`/_astro/*`, `/media/*`, `/images/*`, `/certificates/*`) are distributed across Cloudflare's global Anycast edge network automatically at zero additional cost, absorbing traffic spikes without origin bottlenecks.
 - **Origin & Edge Middleware (`functions/_middleware.ts` + `src/middleware.ts` + `public/_headers`)**:
   - Enforces strict `X-Frame-Options: SAMEORIGIN`, `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Resource-Policy: same-origin`, `Strict-Transport-Security`, and strict CSP (`frame-ancestors 'self'`).
   - Rejects automated probe paths (`/.env`, `/.git`, `/wp-login`, etc.), known site-cloning automation signatures (`HTTrack`, `SiteSucker`, `WebCopier`, `nikto`, `sqlmap`), and cross-origin `POST /api/contact` submissions.
@@ -26,7 +26,7 @@ Before promoting a build to production:
 1. GitHub Actions [`ci.yml`](../.github/workflows/ci.yml) passes cleanly (`verify-build-audit` + `playwright-e2e`).
 2. `npm audit --omit=dev` and `npm audit --audit-level=high` report zero unresolved high/critical advisories.
 3. Preview URL verified across `1440px`, `768px`, and `390px` in both **Light Theme (default)** and user-toggled **Dark Theme**:
-   - Dedicated `/custom/portfolio-intro.mp4` session curtain (zero Skip/Mute controls).
+   - Dedicated `/media/portfolio-intro.mp4` session curtain (zero Skip/Mute controls).
    - Transparent custom `portfolio-favicon.png` and Hero `portfolio-initial-avatar.png`.
    - Resume & CV downloads (`application/pdf`) and 13 certificate PNG viewer modal on mobile & desktop.
    - Landscape 3D carousel with Gold frames on BIS Runner-up + AI Jailbreak Winner and Silver frames on the other 4 certificates.

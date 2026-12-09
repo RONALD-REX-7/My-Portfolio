@@ -584,8 +584,8 @@ async function assertR4ComplianceOnCurrentPage(page: Page, route: string): Promi
   }
   for (const img of audit.images) {
     if (
-      img.src.endsWith('/custom/portfolio-initial-avatar.png') ||
-      img.src.endsWith('/custom/portfolio-favicon.png')
+      img.src.endsWith('/images/brand/portfolio-initial-avatar.png') ||
+      img.src.endsWith('/images/brand/portfolio-favicon.png')
     ) {
       continue;
     }
@@ -682,7 +682,7 @@ test.describe('Tier 1 — Core Feature Coverage (R1–R4)', () => {
 
       const brandLink = header.locator('a[href="/#home"]').first();
       await expect(brandLink).toBeVisible();
-      await expect(brandLink.locator('img[src="/custom/portfolio-favicon.png"]')).toBeVisible();
+      await expect(brandLink.locator('img[src="/images/brand/portfolio-favicon.png"]')).toBeVisible();
       const headerText = await header.innerText();
       expect(headerText).toContain('RONALD REX C H');
       expect(headerText).toContain('Open to Internships');

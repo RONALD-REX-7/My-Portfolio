@@ -67,7 +67,7 @@ describe('Portfolio Data Integrity', () => {
     }
   });
 
-  it('validates unmodified Resume and CV PDFs against source originals via SHA-256', () => {
+  it('validates unmodified Resume and CV PDFs in public/documents/ via SHA-256', () => {
     expect(PROFESSIONAL_DOCUMENTS).toHaveLength(2);
     expect(PROFESSIONAL_DOCUMENTS[0]?.id).toBe('resume');
     expect(PROFESSIONAL_DOCUMENTS[1]?.id).toBe('cv');
@@ -75,23 +75,14 @@ describe('Portfolio Data Integrity', () => {
     for (const doc of PROFESSIONAL_DOCUMENTS) {
       expect(() => ProfessionalDocumentSchema.parse(doc)).not.toThrow();
 
-      const sourceFile = path.resolve(process.cwd(), doc.sourcePath);
       const publicFile = path.resolve(process.cwd(), 'public', decodeURIComponent(doc.href).replace(/^\//, ''));
-
-      expect(fs.existsSync(sourceFile), `Missing source PDF: ${sourceFile}`).toBe(true);
       expect(fs.existsSync(publicFile), `Missing public PDF: ${publicFile}`).toBe(true);
 
-      const sourceBuf = fs.readFileSync(sourceFile);
       const publicBuf = fs.readFileSync(publicFile);
-
       expect(publicBuf.subarray(0, 5).toString('ascii')).toBe('%PDF-');
       expect(publicBuf.byteLength).toBe(doc.bytes);
-      expect(sourceBuf.byteLength).toBe(doc.bytes);
 
-      const sourceSha = crypto.createHash('sha256').update(sourceBuf).digest('hex').toUpperCase();
       const publicSha = crypto.createHash('sha256').update(publicBuf).digest('hex').toUpperCase();
-
-      expect(sourceSha).toBe(doc.sha256);
       expect(publicSha).toBe(doc.sha256);
     }
   });
