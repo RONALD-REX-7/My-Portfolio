@@ -1058,7 +1058,7 @@ test.describe('Tier 2 — Boundary, Contrast, Reduced-Motion & R4 Negative Guard
     if (viewport && viewport.width < 768) {
       await page.emulateMedia({ reducedMotion: 'no-preference' });
       await page.goto('/', { waitUntil: 'load' });
-      const mobileAvatar = page.locator('#hero-initial-avatar').first();
+      const mobileAvatar = page.locator('#hero-signature-sculpture, #hero-initial-avatar').first();
       await expect(mobileAvatar).toBeVisible();
       const mobileBox = await mobileAvatar.boundingBox();
       expect(mobileBox).not.toBeNull();
