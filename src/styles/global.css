@@ -38,13 +38,29 @@
     background: rgba(30, 78, 140, 0.48);
   }
 
-  html[data-theme-transition="true"] body {
-  animation: rr-theme-fade 380ms var(--ease-expo) both;
+  html[data-theme-transition="true"] *,
+html[data-theme-transition="true"] *::before,
+html[data-theme-transition="true"] *::after {
+  transition-property: background-color, color, border-color, box-shadow, fill, stroke !important;
+  transition-duration: 480ms !important;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+html[data-theme-transition="true"] #rr-cursor-layer,
+html[data-theme-transition="true"] #rr-cursor-layer *,
+html[data-theme-transition="true"] [data-theme-toggle],
+html[data-theme-transition="true"] [data-theme-toggle] * {
+  transition-property: none !important;
+  transition-duration: 0ms !important;
+}
+
+html[data-theme-transition="true"] body {
+  animation: rr-theme-fade 480ms var(--ease-expo) both;
 }
 
 @keyframes rr-theme-fade {
   0% {
-    opacity: 0.86;
+    opacity: 0.9;
   }
   100% {
     opacity: 1;
@@ -244,13 +260,29 @@
   animation: rr-blink-green 1.35s ease-in-out infinite;
 }
 
+html[data-theme-transition="true"] *,
+html[data-theme-transition="true"] *::before,
+html[data-theme-transition="true"] *::after {
+  transition-property: background-color, color, border-color, box-shadow, fill, stroke !important;
+  transition-duration: 480ms !important;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+html[data-theme-transition="true"] #rr-cursor-layer,
+html[data-theme-transition="true"] #rr-cursor-layer *,
+html[data-theme-transition="true"] [data-theme-toggle],
+html[data-theme-transition="true"] [data-theme-toggle] * {
+  transition-property: none !important;
+  transition-duration: 0ms !important;
+}
+
 html[data-theme-transition="true"] body {
-  animation: rr-theme-fade 380ms var(--ease-expo) both;
+  animation: rr-theme-fade 480ms var(--ease-expo) both;
 }
 
 @keyframes rr-theme-fade {
   0% {
-    opacity: 0.86;
+    opacity: 0.9;
   }
   100% {
     opacity: 1;
