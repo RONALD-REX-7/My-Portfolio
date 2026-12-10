@@ -237,7 +237,7 @@ export function ContactForm({ turnstileSiteKey = '' }: ContactFormProps) {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Your full name"
-            className="w-full rounded-lg border border-[var(--border-strong)] bg-white px-3.5 py-2.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]"
+            className="w-full rounded-lg border border-[var(--border-strong)] bg-white px-3.5 py-2.5 text-sm text-[#0F1B33] placeholder:text-[#5B6478]"
           />
         </div>
 
@@ -255,7 +255,7 @@ export function ContactForm({ turnstileSiteKey = '' }: ContactFormProps) {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@company.com"
-            className="w-full rounded-lg border border-[var(--border-strong)] bg-white px-3.5 py-2.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]"
+            className="w-full rounded-lg border border-[var(--border-strong)] bg-white px-3.5 py-2.5 text-sm text-[#0F1B33] placeholder:text-[#5B6478]"
           />
         </div>
       </div>
@@ -274,7 +274,7 @@ export function ContactForm({ turnstileSiteKey = '' }: ContactFormProps) {
           value={subject}
           onChange={(e) => setSubject(e.target.value)}
           placeholder="Internship inquiry, Embedded/IoT role, or collaboration"
-          className="w-full rounded-lg border border-[var(--border-strong)] bg-white px-3.5 py-2.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]"
+          className="w-full rounded-lg border border-[var(--border-strong)] bg-white px-3.5 py-2.5 text-sm text-[#0F1B33] placeholder:text-[#5B6478]"
         />
       </div>
 
@@ -292,7 +292,7 @@ export function ContactForm({ turnstileSiteKey = '' }: ContactFormProps) {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Share details about the opportunity, project, or question..."
-          className="w-full rounded-lg border border-[var(--border-strong)] bg-white px-3.5 py-2.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]"
+          className="w-full rounded-lg border border-[var(--border-strong)] bg-white px-3.5 py-2.5 text-sm text-[#0F1B33] placeholder:text-[#5B6478]"
         />
       </div>
 
