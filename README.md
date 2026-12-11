@@ -1,64 +1,98 @@
-# RONALD REX C H — Engineering Portfolio
+<div align="center">
 
-**Live Portfolio:** [https://ronaldrex-portfolio.pages.dev/](https://ronaldrex-portfolio.pages.dev/)
+<img src="./public/images/brand/readme-hero.svg" alt="RONALD REX C H Engineering Portfolio" width="100%" />
 
-Personal engineering portfolio for **RONALD REX C H** (B.E. Electronics & Communication Engineering undergraduate, expected May 2028, Chennai, Tamil Nadu, India), focused on **Embedded Systems, Cloud Computing, IoT, Cybersecurity, and Edge AI / TinyML**.
+<br />
+
+<a href="https://ronaldrex-portfolio.pages.dev/">
+  <img src="https://readme-typing-svg.demolab.com?font=Georgia&weight=700&size=20&duration=2800&pause=900&color=1746B5&center=true&vCenter=true&width=680&lines=Embedded+Systems+%26+Deterministic+Firmware;Cloud+Computing+(4+Active+AWS+Certifications);IoT+Telemetry+%26+Sub-GHz+LoRa+Pipelines;Edge+AI+%26+TinyML+Anomaly+Detection" alt="Focus Areas Typing Animation" />
+</a>
+
+<br />
+
+[![Live Portfolio](https://img.shields.io/badge/Live_Portfolio-ronaldrex--portfolio.pages.dev-1746B5?style=for-the-badge&logo=cloudflarepages&logoColor=white)](https://ronaldrex-portfolio.pages.dev/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-in%2Fron--rex-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ron-rex)
+[![AWS Builder Center](https://img.shields.io/badge/AWS_Builder-ronaldrex-FF9900?style=for-the-badge&logo=amazonaws&logoColor=111111)](https://builder.aws.com/community/ronaldrex)
+[![Credly](https://img.shields.io/badge/Credly-4_AWS_Certs-D6B44A?style=for-the-badge&logo=credly&logoColor=111111)](https://www.credly.com/users/ronaldrex)
+
+<br />
+
+<a href="https://ronaldrex-portfolio.pages.dev/">
+  <img src="https://ronaldrex-portfolio.pages.dev/og-preview.png" alt="RONALD REX C H Portfolio Preview" width="88%" />
+</a>
+
+</div>
 
 ---
 
-## Featured Systems & Deep Case Studies
+## About
+
+Personal engineering portfolio for **RONALD REX C H** (B.E. Electronics and Communication Engineering undergraduate, expected May 2028, S.A. Engineering College, Chennai, India), focused on **Embedded Systems, Cloud Computing, IoT, and Edge AI / TinyML**.
+
+---
+
+## 1 - Featured Systems & Deep Case Studies
 
 | # | System | Domain | Maturity Stage | Case Study |
 | :--- | :--- | :--- | :--- | :--- |
-| 01 | **MINE GUARD (SIH26025)** | Mine Subsidence Edge AI & LoRa Telemetry | Prototype / Software | [/projects/sih26025/](https://ronaldrex-portfolio.pages.dev/projects/sih26025/) |
-| 02 | **LumaGuard** | Deterministic ATmega328P Optical Safety Monitor | Hardware Bench Tested (Stage 4) | [/projects/lumaguard/](https://ronaldrex-portfolio.pages.dev/projects/lumaguard/) |
-| 03 | **QUARTZSENTRY** | 16-Cell Li-Ion Thermal Runaway Early-Warning Engine | Simulation / Prototype | [/projects/quartzsentry/](https://ronaldrex-portfolio.pages.dev/projects/quartzsentry/) |
-| 04 | **EmbeddedLab OS** | Virtualized Microcontroller & Bus Lab Platform | Software Tested (169+ Vitest) | [/projects/embeddedlab-os/](https://ronaldrex-portfolio.pages.dev/projects/embeddedlab-os/) |
+| 1 | **MINE GUARD (SIH26025)** | Mine Subsidence Edge AI & LoRa Telemetry | Stage 2-3: Firmware & Software Prototype | [/projects/sih26025/](https://ronaldrex-portfolio.pages.dev/projects/sih26025/) |
+| 2 | **LumaGuard** | Deterministic ATmega328P Optical Safety Monitor | Stage 4: Hardware Bench Tested | [/projects/lumaguard/](https://ronaldrex-portfolio.pages.dev/projects/lumaguard/) |
+| 3 | **QUARTZSENTRY** | 16-Cell Li-Ion Thermal Runaway Early-Warning Engine | Stage 3: Software Tested / Demonstrator | [/projects/quartzsentry/](https://ronaldrex-portfolio.pages.dev/projects/quartzsentry/) |
+| 4 | **EmbeddedLab OS** | Virtualized Microcontroller & Bus Lab Platform | Stage 3: Software Tested (169+ Vitest) | [/projects/embeddedlab-os/](https://ronaldrex-portfolio.pages.dev/projects/embeddedlab-os/) |
 
 ---
 
-## Architecture & Tech Stack
-- **Framework:** Astro (`output: 'static'` + Cloudflare Pages Functions) + React 19 (selective client islands)
-- **Typography & Design System:** `Times New Roman` (editorial headings) + `Arial` (body/UI/labels), Light & Dark themes toggled via the animated **Solar Eclipse** theme switch ([`src/components/ThemeToggle.tsx`](src/components/ThemeToggle.tsx))
-- **Motion, Cursor & 3D:** Lightweight WebGL2 telemetry sculpture ([`src/lib/webglTelemetryEngine.ts`](src/lib/webglTelemetryEngine.ts)), desktop fine-pointer glacial crystal cursor ([`src/lib/customCursor.ts`](src/lib/customCursor.ts)), session-once varied scroll reveals ([`src/lib/revealObserver.ts`](src/lib/revealObserver.ts)), and distinct per-button motion variants ([`src/lib/buttonMotion.ts`](src/lib/buttonMotion.ts))
-- **SEO & Discoverability:** Canonical URLs, `robots.txt`, dynamic `/sitemap.xml` ([`src/pages/sitemap.xml.ts`](src/pages/sitemap.xml.ts)), Schema.org JSON-LD (`Person`, `WebSite`, `ProfilePage`, `CreativeWork`, `BreadcrumbList`), and Open Graph / Twitter Card metadata
-- **Contact Delivery:** Cloudflare Pages Function (`functions/api/contact.ts`) with Zod validation, optional Turnstile verification, and Resend email delivery
-- **CI/CD & Hosting:** Public GitHub repository ([`RONALD-REX-7/My-Portfolio`](https://github.com/RONALD-REX-7/My-Portfolio)), GitHub Actions CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)), Dependabot ([`.github/dependabot.yml`](.github/dependabot.yml)), and Cloudflare Pages production hosting at [`ronaldrex-portfolio.pages.dev`](https://ronaldrex-portfolio.pages.dev/)
+## 2 - Architecture & Tech Stack
 
-## Project Structure
+<div align="center">
+  <img src="https://skillicons.dev/icons?i=astro,react,ts,tailwind,threejs,cloudflare,aws,vitest,githubactions&theme=light" alt="Portfolio Tech Stack" />
+</div>
+
+- **Framework:** Astro (`output: 'static'` + Cloudflare Pages Functions) + React 19 (selective client islands)
+- **Design System:** `Times New Roman` (editorial headings) + `Arial` (body/UI), Light & Dark themes toggled via the swipable **Solar Eclipse** switch ([`src/components/ThemeToggle.tsx`](src/components/ThemeToggle.tsx)) with 550ms Radial Eclipse View Transitions ([`src/lib/themeTransition.ts`](src/lib/themeTransition.ts))
+- **3D & Motion:** Interactive **Vortexa Prism** Three.js + GLSL signature sculpture ([`src/lib/signatureSculptureEngine.ts`](src/lib/signatureSculptureEngine.ts)), 0ms crystal cursor with water-ripple clicks ([`src/lib/customCursor.ts`](src/lib/customCursor.ts)), session-once scroll reveals ([`src/lib/revealObserver.ts`](src/lib/revealObserver.ts)), and per-button motion variants ([`src/lib/buttonMotion.ts`](src/lib/buttonMotion.ts))
+- **SEO, AEO/GEO & Standards:** Canonical URLs, `robots.txt`, `llms.txt`, `/sitemap.xml` ([`src/pages/sitemap.xml.ts`](src/pages/sitemap.xml.ts)), Schema.org JSON-LD (`Person`, `WebSite`, `WebPage`, `ProfilePage`, `CreativeWork`, `EducationalOccupationalCredential`, `BreadcrumbList`), `site.webmanifest`, and `.well-known/security.txt`
+- **Contact Delivery:** Cloudflare Pages Function (`functions/api/contact.ts`) with Zod validation, Turnstile verification, and Resend email delivery
+- **CI/CD & Hosting:** Public GitHub repository ([`RONALD-REX-7/My-Portfolio`](https://github.com/RONALD-REX-7/My-Portfolio)), GitHub Actions CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)), and Cloudflare Pages production hosting at [`ronaldrex-portfolio.pages.dev`](https://ronaldrex-portfolio.pages.dev/)
+
+---
+
+## 3 - Project Structure
+
 ```text
 .github/
   dependabot.yml      # Weekly automated npm and GitHub Actions security updates
   workflows/ci.yml    # Typecheck, lint, spellcheck, unit tests, E2E, build & audit CI
 docs/
-  ARCHITECTURE.md     # Rendering architecture, WebGL2 trade-offs & security headers
+  ARCHITECTURE.md     # Rendering architecture, Three.js trade-offs & security headers
   DEPLOYMENT.md       # Controlled production promotion & rollback runbook
   DESIGN_SYSTEM.md    # Typography, color & layout token specification
 functions/
   api/contact.ts      # Cloudflare Pages Function for Resend contact delivery
 src/
-  components/         # Hero WebGL2/SVG stage, Solar Eclipse toggle, ContactForm, credentials UI
+  components/         # 3D Vortexa Prism stage, Solar Eclipse toggle, ContactForm, credentials UI
   data/               # Zod-validated profile, 4 case studies, 13 certificates & 2 PDFs
   layouts/            # BaseLayout (navigation, intro video, Contact section, Footer, SEO JSON-LD)
-  lib/                # WebGL2 engine, custom cursor, scroll reveal observer, button motion
+  lib/                # Three.js sculpture engine, custom cursor, scroll reveals, button motion, analytics
   pages/              # Home, About, Projects (+ [slug]), Credentials, sitemap.xml
   styles/             # Centralised design tokens & accessible base CSS
 public/
   _headers            # Cloudflare security headers, CSP & cache control rules
   certificates/       # 13 original credential PDFs/images (dynamic viewport-fit modal)
   documents/          # Verified Resume & CV PDFs
-  robots.txt          # Googlebot directives & sitemap discovery
+  images/brand/       # Brand favicon & reduced-motion fallback mark
+  media/              # Session intro video
+  llms.txt            # Machine-readable summary for AI answer engines
+  robots.txt          # Search & AI crawler directives + sitemap discovery
 tests/
   unit/               # Vitest schema, contact API, SEO & SHA-256 PDF integrity tests
-  e2e/                # Playwright responsive, contrast, accessibility & UI E2E
+  e2e/                # Playwright responsive, contrast, accessibility & UI E2E (5 viewports)
 ```
 
-## Privacy & Verification Boundaries
-- **Verified Evidence Separation:** All project case studies explicitly distinguish hardware bench-tested builds (e.g., LumaGuard on ATmega328P) from firmware prototypes and deterministic software simulations.
-- **Controlled Document Policy:** Only `RONALD REX RESUME.pdf` and `RONALD REX CV.pdf` in `public/documents/` expose website download controls; all 13 credentials in `public/certificates/` remain view-only via the dynamic viewport-fit modal inspector.
-- **Metadata Hygiene:** Private phone details and CGPA remain strictly inside the authorized Resume and CV PDFs and are omitted from HTML copy, meta tags, and JSON-LD.
+---
 
-## Local Development & Verification Commands
+## 4 - Local Development & Verification
+
 ```bash
 npm install
 cp .env.example .env
@@ -66,3 +100,7 @@ npm run dev           # Start local Astro dev server
 npm run verify        # Run check, lint, spellcheck, Vitest unit tests & production build
 npm run test:e2e      # Playwright E2E across desktop, laptop, tablet, and mobile viewports
 ```
+
+<div align="center">
+  <img src="./public/images/brand/readme-divider.svg" alt="Portfolio Divider" width="100%" />
+</div>

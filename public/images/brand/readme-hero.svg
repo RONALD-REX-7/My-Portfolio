@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="RONALD REX C H Engineering Portfolio">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF8FC"/>
+      <stop offset="48%" stop-color="#F4E3F7"/>
+      <stop offset="100%" stop-color="#FAF8FC"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D6B44A"/>
+      <stop offset="50%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#D99AA8"/>
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1746B5"/>
+      <stop offset="60%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#C4B5FD"/>
+    </linearGradient>
+    <radialGradient id="aura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#D99AA8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FAF8FC" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="320" rx="18" fill="url(#bgGrad)" stroke="#D6B44A" stroke-width="2"/>
+  <rect x="10" y="10" width="1180" height="300" rx="14" fill="none" stroke="#C7CDD6" stroke-width="1" stroke-opacity="0.7"/>
+
+  <!-- Left Editorial Identity -->
+  <text x="64" y="112" font-family="Times New Roman, Georgia, serif" font-size="46" font-weight="700" fill="#0F1B33" letter-spacing="1.2">RONALD REX C H</text>
+  <rect x="64" y="130" width="220" height="3" rx="1.5" fill="url(#goldGrad)">
+    <animate attributeName="width" values="180;260;180" dur="4s" repeatCount="indefinite"/>
+  </rect>
+  <text x="64" y="168" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#1746B5">Embedded Systems · Cloud Computing · IoT · Edge AI</text>
+  <text x="64" y="200" font-family="Arial, sans-serif" font-size="15" fill="#475569">B.E. ECE Undergraduate (2028) · S.A. Engineering College, Chennai</text>
+
+  <!-- Status Pill -->
+  <rect x="64" y="228" width="215" height="34" rx="17" fill="#ECFDF5" stroke="#16834A" stroke-opacity="0.45" stroke-width="1.2"/>
+  <circle cx="84" cy="245" r="5" fill="#22C55E">
+    <animate attributeName="opacity" values="1;0.35;1" dur="1.6s" repeatCount="indefinite"/>
+  </circle>
+  <text x="98" y="250" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#166534">Open to Internships</text>
+
+  <!-- Right Animated Vortexa Prism Sculpture -->
+  <g transform="translate(960, 160)">
+    <circle r="118" fill="url(#aura)"/>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,-6;0,6;0,-6" dur="4.5s" repeatCount="indefinite"/>
+      <ellipse rx="88" ry="34" fill="none" stroke="url(#blueGrad)" stroke-width="3" opacity="0.88">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse rx="76" ry="30" fill="none" stroke="url(#goldGrad)" stroke-width="2.6" opacity="0.85">
+        <animateTransform attributeName="transform" type="rotate" from="60" to="-300" dur="11s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse rx="64" ry="26" fill="none" stroke="#D99AA8" stroke-width="2.4" opacity="0.82">
+        <animateTransform attributeName="transform" type="rotate" from="120" to="480" dur="9s" repeatCount="indefinite"/>
+      </ellipse>
+      <polygon points="0,-34 26,0 0,34 -26,0" fill="url(#blueGrad)" fill-opacity="0.35" stroke="#1746B5" stroke-width="1.8">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/>
+      </polygon>
+    </g>
+    <!-- Floating Particles -->
+    <circle cx="-85" cy="-45" r="3" fill="#1746B5" opacity="0.7">
+      <animate attributeName="cy" values="-45;-58;-45" dur="3.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="88" cy="40" r="3.5" fill="#D6B44A" opacity="0.85">
+      <animate attributeName="cy" values="40;26;40" dur="2.8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="65" cy="-65" r="2.5" fill="#D99AA8" opacity="0.8">
+      <animate attributeName="cx" values="65;76;65" dur="3.6s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</svg>
