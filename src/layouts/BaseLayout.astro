@@ -100,7 +100,7 @@ const personSchema = {
 const websiteSchema = {
   '@type': 'WebSite',
   '@id': `${productionOrigin}/#website`,
-  name: `${SITE_META.displayName} - Engineering Portfolio`,
+  name: 'Ronald Rex',
   alternateName: ['Ronald Rex Portfolio', 'Ronald Rex C H Portfolio', 'RONALD REX Portfolio'],
   url: `${productionOrigin}/`,
   publisher: { '@id': `${productionOrigin}/#person` },
@@ -198,7 +198,7 @@ function isNavActive(sectionId: string): boolean {
         }
       })();
     </script>
-    <meta property="og:site_name" content={`${SITE_META.displayName} Portfolio`} />
+    <meta property="og:site_name" content="Ronald Rex" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
