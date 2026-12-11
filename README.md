@@ -1,55 +1,62 @@
 <div align="center">
 
-# RONALD REX C H - Engineering Portfolio
-
-**ECE Undergraduate (Class of 2028) | Embedded Systems | Cloud Computing | IoT | Edge AI / TinyML**
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:F4E3F7,50:1746B5,100:D6B44A&height=170&section=header&text=RONALD%20REX%20C%20H&fontSize=42&fontColor=0F1B33&animation=fadeIn&fontAlignY=38&desc=Engineering%20Portfolio%20%7C%20Embedded%20Systems%2C%20Cloud%2C%20IoT%20%26%20Edge%20AI&descAlignY=60&descSize=16" alt="RONALD REX C H Engineering Portfolio Banner" width="100%" />
 
 <a href="https://ronaldrex-portfolio.pages.dev/">
-  <img src="public/og-preview.png" alt="RONALD REX C H Engineering Portfolio Preview" width="760" />
+  <img src="https://readme-typing-svg.demolab.com?font=Georgia&weight=700&size=20&duration=2800&pause=900&color=1746B5&center=true&vCenter=true&width=680&lines=Embedded+Systems+%26+Deterministic+Firmware;Cloud+Computing+(4+Active+AWS+Certifications);IoT+Telemetry+%26+Sub-GHz+LoRa+Pipelines;Edge+AI+%26+TinyML+Anomaly+Detection" alt="Focus Areas Typing Animation" />
 </a>
 
-<br /><br />
+<br />
+
+[![Live Portfolio](https://img.shields.io/badge/Live_Portfolio-ronaldrex--portfolio.pages.dev-1746B5?style=for-the-badge&logo=cloudflarepages&logoColor=white)](https://ronaldrex-portfolio.pages.dev/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-in%2Fron--rex-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ron-rex)
+[![AWS Builder Center](https://img.shields.io/badge/AWS_Builder-ronaldrex-FF9900?style=for-the-badge&logo=amazonaws&logoColor=111111)](https://builder.aws.com/community/ronaldrex)
+[![Credly](https://img.shields.io/badge/Credly-4_AWS_Certs-D6B44A?style=for-the-badge&logo=credly&logoColor=111111)](https://www.credly.com/users/ronaldrex)
+
+<br />
 
 <a href="https://ronaldrex-portfolio.pages.dev/">
-  <img src="https://img.shields.io/badge/Explore_Live_Portfolio-1746B5?style=for-the-badge&logo=cloudflarepages&logoColor=white" alt="Explore Live Portfolio" />
-</a>
-<a href="https://www.linkedin.com/in/ron-rex">
-  <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-</a>
-<a href="https://builder.aws.com/community/ronaldrex">
-  <img src="https://img.shields.io/badge/AWS_Builder_Center-232F3E?style=for-the-badge&logo=amazonaws&logoColor=FF9900" alt="AWS Builder Center" />
-</a>
-<a href="https://www.credly.com/users/ronaldrex">
-  <img src="https://img.shields.io/badge/Credly_Badges-FF6B00?style=for-the-badge&logo=credly&logoColor=white" alt="Credly" />
-</a>
-<a href="https://github.com/RONALD-REX-7">
-  <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
+  <img src="https://ronaldrex-portfolio.pages.dev/og-preview.png" alt="RONALD REX C H Portfolio Preview" width="88%" />
 </a>
 
 </div>
 
 ---
 
-Personal engineering portfolio for **RONALD REX C H** (B.E. Electronics & Communication Engineering undergraduate, expected May 2028, Chennai, Tamil Nadu, India), focused on **Embedded Systems, Cloud Computing, IoT, and Edge AI / TinyML**.
+## About
 
-## Featured Systems & Deep Case Studies
+Personal engineering portfolio for **RONALD REX C H** (B.E. Electronics and Communication Engineering undergraduate, expected May 2028, S.A. Engineering College, Chennai, India), focused on **Embedded Systems, Cloud Computing, IoT, and Edge AI / TinyML**.
+
+---
+
+## 1 - Featured Systems & Deep Case Studies
 
 | # | System | Domain | Maturity Stage | Case Study |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | **MINE GUARD (SIH26025)** | Mine Subsidence Edge AI & LoRa Telemetry | Prototype / Software | [/projects/sih26025/](https://ronaldrex-portfolio.pages.dev/projects/sih26025/) |
-| 2 | **LumaGuard** | Deterministic ATmega328P Optical Safety Monitor | Hardware Bench Tested (Stage 4) | [/projects/lumaguard/](https://ronaldrex-portfolio.pages.dev/projects/lumaguard/) |
-| 3 | **QUARTZSENTRY** | 16-Cell Li-Ion Thermal Runaway Early-Warning Engine | Simulation / Prototype | [/projects/quartzsentry/](https://ronaldrex-portfolio.pages.dev/projects/quartzsentry/) |
-| 4 | **EmbeddedLab OS** | Virtualized Microcontroller & Bus Lab Platform | Software Tested (169+ Vitest) | [/projects/embeddedlab-os/](https://ronaldrex-portfolio.pages.dev/projects/embeddedlab-os/) |
+| 1 | **MINE GUARD (SIH26025)** | Mine Subsidence Edge AI & LoRa Telemetry | Stage 2-3: Firmware & Software Prototype | [/projects/sih26025/](https://ronaldrex-portfolio.pages.dev/projects/sih26025/) |
+| 2 | **LumaGuard** | Deterministic ATmega328P Optical Safety Monitor | Stage 4: Hardware Bench Tested | [/projects/lumaguard/](https://ronaldrex-portfolio.pages.dev/projects/lumaguard/) |
+| 3 | **QUARTZSENTRY** | 16-Cell Li-Ion Thermal Runaway Early-Warning Engine | Stage 3: Software Tested / Demonstrator | [/projects/quartzsentry/](https://ronaldrex-portfolio.pages.dev/projects/quartzsentry/) |
+| 4 | **EmbeddedLab OS** | Virtualized Microcontroller & Bus Lab Platform | Stage 3: Software Tested (169+ Vitest) | [/projects/embeddedlab-os/](https://ronaldrex-portfolio.pages.dev/projects/embeddedlab-os/) |
 
-## Architecture & Tech Stack
+---
+
+## 2 - Architecture & Tech Stack
+
+<div align="center">
+  <img src="https://skillicons.dev/icons?i=astro,react,ts,tailwind,threejs,cloudflare,aws,vitest,githubactions&theme=light" alt="Portfolio Tech Stack" />
+</div>
+
 - **Framework:** Astro (`output: 'static'` + Cloudflare Pages Functions) + React 19 (selective client islands)
-- **Typography & Design System:** `Times New Roman` (editorial headings) + `Arial` (body/UI/labels), Light & Dark themes toggled via the swipable **Solar Eclipse** switch ([`src/components/ThemeToggle.tsx`](src/components/ThemeToggle.tsx)) with a 550ms Radial Eclipse Expand view transition ([`src/lib/themeTransition.ts`](src/lib/themeTransition.ts))
-- **Motion, Cursor & 3D:** Interactive **Vortexa Prism** Three.js + GLSL Fresnel 3D sculpture ([`src/lib/signatureSculptureEngine.ts`](src/lib/signatureSculptureEngine.ts)), 0ms custom crystal cursor with water-ripple click ([`src/lib/customCursor.ts`](src/lib/customCursor.ts)), session-once scroll reveals ([`src/lib/revealObserver.ts`](src/lib/revealObserver.ts)), and per-button motion variants ([`src/lib/buttonMotion.ts`](src/lib/buttonMotion.ts))
-- **SEO, AEO & Discoverability:** Canonical URLs, `robots.txt`, `llms.txt`, `site.webmanifest`, dynamic `/sitemap.xml` ([`src/pages/sitemap.xml.ts`](src/pages/sitemap.xml.ts)), Schema.org JSON-LD (`Person`, `WebSite`, `WebPage`, `ProfilePage`, `CreativeWork`, `EducationalOccupationalCredential`, `BreadcrumbList`), and Open Graph / Twitter Card metadata
-- **Contact & Security:** Cloudflare Pages Function (`functions/api/contact.ts`) with Zod validation, Turnstile verification, Resend email delivery, edge anti-cloning middleware (`functions/_middleware.ts`), and `/.well-known/security.txt`
-- **CI/CD & Hosting:** Public GitHub repository ([`RONALD-REX-7/My-Portfolio`](https://github.com/RONALD-REX-7/My-Portfolio)), GitHub Actions CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)), Dependabot ([`.github/dependabot.yml`](.github/dependabot.yml)), and Cloudflare Pages production hosting at [`ronaldrex-portfolio.pages.dev`](https://ronaldrex-portfolio.pages.dev/)
+- **Design System:** `Times New Roman` (editorial headings) + `Arial` (body/UI), Light & Dark themes toggled via the swipable **Solar Eclipse** switch ([`src/components/ThemeToggle.tsx`](src/components/ThemeToggle.tsx)) with 550ms Radial Eclipse View Transitions ([`src/lib/themeTransition.ts`](src/lib/themeTransition.ts))
+- **3D & Motion:** Interactive **Vortexa Prism** Three.js + GLSL signature sculpture ([`src/lib/signatureSculptureEngine.ts`](src/lib/signatureSculptureEngine.ts)), 0ms crystal cursor with water-ripple clicks ([`src/lib/customCursor.ts`](src/lib/customCursor.ts)), session-once scroll reveals ([`src/lib/revealObserver.ts`](src/lib/revealObserver.ts)), and per-button motion variants ([`src/lib/buttonMotion.ts`](src/lib/buttonMotion.ts))
+- **SEO, AEO/GEO & Standards:** Canonical URLs, `robots.txt`, `llms.txt`, `/sitemap.xml` ([`src/pages/sitemap.xml.ts`](src/pages/sitemap.xml.ts)), Schema.org JSON-LD (`Person`, `WebSite`, `WebPage`, `ProfilePage`, `CreativeWork`, `EducationalOccupationalCredential`, `BreadcrumbList`), `site.webmanifest`, and `.well-known/security.txt`
+- **Contact Delivery:** Cloudflare Pages Function (`functions/api/contact.ts`) with Zod validation, Turnstile verification, and Resend email delivery
+- **CI/CD & Hosting:** Public GitHub repository ([`RONALD-REX-7/My-Portfolio`](https://github.com/RONALD-REX-7/My-Portfolio)), GitHub Actions CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)), and Cloudflare Pages production hosting at [`ronaldrex-portfolio.pages.dev`](https://ronaldrex-portfolio.pages.dev/)
 
-## Project Structure
+---
+
+## 3 - Project Structure
+
 ```text
 .github/
   dependabot.yml      # Weekly automated npm and GitHub Actions security updates
@@ -59,37 +66,31 @@ docs/
   DEPLOYMENT.md       # Controlled production promotion & rollback runbook
   DESIGN_SYSTEM.md    # Typography, color & layout token specification
 functions/
-  _middleware.ts      # Edge exploit-probe and scraper/cloner protection
   api/contact.ts      # Cloudflare Pages Function for Resend contact delivery
 src/
   components/         # 3D Vortexa Prism stage, Solar Eclipse toggle, ContactForm, credentials UI
   data/               # Zod-validated profile, 4 case studies, 13 certificates & 2 PDFs
   layouts/            # BaseLayout (navigation, intro video, Contact section, Footer, SEO JSON-LD)
-  lib/                # Three.js sculpture engine, theme transition, custom cursor, scroll reveals
+  lib/                # Three.js sculpture engine, custom cursor, scroll reveals, button motion, analytics
   pages/              # Home, About, Projects (+ [slug]), Credentials, sitemap.xml
   styles/             # Centralised design tokens & accessible base CSS
 public/
-  .well-known/        # RFC 9116 security.txt
   _headers            # Cloudflare security headers, CSP & cache control rules
-  _redirects          # Legacy anchor & sitemap-index redirects
   certificates/       # 13 original credential PDFs/images (dynamic viewport-fit modal)
   documents/          # Verified Resume & CV PDFs
-  images/brand/       # Portfolio favicon and reduced-motion fallback emblem
+  images/brand/       # Brand favicon & reduced-motion fallback mark
   media/              # Session intro video
   llms.txt            # Machine-readable summary for AI answer engines
   robots.txt          # Search & AI crawler directives + sitemap discovery
-  site.webmanifest    # Standard web app manifest
 tests/
   unit/               # Vitest schema, contact API, SEO & SHA-256 PDF integrity tests
-  e2e/                # Playwright responsive, contrast, accessibility & UI E2E
+  e2e/                # Playwright responsive, contrast, accessibility & UI E2E (5 viewports)
 ```
 
-## Privacy & Verification Boundaries
-- **Verified Evidence Separation:** All project case studies explicitly distinguish hardware bench-tested builds (e.g., LumaGuard on ATmega328P) from firmware prototypes and deterministic software simulations.
-- **Controlled Document Policy:** Only `RONALD REX RESUME.pdf` and `RONALD REX CV.pdf` in `public/documents/` expose website download controls; all 13 credentials in `public/certificates/` remain view-only via the dynamic viewport-fit modal inspector.
-- **Metadata Hygiene:** Private phone details and CGPA remain strictly inside the authorized Resume and CV PDFs and are omitted from HTML copy, meta tags, and JSON-LD.
+---
 
-## Local Development & Verification Commands
+## 4 - Local Development & Verification
+
 ```bash
 npm install
 cp .env.example .env
@@ -97,3 +98,7 @@ npm run dev           # Start local Astro dev server
 npm run verify        # Run check, lint, spellcheck, Vitest unit tests & production build
 npm run test:e2e      # Playwright E2E across desktop, laptop, tablet, and mobile viewports
 ```
+
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:D6B44A,50:1746B5,100:F4E3F7&height=90&section=footer" alt="Footer Wave" width="100%" />
+</div>
