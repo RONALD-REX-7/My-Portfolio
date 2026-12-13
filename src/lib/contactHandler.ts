@@ -43,6 +43,11 @@ export async function handleContactRequest(
     );
   }
 
+  const contentLength = Number(request.headers.get('content-length') ?? '0');
+  if (Number.isFinite(contentLength) && contentLength > 16_384) {
+    return jsonContactResponse({ ok: false, error: 'Payload too large.' }, 413);
+  }
+
   let rawBody: unknown;
   try {
     rawBody = await request.json();

@@ -15,6 +15,8 @@ declare global {
         options: {
           sitekey: string;
           theme?: 'light' | 'dark' | 'auto';
+          size?: 'normal' | 'compact' | 'flexible';
+          appearance?: 'always' | 'execute' | 'interaction-only';
           callback: (token: string) => void;
           'expired-callback'?: () => void;
         },
@@ -53,7 +55,9 @@ export function ContactForm({ turnstileSiteKey = '' }: ContactFormProps) {
       if (!turnstileRef.current || !window.turnstile || widgetIdRef.current) return;
       widgetIdRef.current = window.turnstile.render(turnstileRef.current, {
         sitekey: turnstileSiteKey,
-        theme: 'light',
+        theme: 'auto',
+        size: 'compact',
+        appearance: 'interaction-only',
         callback: (token: string) => setTurnstileToken(token),
         'expired-callback': () => setTurnstileToken(''),
       });
