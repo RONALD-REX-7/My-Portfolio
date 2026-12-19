@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_META } from '../data/profile';
+---
+
+<BaseLayout
+  title={`Terms of Service | ${SITE_META.displayName}`}
+  description="Terms of Service for Ronald Rex C H's personal engineering portfolio."
+>
+  <section class="mx-auto max-w-[var(--container-narrow)] px-5 py-14 sm:px-8 sm:py-20">
+    <header class="border-b border-[var(--silver)] pb-8">
+      <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--blue-accent)]">
+        Usage Terms
+      </p>
+      <h1 class="mt-2 font-editorial text-3xl font-bold text-[var(--ink-primary)] sm:text-4xl">
+        Terms of Service
+      </h1>
+      <p class="mt-3 text-sm text-[var(--ink-muted)]">
+        Last updated: 13 December 2026 · Operator: {SITE_META.displayName}
+      </p>
+    </header>
+
+    <div class="mt-8 space-y-8 text-sm leading-relaxed text-[var(--ink-secondary)]">
+      <section aria-labelledby="tos-purpose">
+        <h2 id="tos-purpose" class="font-editorial text-xl font-bold text-[var(--ink-primary)]">
+          1. Informational Purpose
+        </h2>
+        <p class="mt-2">
+          This website is a personal engineering portfolio presenting verified academic background,
+          certifications, projects, and technical documentation for {SITE_META.displayName}. No paid products,
+          subscriptions, or commercial services are offered through this site.
+        </p>
+      </section>
+
+      <section aria-labelledby="tos-ip">
+        <h2 id="tos-ip" class="font-editorial text-xl font-bold text-[var(--ink-primary)]">
+          2. Intellectual Property &amp; Third-Party Marks
+        </h2>
+        <p class="mt-2">
+          Original portfolio text, architecture diagrams, and project documentation belong to{' '}
+          {SITE_META.displayName} unless otherwise noted. Third-party trademarks, certification badges (AWS,
+          NPTEL, TANCAM, Pearson, SkillRack), and linked repositories remain the property of their respective
+          owners.
+        </p>
+      </section>
+
+      <section aria-labelledby="tos-use">
+        <h2 id="tos-use" class="font-editorial text-xl font-bold text-[var(--ink-primary)]">
+          3. Acceptable Use
+        </h2>
+        <p class="mt-2">
+          You agree not to abuse the contact form, bypass rate limits or Turnstile security checks, run
+          automated scraping or vulnerability scanners against this site, or submit unlawful, abusive, or
+          confidential third-party information.
+        </p>
+      </section>
+
+      <section aria-labelledby="tos-disclaimer">
+        <h2 id="tos-disclaimer" class="font-editorial text-xl font-bold text-[var(--ink-primary)]">
+          4. Accuracy &amp; Liability Disclaimer
+        </h2>
+        <p class="mt-2">
+          Project maturity labels distinguish between planned concepts, software simulations, bench tests, and
+          field-validated systems. Content is provided &ldquo;as is&rdquo; without warranties of any kind.
+          External links are provided for reference only.
+        </p>
+      </section>
+
+      <section aria-labelledby="tos-contact">
+        <h2 id="tos-contact" class="font-editorial text-xl font-bold text-[var(--ink-primary)]">
+          5. Contact
+        </h2>
+        <p class="mt-2">
+          Questions regarding these terms may be sent to{' '}
+          <a href={`mailto:${SITE_META.email}`} class="font-semibold text-[var(--blue-accent)] underline">
+            {SITE_META.email}
+          </a>.
+        </p>
+      </section>
+    </div>
+  </section>
+</BaseLayout>

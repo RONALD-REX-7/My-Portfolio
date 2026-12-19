@@ -96,6 +96,7 @@ describe('Contact Form Validation & Security', () => {
       subject: 'Embedded Systems Internship',
       message: 'We would like to discuss an internship opportunity in Chennai.',
       turnstileToken: 'test-token-123',
+      consentAccepted: true,
       honeypot: '',
     });
     expect(result.success).toBe(true);

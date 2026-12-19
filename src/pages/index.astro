@@ -44,6 +44,7 @@ import {
   Globe,
   GraduationCap,
   ShieldCheck,
+  Sparkles,
   User,
 } from 'lucide-react';
 
@@ -135,6 +136,15 @@ const AWS_DISPLAY_TITLES = [
             >
               <FileText className="h-4 w-4 text-[var(--blue-accent)]" aria-hidden="true" />
               <span>Resume</span>
+            </button>
+            <button
+              type="button"
+              data-open-vortex
+              data-magnetic
+              class="inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--bg-half-white)] px-3.5 py-2.5 text-sm font-semibold text-[var(--blue-accent)] transition hover:border-[var(--blue-accent)] hover:bg-[var(--ice-surface)]"
+            >
+              <Sparkles className="h-4 w-4 text-[var(--gold)]" aria-hidden="true" />
+              <span>Ask VORTEX AI</span>
             </button>
             <a
               href="#about"

@@ -269,8 +269,8 @@ export const ABOUT_NARRATIVE = {
     'English (Professional)',
     'Telugu (Native)',
     'Tamil (Bilingual)',
-    'Japanese (Elementary · JLPT N5)',
-    'French (Beginner · DELF A2)',
+    'Japanese (Basic)',
+    'French (Basic)',
   ],
 } as const;
 
@@ -318,9 +318,9 @@ export const CV_DOCUMENT: ProfessionalDocument = {
   sourcePath: 'public/documents/RONALD REX CV.pdf',
   format: 'PDF',
   pageCount: 3,
-  bytes: 190145,
-  sizeLabel: '3 pages · 186 KB',
-  sha256: '0861080FCBE1512BB1588171E4C16322F54CB13AC04E937BB4EB09B9CF361132',
+  bytes: 219040,
+  sizeLabel: '3 pages · 214 KB',
+  sha256: '446BD84BB88CF52D90EE6C45E74B18E3758CCBC6FDC30E71972060626F0D2397',
   description:
     'Three-page academic dossier detailing hardware bench tests, software simulations, coursework, awards, and recognitions.',
   ctaLabel: 'Download CV',
