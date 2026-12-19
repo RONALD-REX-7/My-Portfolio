@@ -310,7 +310,6 @@ function isNavActive(sectionId: string): boolean {
           aria-label="Primary navigation"
           class="relative hidden w-full flex-col gap-1.5 border-t border-[var(--border-subtle)] pt-3 md:flex md:w-auto md:flex-row md:items-center md:gap-1 md:border-t-0 md:pt-0"
         >
-          <span id="nav-glide-pill" aria-hidden="true" class="hidden md:block" />
           {navItems.map((item) => {
             const active = isNavActive(item.sectionId);
             return (
@@ -319,10 +318,10 @@ function isNavActive(sectionId: string): boolean {
                 data-nav-section={item.sectionId}
                 aria-current={active ? 'location' : undefined}
                 data-magnetic
-                class={`relative z-10 flex items-center justify-between rounded-[var(--radius-sm)] px-3.5 py-2 text-sm font-semibold transition-colors duration-200 ${
+                class={`relative z-10 flex items-center justify-between rounded-[var(--radius-sm)] px-3.5 py-2 text-sm font-semibold transition-all duration-200 ${
                   active
-                    ? 'bg-[var(--navy-surface)] text-[var(--ink-on-navy)] md:bg-transparent'
-                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                    ? 'bg-[var(--navy-surface)] text-[var(--ink-on-navy)]'
+                    : 'text-[var(--ink-primary)] hover:bg-[var(--bg-half-white)] hover:text-[var(--blue-accent)]'
                 }`}
               >
                 <span>{item.label}</span>
@@ -388,125 +387,9 @@ function isNavActive(sectionId: string): boolean {
             .map((item) => ({ ...item, el: document.getElementById(item.id) }))
             .filter((item) => Boolean(item.el));
 
-          const glidePill = document.getElementById('nav-glide-pill');
-          const primaryOrdered = ['home', 'about', 'projects', 'credentials', 'contact']
-            .map((navId) => ({
-              navId,
-              link: drawer.querySelector(`a[data-nav-section="${navId}"]`),
-            }))
-            .filter((entry) => Boolean(entry.link));
-
-          const sectionBounds = ['home', 'about', 'projects', 'credentials', 'contact']
-            .map((id) => ({ id, el: document.getElementById(id) }))
-            .filter((entry) => Boolean(entry.el));
-
-          let pillCurX = 0;
-          let pillCurY = 0;
-          let pillCurW = 0;
-          let pillCurH = 0;
-          let pillTargetX = 0;
-          let pillTargetY = 0;
-          let pillTargetW = 0;
-          let pillTargetH = 0;
-          let pillInitialized = false;
-          let pillRaf = 0;
-
-          const renderPill = () => {
-            pillRaf = 0;
-            if (!glidePill || window.innerWidth < 768) return;
-            const lerp = 0.22;
-            pillCurX += (pillTargetX - pillCurX) * lerp;
-            pillCurY += (pillTargetY - pillCurY) * lerp;
-            pillCurW += (pillTargetW - pillCurW) * lerp;
-            pillCurH += (pillTargetH - pillCurH) * lerp;
-            glidePill.style.width = `${pillCurW.toFixed(2)}px`;
-            glidePill.style.height = `${pillCurH.toFixed(2)}px`;
-            glidePill.style.transform = `translate3d(${pillCurX.toFixed(2)}px, ${pillCurY.toFixed(2)}px, 0)`;
-            glidePill.style.opacity = '1';
-
-            const dist =
-              Math.abs(pillTargetX - pillCurX) +
-              Math.abs(pillTargetY - pillCurY) +
-              Math.abs(pillTargetW - pillCurW) +
-              Math.abs(pillTargetH - pillCurH);
-            if (dist > 0.35) {
-              pillRaf = requestAnimationFrame(renderPill);
-            }
-          };
-
-          const setPillTargetRect = (x, y, w, h) => {
-            pillTargetX = x;
-            pillTargetY = y;
-            pillTargetW = w;
-            pillTargetH = h;
-            if (!pillInitialized) {
-              pillInitialized = true;
-              pillCurX = x;
-              pillCurY = y;
-              pillCurW = w;
-              pillCurH = h;
-            }
-            if (!pillRaf) {
-              pillRaf = requestAnimationFrame(renderPill);
-            }
-          };
-
-          const moveGlidePill = (activeEl) => {
-            if (!glidePill || !activeEl || window.innerWidth < 768) return;
-            const navRect = drawer.getBoundingClientRect();
-            const linkRect = activeEl.getBoundingClientRect();
-            setPillTargetRect(
-              linkRect.left - navRect.left,
-              linkRect.top - navRect.top,
-              linkRect.width,
-              linkRect.height,
-            );
-          };
-
-          // Continuously interpolate pill between adjacent tabs as user scrolls
-          const updateContinuousPill = () => {
-            if (!glidePill || window.innerWidth < 768 || primaryOrdered.length === 0 || sectionBounds.length === 0) return;
-            const navRect = drawer.getBoundingClientRect();
-            const probeY = window.scrollY + Math.min(200, window.innerHeight * 0.3);
-            const tops = sectionBounds.map((s) => s.el.getBoundingClientRect().top + window.scrollY);
-            const docMax = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-
-            if (window.scrollY <= 24) {
-              const first = primaryOrdered[0];
-              if (first?.link) moveGlidePill(first.link);
-              return;
-            }
-
-            if (window.scrollY >= docMax - 30) {
-              const last = primaryOrdered[primaryOrdered.length - 1];
-              if (last?.link) moveGlidePill(last.link);
-              return;
-            }
-
-            let idx = 0;
-            for (let i = 0; i < tops.length; i++) {
-              if (probeY >= tops[i]) idx = i;
-            }
-            const nextIdx = Math.min(tops.length - 1, idx + 1);
-            const span = Math.max(1, tops[nextIdx] - tops[idx]);
-            const t = idx === nextIdx ? 0 : Math.max(0, Math.min(1, (probeY - tops[idx]) / span));
-
-            const fromEntry = primaryOrdered.find((p) => p.navId === sectionBounds[idx].id) ?? primaryOrdered[0];
-            const toEntry = primaryOrdered.find((p) => p.navId === sectionBounds[nextIdx].id) ?? fromEntry;
-            const r1 = fromEntry.link.getBoundingClientRect();
-            const r2 = toEntry.link.getBoundingClientRect();
-
-            setPillTargetRect(
-              (r1.left - navRect.left) + (r2.left - r1.left) * t,
-              (r1.top - navRect.top) + (r2.top - r1.top) * t,
-              r1.width + (r2.width - r1.width) * t,
-              r1.height + (r2.height - r1.height) * t,
-            );
-          };
-
-          const regularActiveClasses = ['bg-[var(--navy-surface)]', 'text-[var(--ink-on-navy)]', 'md:bg-transparent'];
-          const regularIdleClasses = ['text-[var(--ink-secondary)]', 'hover:text-[var(--ink-primary)]'];
-          const contactActiveClasses = ['border-[var(--navy-surface)]', 'bg-[var(--navy-surface)]', 'text-[var(--ink-on-navy)]', 'md:bg-transparent'];
+          const regularActiveClasses = ['bg-[var(--navy-surface)]', 'text-[var(--ink-on-navy)]'];
+          const regularIdleClasses = ['text-[var(--ink-primary)]', 'hover:bg-[var(--bg-half-white)]', 'hover:text-[var(--blue-accent)]'];
+          const contactActiveClasses = ['border-[var(--navy-surface)]', 'bg-[var(--navy-surface)]', 'text-[var(--ink-on-navy)]'];
           const contactIdleClasses = ['border-[var(--gold)]', 'bg-[var(--bg-half-white)]', 'text-[var(--ink-primary)]'];
 
           const currentPathName = window.location.pathname || '/';
@@ -543,7 +426,6 @@ function isNavActive(sectionId: string): boolean {
               const atBottom = window.scrollY + window.innerHeight >= docEl.scrollHeight - 40;
               if (atBottom && document.getElementById('contact')) {
                 setActiveNav('contact');
-                updateContinuousPill();
                 return;
               }
 
@@ -559,19 +441,12 @@ function isNavActive(sectionId: string): boolean {
               }
 
               setActiveNav(currentNav);
-              updateContinuousPill();
             };
 
             updateActiveSection();
             window.addEventListener('scroll', updateActiveSection, { passive: true });
-            window.addEventListener('resize', () => {
-              pillInitialized = false;
-              updateActiveSection();
-            }, { passive: true });
+            window.addEventListener('resize', updateActiveSection, { passive: true });
             window.addEventListener('hashchange', updateActiveSection);
-          } else {
-            const cur = drawer.querySelector('a[aria-current="location"]');
-            if (cur) moveGlidePill(cur);
           }
         };
 

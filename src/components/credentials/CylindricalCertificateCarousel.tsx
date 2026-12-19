@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { motion } from 'motion/react';
 import type { Credential } from '../../data/credentials';
 import { CarouselItem } from './CarouselItem';
 import { CarouselControls } from './CarouselControls';
@@ -233,43 +232,7 @@ export function CylindricalCertificateCarousel({ credentials }: CylindricalCerti
         </div>
       </div>
 
-      {/* Open Thumbnail Index Strip displaying all 6 actual certificates simultaneously */}
-      <div className="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6" aria-label="All 6 recognition certificate previews">
-        {credentials.map((cred, idx) => {
-          const isCurrent = idx === activeIndex;
-          return (
-            <motion.button
-              key={cred.id}
-              type="button"
-              onClick={() => rotateToIndex(idx)}
-              whileHover={{ y: -2, scale: 1.02 }}
-              whileTap={{ scale: 0.96 }}
-              transition={{ type: 'spring', stiffness: 420, damping: 24 }}
-              aria-current={isCurrent ? 'true' : undefined}
-              className={`animate-btn-shimmer group flex flex-col overflow-hidden rounded-[var(--radius-sm)] border p-2 text-left transition ${
-                isCurrent
-                  ? 'border-[var(--blue-accent)] bg-[var(--bg-half-white)] ring-1 ring-[var(--blue-accent)]/30'
-                  : 'border-[var(--silver)] bg-[var(--bg-surface-elevated)] hover:border-[var(--blue-accent)]'
-              }`}
-            >
-              {cred.previewImageUrl && (
-                <div className="mb-1.5 overflow-hidden rounded-[var(--radius-xs)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-                  <img
-                    src={cred.previewImageUrl}
-                    alt={`${cred.title} thumbnail`}
-                    loading="eager"
-                    decoding="async"
-                    className="aspect-[4/3] w-full object-contain transition-transform duration-200 group-hover:scale-[1.03]"
-                  />
-                </div>
-              )}
-              <span className="line-clamp-2 text-xs font-semibold leading-tight text-[var(--ink-primary)]">
-                {cred.title}
-              </span>
-            </motion.button>
-          );
-        })}
-      </div>
+      {/* Bottom 6-certificate thumbnail row removed per user preference */}
 
       <CarouselControls
         activeIndex={activeIndex}

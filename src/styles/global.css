@@ -247,26 +247,28 @@ html[data-theme-transition="true"] body {
     linear-gradient(180deg, rgba(18, 23, 43, 0.85) 0%, rgba(13, 17, 32, 1) 48%, rgba(18, 23, 43, 0.85) 100%);
 }
 
-/* Luminous Metallic Accent Utilities (Gold, Silver, Rose Gold, Pearl) */
+/* Luminous Metallic Accent Utilities (Rose Gold, Opalescent, Silver & Gold - zero card shadows) */
 .metallic-gold-glow {
   border-color: var(--gold);
-  box-shadow: var(--glow-gold), var(--shadow-sm);
+  box-shadow: none;
 }
 
 .metallic-silver-glow {
   border-color: var(--silver);
-  box-shadow: var(--glow-silver), var(--shadow-sm);
+  box-shadow: none;
 }
 
 .metallic-rose-glow {
   border-color: var(--rose-gold);
-  box-shadow: var(--glow-rose-gold), var(--shadow-sm);
+  background-image: linear-gradient(135deg, rgba(217, 154, 168, 0.1), rgba(244, 227, 247, 0.14), rgba(199, 205, 214, 0.1));
+  box-shadow: none;
 }
 
 .metallic-pearl-card,
 .metallic-opalescent-glow {
-  border-color: var(--silver);
-  box-shadow: var(--glow-pearl), var(--shadow-xs);
+  border-color: rgba(199, 205, 214, 0.9);
+  background-image: linear-gradient(135deg, rgba(249, 247, 252, 0.85), rgba(244, 227, 247, 0.22), rgba(217, 154, 168, 0.12));
+  box-shadow: none;
 }
 
 @keyframes rr-blink-green {
@@ -465,16 +467,15 @@ html[data-theme-transition="true"] body {
   box-shadow: 0 6px 16px rgba(217, 154, 168, 0.2), 0 0 12px rgba(214, 180, 74, 0.18);
 }
 
-/* Header Centered VORTEX AI Maltese Cross Hover Expand */
+/* Header Centered VORTEX AI Maltese Cross Hover Expand (slower & smoother reveal) */
 .vortex-header-trigger {
   background: transparent;
   border: 1px solid transparent;
   border-radius: 9999px;
   transition:
-    background-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
-    padding 280ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    background-color 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    padding 620ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .vortex-header-trigger .vortex-header-label {
@@ -485,18 +486,17 @@ html[data-theme-transition="true"] body {
   white-space: nowrap;
   margin-left: 0;
   transition:
-    max-width 320ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 240ms ease,
-    margin-left 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    max-width 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1) 80ms,
+    margin-left 620ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .vortex-header-trigger:hover,
 .vortex-header-trigger:focus-visible {
   background-color: rgba(244, 227, 247, 0.85);
-  border-color: var(--gold);
-  padding-left: 0.7rem;
-  padding-right: 0.85rem;
-  box-shadow: 0 0 14px rgba(214, 180, 74, 0.32);
+  border-color: var(--rose-gold);
+  padding-left: 0.75rem;
+  padding-right: 0.9rem;
 }
 
 :root[data-theme='dark'] .vortex-header-trigger:hover,
@@ -506,17 +506,17 @@ html[data-theme-transition="true"] body {
 
 .vortex-header-trigger:hover .vortex-header-label,
 .vortex-header-trigger:focus-visible .vortex-header-label {
-  max-width: 110px;
+  max-width: 118px;
   opacity: 1;
-  margin-left: 0.45rem;
+  margin-left: 0.5rem;
 }
 
 .vortex-header-trigger:hover .vortex-cross-img {
-  transform: rotate(90deg) scale(1.08);
+  transform: rotate(90deg) scale(1.06);
 }
 
 .vortex-cross-img {
-  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Smooth continuous gliding pill indicator behind primary nav links (RAF interpolated) */

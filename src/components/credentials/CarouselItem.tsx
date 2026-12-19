@@ -93,6 +93,8 @@ export function CarouselItem({
         isActive ? 'ring-1 ring-[var(--blue-accent)]/35' : 'cursor-pointer hover:border-[var(--blue-accent)]'
       }`;
 
+  const isBisCard = credential.id === 'bis-world-standards-day';
+
   return (
     <article
       aria-roledescription="slide"
@@ -116,8 +118,8 @@ export function CarouselItem({
       }}
       className={`absolute left-1/2 top-3 flex h-[364px] select-none flex-col justify-between overflow-hidden rounded-[var(--radius-md)] bg-[var(--bg-surface-elevated)] p-3.5 transition-[opacity,transform] duration-500 sm:h-[296px] sm:p-4 ${frameClass}`}
     >
-      {/* Landscape Card Layout: Certificate Image Left (Top on narrow mobile), Details Right */}
-      <div className="flex h-full min-w-0 flex-col gap-3 sm:flex-row sm:items-stretch sm:gap-4">
+      {/* BIS card keeps side-by-side landscape; all other cards use upper half image / lower half text */}
+      <div className={isBisCard ? 'flex h-full min-w-0 flex-col gap-3 sm:flex-row sm:items-stretch sm:gap-4' : 'flex h-full min-w-0 flex-col gap-2.5'}>
         <button
           type="button"
           data-tilt-card
@@ -136,7 +138,11 @@ export function CarouselItem({
               triggerEl: e.currentTarget,
             });
           }}
-          className="animate-btn-shimmer group flex h-[144px] w-full shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--bg-half-white)] p-1.5 text-left transition hover:border-[var(--blue-accent)] sm:h-full sm:w-[46%]"
+          className={
+            isBisCard
+              ? 'animate-btn-shimmer group flex h-[144px] w-full shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--bg-half-white)] p-1.5 text-left transition hover:border-[var(--blue-accent)] sm:h-full sm:w-[46%]'
+              : 'animate-btn-shimmer group flex h-[48%] w-full shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--bg-half-white)] p-1.5 text-left transition hover:border-[var(--blue-accent)]'
+          }
         >
           {credential.previewImageUrl ? (
             <img

@@ -42,19 +42,19 @@ export function initCustomCursor(): () => void {
     rotSpeed: number;
   }
 
-  const PARTICLE_POOL_SIZE = 32;
+  const PARTICLE_POOL_SIZE = 36;
   const particles: Particle[] = [];
   const palette = [
+    'radial-gradient(circle, #FFFFFF 0%, #7DD3FC 48%, #1746B5 100%)',
     'radial-gradient(circle, #FFFFFF 0%, #BAE6FD 52%, #38BDF8 100%)',
-    'radial-gradient(circle, #FFFFFF 0%, #E0F2FE 58%, #60A5FA 100%)',
-    'radial-gradient(circle, #FFFBEB 0%, #FDE68A 52%, #D6B44A 100%)',
-    'radial-gradient(circle, #FDF2F8 0%, #E9D5FF 55%, #93C5FD 100%)',
+    'radial-gradient(circle, #FFFBEB 0%, #FDE68A 48%, #D6B44A 100%)',
+    'radial-gradient(circle, #FDF2F8 0%, #D99AA8 50%, #74A3FF 100%)',
   ];
 
   for (let i = 0; i < PARTICLE_POOL_SIZE; i++) {
     const flake = document.createElement('span');
     const isStar = i % 2 === 0;
-    const size = isStar ? (i % 6 === 0 ? 9 : 7) : i % 3 === 0 ? 8 : 5;
+    const size = isStar ? (i % 6 === 0 ? 14 : 11) : i % 3 === 0 ? 13 : 9;
     const clip = isStar
       ? 'polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%)'
       : 'polygon(50% 0%, 58% 24%, 82% 14%, 72% 38%, 96% 50%, 72% 62%, 82% 86%, 58% 76%, 50% 100%, 42% 76%, 18% 86%, 28% 62%, 4% 50%, 28% 38%, 18% 14%, 42% 24%)';
@@ -112,55 +112,19 @@ export function initCustomCursor(): () => void {
     }
   };
 
-  // Real-cursor-sized (24x24) sharp prismatic blue crystalline arrow SVG modeled after the uploaded image
+  // Exact uploaded crystal-blue cursor PNG at real cursor size (16x28, straight aspect ratio, zero bending)
   const arrowWrapper = document.createElement('div');
   arrowWrapper.style.cssText =
-    'position:fixed;top:0;left:0;width:24px;height:24px;pointer-events:none;will-change:transform;transform-origin:2px 2px;';
-  arrowWrapper.innerHTML = `
-    <svg width="24" height="24" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Prismatic blue crystal cursor">
-      <defs>
-        <linearGradient id="rr-prism-body" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#E0F2FE"/>
-          <stop offset="28%" stop-color="#38BDF8"/>
-          <stop offset="62%" stop-color="#0284C7"/>
-          <stop offset="100%" stop-color="#1D4ED8"/>
-        </linearGradient>
-        <linearGradient id="rr-prism-left" x1="2" y1="2" x2="11" y2="23" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#FFFFFF"/>
-          <stop offset="32%" stop-color="#FDE047"/>
-          <stop offset="56%" stop-color="#22D3EE"/>
-          <stop offset="78%" stop-color="#3B82F6"/>
-          <stop offset="100%" stop-color="#1E3A8A"/>
-        </linearGradient>
-        <linearGradient id="rr-prism-right" x1="3" y1="3" x2="23" y2="14" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#FFFFFF"/>
-          <stop offset="26%" stop-color="#67E8F9"/>
-          <stop offset="52%" stop-color="#F472B6"/>
-          <stop offset="74%" stop-color="#38BDF8"/>
-          <stop offset="100%" stop-color="#1E40AF"/>
-        </linearGradient>
-        <radialGradient id="rr-prism-core" cx="42%" cy="44%" r="48%">
-          <stop offset="0%" stop-color="#FFFFFF"/>
-          <stop offset="45%" stop-color="#38BDF8" stop-opacity="0.95"/>
-          <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-      <!-- Outer crisp silhouette with high-contrast dark bevel -->
-      <path d="M2.5 2L20.5 13.8L13.6 15.2L17.4 23.6L13.8 25.3L10 16.9L5.2 21.8L2.5 2Z" fill="url(#rr-prism-body)" stroke="#0F172A" stroke-width="1.35" stroke-linejoin="round"/>
-      <!-- Left rainbow crystal facet -->
-      <polygon points="3.5,3.4 9.9,15.6 5.9,20.2" fill="url(#rr-prism-left)" fill-opacity="0.92"/>
-      <!-- Right rainbow crystal facet -->
-      <polygon points="3.5,3.4 19,13.5 12.6,14.8" fill="url(#rr-prism-right)" fill-opacity="0.9"/>
-      <!-- Tail sapphire highlight -->
-      <polygon points="10.8,16.1 13.2,15.3 16.4,22.9 14.3,23.9" fill="#0EA5E9" stroke="#E0F2FE" stroke-width="0.45"/>
-      <!-- Inner radiant crystal core burst -->
-      <circle cx="10.2" cy="11.8" r="5" fill="url(#rr-prism-core)"/>
-      <!-- Sharp specular glass edge lines -->
-      <line x1="3.2" y1="3" x2="12.5" y2="14.7" stroke="#FFFFFF" stroke-width="1.05" stroke-linecap="round"/>
-      <line x1="3.2" y1="3" x2="18.2" y2="13.2" stroke="#FFFFFF" stroke-width="0.7" stroke-opacity="0.88"/>
-      <circle cx="3.2" cy="3" r="1.05" fill="#FFFFFF"/>
-    </svg>
-  `;
+    'position:fixed;top:0;left:0;width:16px;height:28px;pointer-events:none;will-change:transform;transform-origin:1px 1px;';
+  const cursorImg = document.createElement('img');
+  cursorImg.src = '/images/brand/crystal-cursor.png';
+  cursorImg.alt = 'Prismatic blue crystal cursor';
+  cursorImg.draggable = false;
+  cursorImg.width = 16;
+  cursorImg.height = 28;
+  cursorImg.style.cssText =
+    'display:block;width:16px;height:28px;object-fit:contain;user-select:none;filter:drop-shadow(0 1px 2px rgba(15,23,42,0.35));';
+  arrowWrapper.appendChild(cursorImg);
 
   overlay.appendChild(arrowWrapper);
   document.body.appendChild(rippleLayer);
@@ -205,12 +169,8 @@ export function initCustomCursor(): () => void {
   };
 
   const syncArrowImmediate = () => {
-    const scale = pressed ? 0.9 : hovering ? 1.12 : 1.0;
-    const tilt = pressed ? -5 : hovering ? -2 : 0;
-    arrowWrapper.style.transform = `translate3d(${mouseX - 2}px, ${mouseY - 2}px, 0) scale(${scale}) rotate(${tilt}deg)`;
-    arrowWrapper.style.filter = isDarkTheme()
-      ? 'drop-shadow(0 0 6px rgba(56,189,248,0.75)) drop-shadow(0 1px 2px rgba(0,0,0,0.65))'
-      : 'drop-shadow(0 1px 4px rgba(15,23,42,0.38)) drop-shadow(0 0 5px rgba(56,189,248,0.45))';
+    const scale = pressed ? 0.92 : hovering ? 1.08 : 1.0;
+    arrowWrapper.style.transform = `translate3d(${mouseX - 1}px, ${mouseY - 1}px, 0) scale(${scale})`;
   };
 
   const updateLiquidSurfaces = () => {
@@ -342,8 +302,8 @@ export function initCustomCursor(): () => void {
     }
 
     const moved = Math.hypot(mouseX - lastSpawnX, mouseY - lastSpawnY);
-    if (moved > 11) {
-      spawnTrailBurst(mouseX + 4, mouseY + 6, moved > 36 ? 2 : 1);
+    if (moved > 8) {
+      spawnTrailBurst(mouseX + 4, mouseY + 8, moved > 28 ? 3 : 2);
       lastSpawnX = mouseX;
       lastSpawnY = mouseY;
     }

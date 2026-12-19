@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Globe, Send, Square, Trash2, X } from 'lucide-react';
+import { Send, Square, Trash2, X } from 'lucide-react';
 import {
   normalizeVortexBaseUrl,
   streamPortfolioVortexChat,
@@ -24,14 +24,6 @@ const STARTER_PROMPTS = [
   'Tell me about the TANCAM SOLIDWORKS internship',
 ];
 
-const LANGUAGES = [
-  { code: 'English', label: 'English' },
-  { code: 'Tamil', label: 'Tamil' },
-  { code: 'Telugu', label: 'Telugu' },
-  { code: 'Japanese', label: 'Japanese' },
-  { code: 'French', label: 'French' },
-];
-
 export function VortexAssistant({
   vortexUrl = '',
   turnstileSiteKey = '',
@@ -47,7 +39,6 @@ export function VortexAssistant({
   );
   const [messages, setMessages] = useState<UiMessage[]>([]);
   const [input, setInput] = useState('');
-  const [language, setLanguage] = useState('English');
   const [isStreaming, setIsStreaming] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [announcement, setAnnouncement] = useState('');
@@ -179,7 +170,6 @@ export function VortexAssistant({
         baseUrl: endpointBase,
         sessionId,
         turnstileToken,
-        preferredLanguage: language || undefined,
         messages: historyForApi,
         signal: controller.signal,
         callbacks: {
@@ -386,28 +376,6 @@ export function VortexAssistant({
               {isConfigured && turnstileSiteKey && (
                 <div ref={turnstileRef} className="min-h-0" aria-label="VORTEX verification" />
               )}
-
-              <div className="mb-2 flex items-center justify-between gap-2 text-[11px] text-[var(--ink-muted)]">
-                <div className="flex items-center gap-1.5">
-                  <Globe className="h-3.5 w-3.5 text-[var(--blue-accent)]" aria-hidden="true" />
-                  <label htmlFor="vortex-drawer-lang" className="sr-only">
-                    Response language
-                  </label>
-                  <select
-                    id="vortex-drawer-lang"
-                    value={language}
-                    onChange={(e) => setLanguage(e.target.value)}
-                    disabled={!isConfigured}
-                    className="rounded border border-[var(--silver)] bg-[var(--bg-surface)] px-2 py-1 text-[11px] text-[var(--ink-primary)]"
-                  >
-                    {LANGUAGES.map((l) => (
-                      <option key={l.label} value={l.code}>
-                        {l.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
 
               <div className="flex items-end gap-2">
                 <textarea

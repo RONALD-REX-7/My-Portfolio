@@ -159,9 +159,9 @@ export function initButtonMotion(): () => void {
     if (!rect.width || !rect.height) return;
     const px = (e.clientX - rect.left) / rect.width - 0.5;
     const py = (e.clientY - rect.top) / rect.height - 0.5;
-    const rotY = (px * 10).toFixed(2);
-    const rotX = (-py * 10).toFixed(2);
-    card.style.transform = `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale3d(1.015, 1.015, 1.015)`;
+    const rotY = (px * 3.8).toFixed(2);
+    const rotX = (-py * 3.8).toFixed(2);
+    card.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale3d(1.008, 1.008, 1.008)`;
   };
 
   const onTiltLeave = (e: PointerEvent) => {

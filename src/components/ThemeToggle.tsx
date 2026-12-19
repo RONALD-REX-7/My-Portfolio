@@ -29,7 +29,7 @@ export function ThemeToggle() {
     if (next === theme) return;
     setColliding(true);
     if (collideTimerRef.current !== null) window.clearTimeout(collideTimerRef.current);
-    collideTimerRef.current = window.setTimeout(() => setColliding(false), 380);
+    collideTimerRef.current = window.setTimeout(() => setColliding(false), 760);
     setTheme(next);
     applyThemeWithTransition(next, toggleBtnRef.current);
   };
@@ -66,9 +66,9 @@ export function ThemeToggle() {
     if (e.currentTarget.hasPointerCapture(e.pointerId)) {
       e.currentTarget.releasePointerCapture(e.pointerId);
     }
-    if (theme === 'light' && dx > 12) {
+    if (theme === 'light' && dx > 8) {
       applyTheme('dark');
-    } else if (theme === 'dark' && dx < -12) {
+    } else if (theme === 'dark' && dx < -8) {
       applyTheme('light');
     }
   };
@@ -143,26 +143,26 @@ export function ThemeToggle() {
       <motion.span
         aria-hidden="true"
         animate={{
-          scale: colliding ? [0.2, 1.85, 0] : 0,
-          opacity: colliding ? [0, 0.95, 0] : 0,
+          scale: colliding ? [0.2, 2.0, 0] : 0,
+          opacity: colliding ? [0, 1, 0] : 0,
         }}
-        transition={{ duration: 0.36, ease: 'easeOut' }}
+        transition={{ duration: 0.72, ease: 'easeInOut' }}
         className="pointer-events-none absolute left-1/2 top-1/2 z-20 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full"
         style={{
           background:
-            'radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(253,224,71,0.75) 45%, rgba(147,197,253,0) 75%)',
+            'radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(253,224,71,0.82) 45%, rgba(147,197,253,0) 75%)',
         }}
       />
 
-      {/* Sliding Sun -> Eclipsed Sun Ellipse Orb: collides & squashes at center while switching */}
+      {/* Sliding Sun -> Eclipsed Sun Ellipse Orb: visibly collides & squashes at center while switching */}
       <motion.span
         aria-hidden="true"
         animate={
           colliding
             ? {
-                x: [isDark ? 0 : 34, 17, orbX],
-                scaleX: [1, 0.68, 1.18, 1],
-                scaleY: [1, 1.32, 0.86, 1],
+                x: [isDark ? 0 : 34, 17, 17, orbX],
+                scaleX: [1, 0.62, 1.28, 1],
+                scaleY: [1, 1.38, 0.76, 1],
               }
             : {
                 x: orbX,
@@ -172,7 +172,7 @@ export function ThemeToggle() {
         }
         transition={
           colliding
-            ? { duration: 0.38, times: [0, 0.45, 1], ease: [0.22, 1, 0.36, 1] }
+            ? { duration: 0.74, times: [0, 0.42, 0.62, 1], ease: [0.22, 1, 0.36, 1] }
             : dragOffset !== 0
               ? { type: 'tween', duration: 0 }
               : { type: 'spring', stiffness: 420, damping: 20 }
