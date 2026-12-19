@@ -40,8 +40,8 @@ test.describe('Portfolio Core Journeys & Responsive Checks', () => {
         bodyFont: getComputedStyle(document.body).fontFamily,
         h1Font: getComputedStyle(document.querySelector('main h1')!).fontFamily,
       }));
-      expect(fontInfo.bodyFont).toMatch(/Arial/i);
-      expect(fontInfo.h1Font).toMatch(/Times New Roman/i);
+      expect(fontInfo.bodyFont).toMatch(/Plus Jakarta Sans Variable/i);
+      expect(fontInfo.h1Font).toMatch(/Newsreader Variable/i);
 
       expect(consoleErrors).toEqual([]);
     });
@@ -57,7 +57,7 @@ test.describe('Portfolio Core Journeys & Responsive Checks', () => {
     await page.locator('#contact').scrollIntoViewIfNeeded();
     await expect(page.locator('form[data-hydrated="true"]')).toBeVisible();
     await page.getByRole('button', { name: /send message/i }).click();
-    await expect(page.getByRole('status')).toContainText(/please enter your name/i);
+    await expect(page.getByRole('alert')).toContainText(/please enter your name/i);
   });
 
   test('respects prefers-reduced-motion on hero visual', async ({ page }) => {

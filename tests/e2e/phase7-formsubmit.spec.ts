@@ -18,6 +18,7 @@ test.describe('Phase 7 & V2 — /api/contact (Resend + Turnstile) & Zero Direct-
     await expect(form.locator('input[name="subject"][required]')).toBeVisible();
     await expect(form.locator('textarea[name="message"][required]')).toBeVisible();
     await expect(form.locator('input[name="honeypot"]')).toHaveCount(1);
+    await expect(form.locator('input[name="consentAccepted"][required]')).toBeVisible();
 
     await expect(contact).not.toContainText(/direct email/i);
     await expect(contact).not.toContainText('ronaldrexch@gmail.com');
@@ -51,6 +52,7 @@ test.describe('Phase 7 & V2 — /api/contact (Resend + Turnstile) & Zero Direct-
     await form.locator('input[name="email"]').fill('recruiter@example.com');
     await form.locator('input[name="subject"]').fill('Embedded Internship Inquiry');
     await form.locator('textarea[name="message"]').fill('Testing Cloudflare /api/contact submission cleanly.');
+    await form.locator('input[name="consentAccepted"]').check();
 
     const submitBtn = form.getByRole('button', { name: /send message/i });
     await submitBtn.evaluate((btn) => {
@@ -85,9 +87,10 @@ test.describe('Phase 7 & V2 — /api/contact (Resend + Turnstile) & Zero Direct-
     await form.locator('input[name="email"]').fill('second@example.com');
     await form.locator('input[name="subject"]').fill('Error Guard Check');
     await form.locator('textarea[name="message"]').fill('Verifying draft preservation on API error.');
+    await form.locator('input[name="consentAccepted"]').check();
     await submitBtn.click();
 
-    await expect(form.getByRole('status')).toContainText(/email delivery unavailable/i);
+    await expect(form.getByRole('alert')).toContainText(/email delivery unavailable/i);
     await expect(form.locator('input[name="name"]')).toHaveValue('Second Tester');
   });
 });
