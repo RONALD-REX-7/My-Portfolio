@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
-import { SignatureSculptureEngine, type SculptureTheme } from '../lib/signatureSculptureEngine';
+import type { SignatureSculptureEngine, SculptureTheme } from '../lib/signatureSculptureEngine';
 
 const LONG_PRESS_MS = 420;
 const MOVE_CANCEL_PX = 10;
@@ -33,61 +33,83 @@ export function SignatureSculpture3D() {
     const container = containerRef.current;
     if (!canvas || !container) return;
 
-    const engine = new SignatureSculptureEngine({
-      canvas,
-      theme: readDocumentTheme(),
-      onReady: () => setReady(true),
-      onError: () => setFallbackMode(true),
-    });
-    engineRef.current = engine;
-
-    const ro = new ResizeObserver((entries) => {
-      const entry = entries[0];
-      if (!entry) return;
-      engine.resize(entry.contentRect.width, entry.contentRect.height);
-    });
-    ro.observe(container);
-
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        engine.setPaused(!entry?.isIntersecting || document.visibilityState !== 'visible');
-      },
-      { threshold: 0.05 },
-    );
-    io.observe(container);
+    let disposed = false;
+    let engine: SignatureSculptureEngine | null = null;
+    let ro: ResizeObserver | null = null;
+    let io: IntersectionObserver | null = null;
+    let themeObserver: MutationObserver | null = null;
 
     const onVisibility = () => {
-      engine.setPaused(document.visibilityState !== 'visible');
+      engine?.setPaused(document.visibilityState !== 'visible');
     };
-    document.addEventListener('visibilitychange', onVisibility);
-
-    const themeObserver = new MutationObserver(() => {
-      engine.setTheme(readDocumentTheme());
-    });
-    themeObserver.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-theme'],
-    });
 
     const onMotionChange = (e: MediaQueryListEvent) => {
       if (e.matches) {
         setFallbackMode(true);
-        engine.dispose();
+        engine?.dispose();
+        engine = null;
         engineRef.current = null;
       }
     };
-    mq.addEventListener('change', onMotionChange);
+
+    void import('../lib/signatureSculptureEngine')
+      .then(({ SignatureSculptureEngine: EngineClass }) => {
+        if (disposed) return;
+        const instance = new EngineClass({
+          canvas,
+          theme: readDocumentTheme(),
+          onReady: () => {
+            if (!disposed) setReady(true);
+          },
+          onError: () => {
+            if (!disposed) setFallbackMode(true);
+          },
+        });
+        engine = instance;
+        engineRef.current = instance;
+
+        ro = new ResizeObserver((entries) => {
+          const entry = entries[0];
+          if (!entry) return;
+          instance.resize(entry.contentRect.width, entry.contentRect.height);
+        });
+        ro.observe(container);
+
+        io = new IntersectionObserver(
+          ([entry]) => {
+            instance.setPaused(!entry?.isIntersecting || document.visibilityState !== 'visible');
+          },
+          { threshold: 0.05 },
+        );
+        io.observe(container);
+
+        document.addEventListener('visibilitychange', onVisibility);
+
+        themeObserver = new MutationObserver(() => {
+          instance.setTheme(readDocumentTheme());
+        });
+        themeObserver.observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ['data-theme'],
+        });
+
+        mq.addEventListener('change', onMotionChange);
+      })
+      .catch(() => {
+        if (!disposed) setFallbackMode(true);
+      });
 
     return () => {
+      disposed = true;
       if (pressTimerRef.current !== null) {
         window.clearTimeout(pressTimerRef.current);
       }
-      ro.disconnect();
-      io.disconnect();
-      themeObserver.disconnect();
+      ro?.disconnect();
+      io?.disconnect();
+      themeObserver?.disconnect();
       document.removeEventListener('visibilitychange', onVisibility);
       mq.removeEventListener('change', onMotionChange);
-      engine.dispose();
+      engine?.dispose();
       engineRef.current = null;
     };
   }, []);
@@ -201,9 +223,14 @@ export function SignatureSculpture3D() {
       className="relative flex aspect-[5/4] w-full max-w-[440px] touch-pan-y select-none items-center justify-center overflow-visible focus-visible:outline-[var(--focus-ring-width)] focus-visible:outline-offset-[var(--focus-ring-offset)] focus-visible:outline-[var(--focus-ring-color)]"
     >
       {!ready && (
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute h-24 w-24 animate-pulse rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.28)_0%,rgba(244,168,184,0.16)_55%,transparent_75%)] blur-md"
+        <img
+          src="/images/brand/portfolio-initial-avatar.png"
+          alt=""
+          width="400"
+          height="400"
+          loading="eager"
+          decoding="async"
+          className="pointer-events-none absolute h-auto max-h-[300px] w-full max-w-[300px] object-contain opacity-90"
         />
       )}
       <canvas

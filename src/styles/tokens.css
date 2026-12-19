@@ -69,10 +69,10 @@
   --status-error-ink: #991B1B;
 
   /* 6. Typography Tokens — Exclusive Times New Roman & Arial */
-  --font-serif: 'Times New Roman', Times, Georgia, serif;
-  --font-sans: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  --font-serif: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans Variable', system-ui, -apple-system, sans-serif;
   --font-display: var(--font-serif);
-  --font-mono: var(--font-sans);
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Calibrated Architectural Type Scale */
   --text-xs: 0.75rem;      /* 12px */

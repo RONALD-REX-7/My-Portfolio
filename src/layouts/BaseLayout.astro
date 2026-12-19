@@ -1,10 +1,15 @@
 ---
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
 import { SITE_META, PUBLIC_PROFILES } from '../data/profile';
 import { AWS_CERTIFICATIONS } from '../data/credentials';
 import SignatureIntro from '../components/SignatureIntro.astro';
 import ContactSection from '../components/ContactSection.astro';
 import { ThemeToggle } from '../components/ThemeToggle';
+import { ConsentManager } from '../components/ConsentManager';
+import { VortexAssistant } from '../components/VortexAssistant';
 
 interface Props {
   title: string;
@@ -41,6 +46,11 @@ const ogImageUrl = ogImage.startsWith('http')
 const cfAnalyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN ?? '';
 const ga4MeasurementId = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID ?? '';
 const gscVerification = import.meta.env.PUBLIC_GSC_VERIFICATION ?? '';
+const vortexUrl = import.meta.env.PUBLIC_VORTEX_URL ?? '';
+const turnstileSiteKey =
+  import.meta.env.PUBLIC_VORTEX_TURNSTILE_SITE_KEY ??
+  import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ??
+  '';
 const isHomepage = normalizedPath === '/';
 const awsBuilderProfile = PUBLIC_PROFILES.find((p) => p.label === 'AWS Builder Center' && p.url);
 const githubProfile = PUBLIC_PROFILES.find((p) => p.label === 'GitHub' && p.url);
@@ -130,6 +140,21 @@ const baseGraph: Record<string, unknown>[] = isHomepage
         description,
         mainEntity: { '@id': `${productionOrigin}/#person` },
       },
+      ...(vortexUrl
+        ? [
+            {
+              '@type': 'SoftwareApplication',
+              '@id': `${vortexUrl}/#software`,
+              name: 'VORTEX AI',
+              applicationCategory: 'DeveloperApplication',
+              operatingSystem: 'Web',
+              url: vortexUrl,
+              author: { '@id': `${productionOrigin}/#person` },
+              description:
+                'Public-mode portfolio AI assistant built on Cloudflare Workers, D1, Workers AI, Turnstile, and SSE streaming.',
+            },
+          ]
+        : []),
       ...extraJsonLd,
     ]
   : [websiteSchema, personSchema, webPageSchema, ...extraJsonLd];
@@ -544,10 +569,31 @@ function isNavActive(sectionId: string): boolean {
 
         <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--silver)] pt-6 text-xs text-[var(--ink-muted)]">
           <p>© {new Date().getFullYear()} {SITE_META.displayName} · Personal &amp; Professional Identification</p>
-          <p>Static-first · Cookie-less analytics · Zero paid trackers</p>
+          <nav aria-label="Legal and privacy" class="flex flex-wrap items-center gap-4">
+            <a href="/privacy/" class="font-medium text-[var(--ink-secondary)] hover:text-[var(--blue-accent)] hover:underline">
+              Privacy Policy
+            </a>
+            <a href="/terms/" class="font-medium text-[var(--ink-secondary)] hover:text-[var(--blue-accent)] hover:underline">
+              Terms of Service
+            </a>
+            <a href="/cookie-notice/" class="font-medium text-[var(--ink-secondary)] hover:text-[var(--blue-accent)] hover:underline">
+              Cookie &amp; Analytics Policy
+            </a>
+            <button
+              type="button"
+              data-open-consent
+              class="font-medium text-[var(--blue-accent)] hover:underline"
+            >
+              Privacy Preferences
+            </button>
+          </nav>
+          <p>Static-first · Consent-gated analytics · No advertising trackers</p>
         </div>
       </div>
     </footer>
+
+    <ConsentManager client:load ga4MeasurementId={ga4MeasurementId} />
+    <VortexAssistant client:idle vortexUrl={vortexUrl} turnstileSiteKey={turnstileSiteKey} />
 
     <script>
       import { initCustomCursor } from '../lib/customCursor';
@@ -593,28 +639,6 @@ function isNavActive(sectionId: string): boolean {
         }
       });
     </script>
-
-    {ga4MeasurementId && (
-      <>
-        <script
-          async
-          src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4MeasurementId)}`}
-        />
-        <script is:inline define:vars={{ ga4MeasurementId }}>
-          window.dataLayer = window.dataLayer || [];
-          function gtag() {
-            // eslint-disable-next-line prefer-rest-params
-            window.dataLayer.push(arguments);
-          }
-          window.gtag = gtag;
-          gtag('js', new Date());
-          gtag('config', ga4MeasurementId, {
-            anonymize_ip: true,
-            allow_google_signals: false,
-          });
-        </script>
-      </>
-    )}
 
     {cfAnalyticsToken && (
       <script

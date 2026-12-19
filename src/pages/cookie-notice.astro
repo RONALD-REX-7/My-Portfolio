@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_META } from '../data/profile';
+---
+
+<BaseLayout
+  title={`Cookie & Analytics Policy | ${SITE_META.displayName}`}
+  description="Analytics preference and tracking policy for Ronald Rex C H's personal portfolio."
+>
+  <section class="mx-auto max-w-[var(--container-narrow)] px-5 py-14 sm:px-8 sm:py-20">
+    <header class="border-b border-[var(--silver)] pb-8">
+      <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--blue-accent)]">
+        Analytics &amp; Site Preferences
+      </p>
+      <h1 class="mt-2 font-editorial text-3xl font-bold text-[var(--ink-primary)] sm:text-4xl">
+        Cookie &amp; Analytics Policy
+      </h1>
+      <p class="mt-3 text-sm text-[var(--ink-muted)]">
+        Last updated: 13 December 2026 · Operator: {SITE_META.displayName}
+      </p>
+    </header>
+
+    <div class="mt-8 space-y-8 text-sm leading-relaxed text-[var(--ink-secondary)]">
+      <section aria-labelledby="cp-necessary">
+        <h2 id="cp-necessary" class="font-editorial text-xl font-bold text-[var(--ink-primary)]">
+          1. Strictly Necessary Site Preferences
+        </h2>
+        <ul class="mt-2 list-disc space-y-2 pl-5">
+          <li>
+            <strong>Theme Preference:</strong> Remembers whether you selected Light or Midnight Slate Dark mode.
+          </li>
+          <li>
+            <strong>Consent Preference (<code>rr_consent_v1</code>):</strong> Remembers your analytics consent
+            choice so you are not prompted repeatedly.
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="cp-optional">
+        <h2 id="cp-optional" class="font-editorial text-xl font-bold text-[var(--ink-primary)]">
+          2. Optional Analytics (Consent-Gated)
+        </h2>
+        <p class="mt-2">
+          When Google Analytics 4 (GA4) is configured on this deployment, it sets analytics identifiers (such as{' '}
+          <code>_ga</code>) to measure aggregate traffic and portfolio interactions. GA4 is{' '}
+          <strong>disabled by default</strong> and is only loaded if you explicitly click &ldquo;Accept
+          Analytics&rdquo;.
+        </p>
+      </section>
+
+      <section aria-labelledby="cp-manage">
+        <h2 id="cp-manage" class="font-editorial text-xl font-bold text-[var(--ink-primary)]">
+          3. Changing or Withdrawing Consent
+        </h2>
+        <p class="mt-2">
+          You can accept, reject, or withdraw analytics consent at any time using the{' '}
+          <button
+            type="button"
+            data-open-consent
+            class="font-semibold text-[var(--blue-accent)] underline"
+          >
+            Privacy &amp; Analytics Preferences
+          </button>{' '}
+          control (also available in the site footer).
+        </p>
+      </section>
+    </div>
+  </section>
+</BaseLayout>

@@ -30,6 +30,19 @@ export async function handleContactRequest(
   cfEnv?: Record<string, string | undefined>,
   metaEnv: Record<string, string | undefined> = {},
 ): Promise<Response> {
+  const originHeader = request.headers.get('Origin');
+  if (originHeader) {
+    try {
+      const parsedOrigin = new URL(originHeader).origin;
+      const expectedOrigin = new URL(request.url).origin;
+      if (parsedOrigin !== expectedOrigin) {
+        return jsonContactResponse({ ok: false, error: 'Untrusted request origin.' }, 403);
+      }
+    } catch {
+      return jsonContactResponse({ ok: false, error: 'Malformed request origin.' }, 403);
+    }
+  }
+
   const clientIp =
     request.headers.get('CF-Connecting-IP') ||
     request.headers.get('X-Forwarded-For')?.split(',')[0]?.trim() ||
@@ -50,7 +63,11 @@ export async function handleContactRequest(
 
   let rawBody: unknown;
   try {
-    rawBody = await request.json();
+    const rawText = await request.text();
+    if (rawText.length > 16_384) {
+      return jsonContactResponse({ ok: false, error: 'Payload too large.' }, 413);
+    }
+    rawBody = JSON.parse(rawText) as unknown;
   } catch {
     return jsonContactResponse({ ok: false, error: 'Invalid JSON request body.' }, 400);
   }
@@ -118,9 +135,9 @@ export async function handleContactRequest(
     );
   }
 
-  const cleanName = sanitizePlainText(data.name);
-  const cleanEmail = sanitizePlainText(data.email);
-  const cleanSubject = sanitizePlainText(data.subject);
+  const cleanName = sanitizePlainText(data.name).replace(/[\r\n]+/g, ' ').trim();
+  const cleanEmail = sanitizePlainText(data.email).replace(/[\r\n]+/g, '').trim();
+  const cleanSubject = sanitizePlainText(data.subject).replace(/[\r\n]+/g, ' ').trim();
   const cleanMessage = sanitizePlainText(data.message);
 
   try {

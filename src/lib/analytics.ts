@@ -1,3 +1,5 @@
+import { readConsentPreference } from '../components/ConsentManager';
+
 export type PortfolioEventName =
   | 'resume_view'
   | 'cv_download'
@@ -13,14 +15,15 @@ declare global {
 }
 
 /**
- * Dispatches non-PII portfolio conversion events to GA4 when configured.
- * Safely no-ops when PUBLIC_GA4_MEASUREMENT_ID is unset.
+ * Dispatches non-PII portfolio conversion events to GA4 ONLY when configured
+ * AND the visitor has explicitly opted into analytics consent.
  */
 export function trackEvent(
   eventName: PortfolioEventName,
   params: Record<string, string | number | boolean> = {},
 ): void {
   if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
+  if (readConsentPreference()?.analytics !== true) return;
   try {
     window.gtag('event', eventName, params);
   } catch {
