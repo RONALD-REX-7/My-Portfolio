@@ -1,64 +1,68 @@
 ---
-/* Redesigned Engineering Direction Map — V2.0 Lavender/Pearl/Royal-Blue/Green/Gold visual architecture */
-import { Cpu, Cloud, Sparkles } from 'lucide-react';
+/* Vertical LinkedIn-Style Engineering Direction Map — Option B1 */
 ---
 
 <figure class="metallic-pearl-card overflow-hidden rounded-[var(--radius-lg)] border border-[var(--gold)] bg-[var(--bg-surface-elevated)] shadow-[var(--shadow-sm)]">
-  <div class="flex items-center justify-between border-b border-[var(--silver)] bg-[var(--bg-half-white)] px-4 py-2.5 text-xs">
-    <span class="font-editorial font-bold text-[var(--ink-primary)]">Engineering Direction Map</span>
+  <div class="flex items-center justify-between gap-2 border-b border-[var(--silver)] bg-[var(--bg-half-white)] px-4 py-2.5 text-xs">
+    <span class="font-editorial text-sm font-bold text-[var(--ink-primary)]">Engineering Direction Map</span>
     <span class="font-semibold text-[var(--blue-accent)]">3 Connected Layers</span>
   </div>
 
-  <div class="space-y-3 p-4 sm:p-5">
-    <!-- Connected 3-Stage Flow -->
-    <div class="grid gap-3 sm:grid-cols-3">
+  <ol class="relative space-y-4 py-5 pl-12 pr-4 sm:pl-14 sm:pr-5">
+    <span
+      aria-hidden="true"
+      class="absolute bottom-8 left-[1.65rem] top-8 w-[2px] bg-[var(--silver)] sm:left-[1.9rem]"
+    />
+
+    <li class="relative">
+      <span
+        aria-hidden="true"
+        class="absolute -left-[2.15rem] top-3 inline-flex h-6 w-6 items-center justify-center rounded-full border-2 border-[var(--bg-surface-elevated)] bg-[var(--blue-accent)] text-[11px] font-bold text-white shadow-[0_0_0_2px_var(--blue-accent)] sm:-left-[2.4rem]"
+      >
+        1
+      </span>
       <a
         href="#embedded-systems"
-        class="group rounded-[var(--radius-md)] border border-[var(--silver)] bg-[var(--bg-surface)] p-3.5 transition hover:border-[var(--blue-accent)] hover:shadow-[var(--glow-opalescent)]"
+        class="block rounded-[var(--radius-md)] border border-[var(--silver)] bg-[var(--bg-surface)] px-4 py-3 transition hover:border-[var(--blue-accent)] hover:shadow-[var(--shadow-sm)]"
       >
-        <div class="flex items-center justify-between gap-2">
-          <span class="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[var(--blue-accent)] text-white">
-            <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
-          </span>
-          <span class="text-xs font-bold text-[var(--blue-accent)]">1 · Hardware</span>
-        </div>
-        <p class="mt-2 font-editorial text-sm font-bold text-[var(--ink-primary)]">Embedded Systems</p>
-        <p class="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">ATmega328P, ESP32-S3, I2C/SPI, interrupts</p>
+        <p class="text-xs font-bold text-[var(--blue-accent)]">1 - Hardware</p>
+        <p class="mt-0.5 font-editorial text-base font-bold text-[var(--ink-primary)]">Embedded Systems</p>
+        <p class="mt-0.5 text-xs leading-relaxed text-[var(--ink-secondary)]">ATmega328P, ESP32-S3, I2C/SPI, interrupts</p>
       </a>
+    </li>
 
+    <li class="relative">
+      <span
+        aria-hidden="true"
+        class="absolute -left-[2.15rem] top-3 inline-flex h-6 w-6 items-center justify-center rounded-full border-2 border-[var(--bg-surface-elevated)] bg-[var(--gold)] text-[11px] font-bold text-black shadow-[0_0_0_2px_var(--gold)] sm:-left-[2.4rem]"
+      >
+        2
+      </span>
       <a
         href="#cloud-and-iot"
-        class="group rounded-[var(--radius-md)] border border-[var(--silver)] bg-[var(--bg-surface)] p-3.5 transition hover:border-[var(--gold)] hover:shadow-[var(--glow-gold)]"
+        class="block rounded-[var(--radius-md)] border border-[var(--silver)] bg-[var(--bg-surface)] px-4 py-3 transition hover:border-[var(--gold)] hover:shadow-[var(--shadow-sm)]"
       >
-        <div class="flex items-center justify-between gap-2">
-          <span class="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[var(--bg-half-white)] border border-[var(--gold)] text-[var(--ink-primary)]">
-            <Cloud className="h-3.5 w-3.5 text-[var(--blue-accent)]" aria-hidden="true" />
-          </span>
-          <span class="text-xs font-bold text-[var(--blue-accent)]">2 · Cloud &amp; IoT</span>
-        </div>
-        <p class="mt-2 font-editorial text-sm font-bold text-[var(--ink-primary)]">Telemetry &amp; AWS</p>
-        <p class="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">4 AWS Certs, LoRa IN865, Next.js &amp; SQL</p>
+        <p class="text-xs font-bold text-[var(--blue-accent)]">2 - Cloud &amp; IoT</p>
+        <p class="mt-0.5 font-editorial text-base font-bold text-[var(--ink-primary)]">Telemetry &amp; AWS</p>
+        <p class="mt-0.5 text-xs leading-relaxed text-[var(--ink-secondary)]">4 AWS Certs, LoRa IN865, Next.js &amp; SQL</p>
       </a>
+    </li>
 
+    <li class="relative">
+      <span
+        aria-hidden="true"
+        class="absolute -left-[2.15rem] top-3 inline-flex h-6 w-6 items-center justify-center rounded-full border-2 border-[var(--bg-surface-elevated)] bg-[var(--status-verified-bg)] text-[11px] font-bold text-[var(--status-verified-ink)] shadow-[0_0_0_2px_var(--status-verified-ink)] sm:-left-[2.4rem]"
+      >
+        3
+      </span>
       <a
         href="#edge-ai-tinyml"
-        class="group rounded-[var(--radius-md)] border border-[var(--silver)] bg-[var(--bg-surface)] p-3.5 transition hover:border-[var(--rose-gold)] hover:shadow-[var(--glow-rose-gold)]"
+        class="block rounded-[var(--radius-md)] border border-[var(--silver)] bg-[var(--bg-surface)] px-4 py-3 transition hover:border-[var(--status-verified-ink)] hover:shadow-[var(--shadow-sm)]"
       >
-        <div class="flex items-center justify-between gap-2">
-          <span class="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[var(--status-verified-bg)] text-[var(--status-verified-ink)]">
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-          </span>
-          <span class="text-xs font-bold text-[var(--status-verified-ink)]">3 · Edge AI</span>
-        </div>
-        <p class="mt-2 font-editorial text-sm font-bold text-[var(--ink-primary)]">Signal &amp; TinyML</p>
-        <p class="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">EWMA, MAD Z-score, Python &amp; MATLAB</p>
+        <p class="text-xs font-bold text-[var(--status-verified-ink)]">3 - Edge AI</p>
+        <p class="mt-0.5 font-editorial text-base font-bold text-[var(--ink-primary)]">Signal &amp; TinyML</p>
+        <p class="mt-0.5 text-xs leading-relaxed text-[var(--ink-secondary)]">EWMA, MAD Z-score, Python &amp; MATLAB</p>
       </a>
-    </div>
-
-    <!-- Visual Signal Pipeline Strip -->
-    <div class="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--bg-half-white)] px-3.5 py-2 text-xs">
-      <span class="font-semibold text-[var(--ink-primary)]">ECE Foundation (May 2028)</span>
-      <span class="text-[var(--blue-accent)]">Sensors -&gt; Firmware -&gt; Cloud API -&gt; Anomaly Alerts</span>
-    </div>
-  </div>
+    </li>
+  </ol>
 </figure>

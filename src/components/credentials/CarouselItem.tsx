@@ -1,6 +1,6 @@
 import type { Credential } from '../../data/credentials';
 import { dispatchOpenCertificatePdf } from './CertificatePdfViewerModal';
-import { Award, Layers, Medal, Sparkles, BookCheck, Code2, ExternalLink } from 'lucide-react';
+import { Award, Layers, Medal, Sparkles, BookCheck, Code2 } from 'lucide-react';
 
 interface CarouselItemProps {
   credential: Credential;
@@ -120,6 +120,7 @@ export function CarouselItem({
       <div className="flex h-full min-w-0 flex-col gap-3 sm:flex-row sm:items-stretch sm:gap-4">
         <button
           type="button"
+          data-tilt-card
           tabIndex={isActive ? 0 : -1}
           aria-label={`Open ${credential.title} certificate preview`}
           onClick={(e) => {
@@ -201,7 +202,6 @@ export function CarouselItem({
                   className="animate-btn-shimmer inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--bg-half-white)] px-2.5 py-1 text-xs font-semibold text-[var(--blue-accent)] hover:border-[var(--blue-accent)]"
                 >
                   <span>Verify</span>
-                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
                 </a>
               </div>
             )}

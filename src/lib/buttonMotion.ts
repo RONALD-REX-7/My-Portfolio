@@ -150,9 +150,33 @@ export function initButtonMotion(): () => void {
     }
   };
 
+  // Interactive 3D perspective card tilt for credential previews ([data-tilt-card])
+  const onTiltMove = (e: PointerEvent) => {
+    if (!finePointer) return;
+    const card = e.target instanceof Element ? e.target.closest<HTMLElement>('[data-tilt-card]') : null;
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    const rotY = (px * 10).toFixed(2);
+    const rotX = (-py * 10).toFixed(2);
+    card.style.transform = `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale3d(1.015, 1.015, 1.015)`;
+  };
+
+  const onTiltLeave = (e: PointerEvent) => {
+    const card = e.target instanceof Element ? e.target.closest<HTMLElement>('[data-tilt-card]') : null;
+    if (!card) return;
+    const related = e.relatedTarget instanceof Node ? e.relatedTarget : null;
+    if (related && card.contains(related)) return;
+    card.style.transform = '';
+  };
+
   document.addEventListener('pointerover', onPointerOver, { passive: true });
   document.addEventListener('pointermove', onPointerMove, { passive: true });
+  document.addEventListener('pointermove', onTiltMove, { passive: true });
   document.addEventListener('pointerout', onPointerOut, { passive: true });
+  document.addEventListener('pointerout', onTiltLeave, { passive: true });
   document.addEventListener('pointerdown', onPointerDown, { passive: true });
   document.addEventListener('pointerup', onPointerUp, { passive: true });
   window.addEventListener('scroll', onWindowChange, { passive: true });
@@ -162,7 +186,9 @@ export function initButtonMotion(): () => void {
     if (moveRaf) cancelAnimationFrame(moveRaf);
     document.removeEventListener('pointerover', onPointerOver);
     document.removeEventListener('pointermove', onPointerMove);
+    document.removeEventListener('pointermove', onTiltMove);
     document.removeEventListener('pointerout', onPointerOut);
+    document.removeEventListener('pointerout', onTiltLeave);
     document.removeEventListener('pointerdown', onPointerDown);
     document.removeEventListener('pointerup', onPointerUp);
     window.removeEventListener('scroll', onWindowChange);

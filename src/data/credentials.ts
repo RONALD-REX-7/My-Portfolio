@@ -209,7 +209,7 @@ export const CAROUSEL_CREDENTIALS: Credential[] = [
     category: 'technical',
     verificationUrl: 'https://www.credly.com/badges/3a13f697-5015-4976-9931-21b28d6f741a',
     secondaryVerificationUrl: 'https://www.credly.com/go/62dpxQin',
-    secondaryVerificationLabel: 'Credly Short Link',
+    secondaryVerificationLabel: 'Credly Link',
     pdfUrl: '/certificates/additional-credentials/Pearson%20MePro%20Level%2010%20Expert.png',
     previewImageUrl: '/images/certificates/pearson-mepro-10.webp',
     previewImageAvailable: true,

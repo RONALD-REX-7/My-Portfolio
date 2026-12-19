@@ -7,6 +7,7 @@ import { SITE_META } from '../data/profile';
   title={`Privacy Policy | ${SITE_META.displayName}`}
   description="Privacy Policy, data minimisation practices, third-party processors, and data deletion procedures for Ronald Rex C H's personal portfolio."
 >
+  <div class="bg-inner-lavender">
   <section class="mx-auto max-w-[var(--container-narrow)] px-5 py-14 sm:px-8 sm:py-20">
     <header class="border-b border-[var(--silver)] pb-8">
       <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--blue-accent)]">
@@ -108,8 +109,7 @@ import { SITE_META } from '../data/profile';
           <a href={`mailto:${SITE_META.email}?subject=%5BData%20Deletion%20Request%5D`} class="font-semibold text-[var(--blue-accent)] underline">
             {SITE_META.email}
           </a>{' '}
-          with the subject <code>[Data Deletion Request]</code> or use the &ldquo;Request Data Deletion&rdquo;
-          option in the Contact Form. Upon verification, matching correspondence will be deleted from the
+          with the subject <code>[Data Deletion Request]</code>. Upon verification, matching correspondence will be deleted from the
           operator&rsquo;s inbox. Please note that transient delivery logs held by third-party infrastructure
           providers (Resend, Cloudflare) or security logs required by law cannot be programmatically erased by
           this site and follow those providers&rsquo; own retention schedules.
@@ -135,4 +135,5 @@ import { SITE_META } from '../data/profile';
       </section>
     </div>
   </section>
+  </div>
 </BaseLayout>

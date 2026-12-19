@@ -146,7 +146,7 @@ export function SignatureSculpture3D() {
         const ny = (e.clientY - rect.top) / rect.height - 0.5;
         engineRef.current.setHovered(true);
         engineRef.current.setPointer(nx, ny);
-        engineRef.current.setHoverSpin(nx);
+        engineRef.current.setHoverSpin(nx, ny);
       }
     }
 

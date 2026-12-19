@@ -38,13 +38,11 @@ import {
   Award,
   CheckCircle2,
   Download,
-  ExternalLink,
   Eye,
   FileText,
   Globe,
   GraduationCap,
   ShieldCheck,
-  Sparkles,
   User,
 } from 'lucide-react';
 
@@ -78,7 +76,7 @@ const AWS_DISPLAY_TITLES = [
 ---
 
 <BaseLayout
-  title="Ronald Rex (RONALD REX C H) | Embedded Systems, Cloud & Edge AI"
+  title="RONALD REX Portfolio"
   description="Ronald Rex (Ronald Rex C H) - ECE undergraduate (May 2028) focused on Embedded Systems, IoT, Cloud Computing, and Edge AI / TinyML with 4 AWS certifications and 4 project case studies."
   ogType="profile"
 >
@@ -94,13 +92,13 @@ const AWS_DISPLAY_TITLES = [
             >
               {SITE_META.displayName}
             </h1>
-            <p class="max-w-2xl text-xl font-semibold tracking-tight text-[var(--blue-accent)] sm:text-2xl">
-              Deterministic embedded firmware, cloud telemetry &amp; edge AI systems.
+            <p class="max-w-none text-lg font-semibold tracking-tight text-[var(--blue-accent)] sm:whitespace-nowrap sm:text-xl lg:text-[1.35rem]">
+              Embedded systems, cloud IoT, and edge AI — built to be verified.
             </p>
           </div>
 
-          <p class="max-w-[62ch] text-base leading-relaxed text-[var(--ink-secondary)]">
-            Building connected systems from ATmega328P and ESP32-S3 registers to AWS cloud pipelines and TinyML models, separating lab hardware from software simulation.
+          <p class="max-w-[58ch] text-base leading-relaxed text-[var(--ink-secondary)]">
+            From ATmega328P and ESP32-S3 registers to AWS telemetry and lightweight anomaly models.
           </p>
 
           <!-- Calibrated factual proof strip (readable >= 12px UI text) -->
@@ -132,28 +130,11 @@ const AWS_DISPLAY_TITLES = [
               data-pdf-url={RESUME_DOCUMENT.href}
               data-pdf-title={RESUME_DOCUMENT.title}
               data-pdf-issuer={`${SITE_META.displayName} - ${RESUME_DOCUMENT.subtitle}`}
-              class="btn-anim-prism inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--gold)] bg-[var(--bg-surface-elevated)] px-4 py-2.5 text-sm font-semibold text-[var(--ink-primary)] shadow-[var(--glow-gold),var(--shadow-xs)] hover:border-[var(--blue-accent)] hover:bg-[var(--bg-half-white)] hover:text-[var(--blue-accent)]"
+              class="btn-anim-prism inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--gold)] bg-[var(--bg-surface-elevated)] px-4 py-2.5 text-sm font-semibold text-[var(--ink-primary)] shadow-[var(--shadow-xs)] hover:border-[var(--blue-accent)] hover:bg-[var(--bg-half-white)] hover:text-[var(--blue-accent)]"
             >
               <FileText className="h-4 w-4 text-[var(--blue-accent)]" aria-hidden="true" />
               <span>Resume</span>
             </button>
-            <button
-              type="button"
-              data-open-vortex
-              data-magnetic
-              class="inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--bg-half-white)] px-3.5 py-2.5 text-sm font-semibold text-[var(--blue-accent)] transition hover:border-[var(--blue-accent)] hover:bg-[var(--ice-surface)]"
-            >
-              <Sparkles className="h-4 w-4 text-[var(--gold)]" aria-hidden="true" />
-              <span>Ask VORTEX AI</span>
-            </button>
-            <a
-              href="#about"
-              data-magnetic
-              data-btn-variant="slide-arrow"
-              class="btn-anim-slide-arrow inline-flex items-center rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--bg-half-white)] px-3.5 py-2.5 text-sm font-semibold text-[var(--blue-accent)] hover:border-[var(--blue-accent)]"
-            >
-              About
-            </a>
           </div>
         </div>
 
@@ -207,7 +188,6 @@ const AWS_DISPLAY_TITLES = [
                     class="btn-anim-slide-arrow inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--bg-surface-elevated)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--blue-accent)] hover:text-[var(--blue-accent)]"
                   >
                     <span>{profile.label}</span>
-                    <ExternalLink className="h-3 w-3 text-[var(--ink-muted)]" aria-hidden="true" />
                   </a>
                 ))}
               </div>
@@ -216,15 +196,6 @@ const AWS_DISPLAY_TITLES = [
 
           <div data-reveal="fade-right" data-reveal-id="about-architecture" class="space-y-5 lg:col-span-6">
             <AboutDomainArchitecture />
-            <div class="metallic-rose-glow rounded-[var(--radius-md)] border border-[var(--rose-gold)] bg-[var(--bg-surface)] p-4">
-              <p class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--blue-accent)]">
-                <ShieldCheck className="h-4 w-4 text-[var(--status-verified-ink)]" aria-hidden="true" />
-                <span>Verification Boundary</span>
-              </p>
-              <p class="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                Bench prototypes, software simulations, and coursework are labelled separately so readiness stays factual.
-              </p>
-            </div>
           </div>
         </div>
       </div>
@@ -746,6 +717,7 @@ const AWS_DISPLAY_TITLES = [
                     <button
                       type="button"
                       data-view-pdf
+                      data-tilt-card
                       data-pdf-url={cert.pdfUrl}
                       data-pdf-title={cert.title}
                       data-pdf-issuer={cert.issuer}
@@ -815,6 +787,7 @@ const AWS_DISPLAY_TITLES = [
                     <button
                       type="button"
                       data-view-pdf
+                      data-tilt-card
                       data-doc-type="certificate"
                       data-pdf-url={cred.pdfUrl}
                       data-pdf-title={cred.title}
@@ -875,12 +848,9 @@ const AWS_DISPLAY_TITLES = [
               5 - Recognitions, AWS Badges &amp; Coursework Showcase
             </h3>
             <p class="mt-1 max-w-3xl text-sm text-[var(--ink-secondary)]">
-              Verified competition awards, AWS digital badges, Pearson MePro, and SkillRack coursework. Click any card to pause and inspect.
+              Verified competition awards, AWS badges, Pearson MePro, and SkillRack coursework.
             </p>
           </div>
-          <span class="text-xs font-semibold text-[var(--ink-muted)]">
-            6 Verified Credentials
-          </span>
         </div>
 
         <div data-reveal="zoom-fade" data-reveal-delay="90" data-reveal-id="carousel-stage">

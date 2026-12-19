@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { Download, ExternalLink, FileText, FileWarning, Loader2, X } from 'lucide-react';
+import { Download, FileText, FileWarning, Loader2, X } from 'lucide-react';
 
 export type DocumentViewerKind = 'certificate' | 'resume' | 'cv';
 
@@ -199,7 +199,6 @@ export function CertificatePdfViewerModal() {
                   className="animate-btn-shimmer inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--bg-surface-elevated)] px-3 py-1.5 text-xs font-semibold text-[var(--blue-accent)] transition-colors hover:border-[var(--blue-accent)]"
                 >
                   Verify Externally
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               )}
               {allowDownload && (
@@ -219,7 +218,6 @@ export function CertificatePdfViewerModal() {
                 className="animate-btn-shimmer inline-flex items-center gap-1 rounded-[var(--radius-sm)] bg-[var(--blue-accent)] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[var(--blue-accent-hover)]"
               >
                 Open in New Tab
-                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
               <motion.button
                 ref={closeBtnRef}
@@ -273,7 +271,6 @@ export function CertificatePdfViewerModal() {
                   className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] bg-[var(--blue-accent)] px-4 py-2 text-xs font-semibold text-white"
                 >
                   Open in New Tab
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </div>
             ) : isImageAsset ? (
@@ -309,7 +306,6 @@ export function CertificatePdfViewerModal() {
                       className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] bg-[var(--blue-accent)] px-4 py-2.5 text-xs font-semibold text-white"
                     >
                       Open PDF
-                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
                     {allowDownload && (
                       <a
@@ -339,20 +335,21 @@ export function CertificatePdfViewerModal() {
             )}
           </div>
 
-          <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--silver)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs text-[var(--ink-secondary)] sm:px-6">
-            <span>{isImageAsset ? 'High-resolution verified credential preview.' : 'Select Open in New Tab if your browser disables inline PDF rendering.'}</span>
-            {activeDoc.secondaryVerificationUrl && (
-              <a
-                href={activeDoc.secondaryVerificationUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-[var(--blue-accent)] hover:underline"
-              >
-                {activeDoc.secondaryVerificationLabel ?? 'Verification Portal'}
-                <ExternalLink className="h-3 w-3" aria-hidden="true" />
-              </a>
-            )}
-          </footer>
+          {(!isImageAsset || activeDoc.secondaryVerificationUrl) && (
+            <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--silver)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs text-[var(--ink-secondary)] sm:px-6">
+              <span>{isImageAsset ? '' : 'Select Open in New Tab if your browser disables inline PDF rendering.'}</span>
+              {activeDoc.secondaryVerificationUrl && (
+                <a
+                  href={activeDoc.secondaryVerificationUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-semibold text-[var(--blue-accent)] hover:underline"
+                >
+                  {activeDoc.secondaryVerificationLabel ?? 'Verification Portal'}
+                </a>
+              )}
+            </footer>
+          )}
         </div>
       )}
     </div>

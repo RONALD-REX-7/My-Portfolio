@@ -12,11 +12,11 @@
   --bg-canvas: #F4E3F7;
   --bg-lavender-light: #F4E3F7;
   --bg-half-white: #FAF8FC;
-  --bg-ivory: #F5F4EF;
+  --bg-ivory: #FAF8FC;
   --bg-surface: #F9F7FC;
   --bg-surface-elevated: #FFFFFF;
   --bg-opalescent: #F9F7FC;
-  --highlight-ivory: #F5F4EF;
+  --highlight-ivory: #FAF8FC;
   --ink-on-ivory: #000000;
   --surface-0: var(--bg-canvas);
   --surface-1: var(--bg-surface);
@@ -68,9 +68,9 @@
   --status-error-bg: #FCEAE8;
   --status-error-ink: #991B1B;
 
-  /* 6. Typography Tokens — Exclusive Times New Roman & Arial */
-  --font-serif: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Plus Jakarta Sans Variable', system-ui, -apple-system, sans-serif;
+  /* 6. Typography Tokens — Strict 3-Font System: Times New Roman, Arial & JetBrains Mono */
+  --font-serif: 'Times New Roman', Times, serif;
+  --font-sans: Arial, Helvetica, sans-serif;
   --font-display: var(--font-serif);
   --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -165,9 +165,9 @@
   --bg-canvas: #0D1120;
   --bg-lavender-light: #19162D;
   --bg-half-white: #141A30;
-  --bg-ivory: #F5F4EF;
-  --highlight-ivory: #F5F4EF;
-  --ink-on-ivory: #000000;
+  --bg-ivory: #1A2240;
+  --highlight-ivory: #1A2240;
+  --ink-on-ivory: #F9F7FC;
   --bg-surface: #12172B;
   --bg-surface-elevated: #181F38;
   --bg-opalescent: #1A2240;

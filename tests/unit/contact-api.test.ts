@@ -112,7 +112,7 @@ describe('POST /api/contact (Astro SSR & Cloudflare Pages Function)', () => {
     expect(fetchSpy.mock.calls[0]?.[0]).toBe('https://api.resend.com/emails');
   });
 
-  it('rejects contact submission when consentAccepted is missing or false', async () => {
+  it('accepts contact submission when consentAccepted is omitted (consent box removed)', async () => {
     const res = await onRequestPost({
       request: makeRequest(
         {
@@ -121,14 +121,13 @@ describe('POST /api/contact (Astro SSR & Cloudflare Pages Function)', () => {
           subject: 'Inquiry',
           message: 'Hello, I would like to discuss a project.',
           turnstileToken: 'direct-api-token',
-          consentAccepted: false,
           honeypot: '',
         },
         '198.51.100.16',
       ),
       env: {},
     });
-    expect(res.status).toBe(400);
+    expect(res.status).toBe(503);
   });
 
   it('returns JSON 405 for non-POST requests on Pages Function', async () => {

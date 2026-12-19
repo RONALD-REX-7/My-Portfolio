@@ -11,17 +11,25 @@ export function ThemeToggle() {
   const [theme, setTheme] = useState<PortfolioTheme>('light');
   const [mounted, setMounted] = useState(false);
   const [dragOffset, setDragOffset] = useState(0);
+  const [squashing, setSquashing] = useState(false);
   const toggleBtnRef = useRef<HTMLButtonElement>(null);
+  const squashTimerRef = useRef<number | null>(null);
   const dragStartXRef = useRef<number | null>(null);
   const didDragRef = useRef(false);
 
   useEffect(() => {
     setMounted(true);
     setTheme(readActiveTheme());
+    return () => {
+      if (squashTimerRef.current !== null) window.clearTimeout(squashTimerRef.current);
+    };
   }, []);
 
   const applyTheme = (next: PortfolioTheme) => {
     if (next === theme) return;
+    setSquashing(true);
+    if (squashTimerRef.current !== null) window.clearTimeout(squashTimerRef.current);
+    squashTimerRef.current = window.setTimeout(() => setSquashing(false), 260);
     setTheme(next);
     applyThemeWithTransition(next, toggleBtnRef.current);
   };
@@ -131,16 +139,18 @@ export function ThemeToggle() {
         <span className="absolute right-4.5 bottom-1.5 h-2 w-3.5 rounded-full bg-white/90" />
       </span>
 
-      {/* Sliding Sun -> Eclipsed Sun Ellipse Orb */}
+      {/* Sliding Sun -> Eclipsed Sun Ellipse Orb with Squash & Stretch */}
       <motion.span
         aria-hidden="true"
         animate={{
           x: orbX,
+          scaleX: squashing || dragOffset !== 0 ? 1.24 : 1,
+          scaleY: squashing || dragOffset !== 0 ? 0.8 : 1,
         }}
         transition={
           dragOffset !== 0
             ? { type: 'tween', duration: 0 }
-            : { type: 'spring', stiffness: 360, damping: 24 }
+            : { type: 'spring', stiffness: 420, damping: 18 }
         }
         className="relative z-10 flex h-[26px] w-[26px] items-center justify-center rounded-full"
       >
