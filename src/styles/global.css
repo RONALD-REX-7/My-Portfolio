@@ -519,7 +519,7 @@ html[data-theme-transition="true"] body {
   transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Smooth gliding pill indicator behind primary nav links */
+/* Smooth continuous gliding pill indicator behind primary nav links (RAF interpolated) */
 #nav-glide-pill {
   position: absolute;
   top: 0;
@@ -529,11 +529,35 @@ html[data-theme-transition="true"] body {
   pointer-events: none;
   z-index: 0;
   opacity: 0;
-  transition:
-    transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
-    width 320ms cubic-bezier(0.22, 1, 0.36, 1),
-    height 260ms ease,
-    opacity 180ms ease;
+  will-change: transform, width, height;
+  transition: opacity 160ms ease;
+}
+
+/* 3D Flip Contact Submit Button (Send Message <-> Thank You) */
+.rr-flip-wrap {
+  perspective: 900px;
+  display: inline-block;
+}
+
+.rr-flip-inner {
+  position: relative;
+  display: inline-grid;
+  transform-style: preserve-3d;
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rr-flip-wrap[data-flipped='true'] .rr-flip-inner {
+  transform: rotateX(180deg);
+}
+
+.rr-flip-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rr-flip-back {
+  transform: rotateX(180deg);
 }
 
 /* Button-to-progress bar state */

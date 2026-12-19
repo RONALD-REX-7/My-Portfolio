@@ -1,5 +1,5 @@
 /*
- * Centralised Design-System Tokens — RONALD REX C H Portfolio
+ * Centralised Design-System Tokens: RONALD REX C H Portfolio
  * Design System V2.1: Single Lavender (#F4E3F7), Pure White (#FFFFFF), Half-White (#FAF8FC),
  * Pearl (#F9F7FC), Warm Ivory (#F5F4EF for black-text tags), Black, Royal Blue, Green & Metallic Accents,
  * plus Matching Midnight Slate Dark Theme (user-toggled only, strict Light default).
@@ -8,7 +8,7 @@
 :root {
   color-scheme: light;
 
-  /* 1. Colour Tokens — Surfaces (Strict Single Lavender #F4E3F7, Half-White #FAF8FC, Pearl #F9F7FC & White) */
+  /* 1. Colour Tokens: Surfaces (Strict Single Lavender #F4E3F7, Half-White #FAF8FC, Pearl #F9F7FC & White) */
   --bg-canvas: #F4E3F7;
   --bg-lavender-light: #F4E3F7;
   --bg-half-white: #FAF8FC;
@@ -25,7 +25,7 @@
   --border-subtle: #C7CDD6;
   --border-strong: #8D96A5;
 
-  /* 2. Colour Tokens — Ink & Royal Blue Identity (No silver on normal Arial text) */
+  /* 2. Colour Tokens: Ink & Royal Blue Identity (No silver on normal Arial text) */
   --ink-primary: #000000;
   --ink-secondary: #1F2430;
   --ink-muted: #434957;
@@ -33,14 +33,14 @@
   --navy-surface-soft: #EEF3FC;
   --ink-on-navy: #FFFFFF;
 
-  /* 3. Colour Tokens — Royal Blue & Cool Pearl Accent */
+  /* 3. Colour Tokens: Royal Blue & Cool Pearl Accent */
   --ice-surface: #EEF3FC;
   --ice-border: #C7CDD6;
   --blue-accent: #1746B5;
   --blue-accent-hover: #10338A;
   --blue-ink: #10338A;
 
-  /* 4. Colour Tokens — Metallic Accents (Gold, Silver, Rose Gold, Pearl) */
+  /* 4. Colour Tokens: Metallic Accents (Gold, Silver, Rose Gold, Pearl) */
   --gold: #D6B44A;
   --silver: #C7CDD6;
   --rose-gold: #D99AA8;
@@ -68,7 +68,7 @@
   --status-error-bg: #FCEAE8;
   --status-error-ink: #991B1B;
 
-  /* 6. Typography Tokens — Strict 3-Font System: Times New Roman, Arial & JetBrains Mono */
+  /* 6. Typography Tokens: Strict 3-Font System (Times New Roman, Arial & JetBrains Mono) */
   --font-serif: 'Times New Roman', Times, serif;
   --font-sans: Arial, Helvetica, sans-serif;
   --font-display: var(--font-serif);
@@ -178,7 +178,7 @@
   --border-subtle: rgba(199, 205, 214, 0.26);
   --border-strong: rgba(244, 227, 247, 0.42);
 
-  /* High-contrast Pearl & readable slate ink — never silver tint on body prose */
+  /* High-contrast Pearl & readable slate ink: never silver tint on body prose */
   --ink-primary: #F9F7FC;
   --ink-secondary: #D9E0F2;
   --ink-muted: #A6B1CC;

@@ -1,12 +1,11 @@
 /**
- * Zero-Latency Prismatic Crystal Cursor, Snowflake/Star Drop Trail & Water Ripple Controller:
+ * Zero-Latency Prismatic Crystal Cursor, Snowflake/Star Drop Trail & Light Water Ripple Controller:
  * - Strictly desktop fine pointers ((hover: hover) and (pointer: fine))
  * - Disabled automatically on prefers-reduced-motion: reduce and touch input
- * - Uses uploaded transparent crystal-blue cursor PNG (/images/brand/crystal-cursor.png)
- * - Singleton overlay with max safe z-index so it never duplicates, stalls, or hides behind modals
- * - Restores native cursor cleanly over inputs, text fields, selects, iframes, blur & visibility changes
- * - Rich 36-node snowflake & 4-point star drop trail with gentle gravity drift
- * - Reliable concentric water-ripple rings on every empty-space click
+ * - Real-cursor-sized (24x24px) sharp faceted SVG matching the uploaded prismatic blue crystal cursor
+ * - High-contrast outer bevel & iridescent rainbow prism facets visible on both light & dark themes
+ * - Singleton overlay so it never duplicates, stalls, or hides behind modals
+ * - Delicate, light translucent water-like concentric ripples on empty-space clicks
  */
 
 export function initCustomCursor(): () => void {
@@ -21,7 +20,6 @@ export function initCustomCursor(): () => void {
   }
 
   const root = document.documentElement;
-  // Clean up any stale overlay so duplicate cursors can never coexist
   document.querySelectorAll('#rr-cursor-layer').forEach((el) => el.remove());
 
   const overlay = document.createElement('div');
@@ -32,7 +30,6 @@ export function initCustomCursor(): () => void {
 
   const isDarkTheme = () => root.dataset.theme === 'dark';
 
-  // Rich snowflake & 4-point star drop trail pool (36 pooled nodes, zero allocation churn)
   interface Particle {
     el: HTMLSpanElement;
     life: number;
@@ -45,19 +42,19 @@ export function initCustomCursor(): () => void {
     rotSpeed: number;
   }
 
-  const PARTICLE_POOL_SIZE = 36;
+  const PARTICLE_POOL_SIZE = 32;
   const particles: Particle[] = [];
   const palette = [
-    'radial-gradient(circle, #FFFFFF 0%, #7DD3FC 48%, #1746B5 100%)',
-    'radial-gradient(circle, #FFFFFF 0%, #E0F2FE 55%, #38BDF8 100%)',
-    'radial-gradient(circle, #FFFBEB 0%, #FDE68A 48%, #D6B44A 100%)',
-    'radial-gradient(circle, #FDF2F8 0%, #E9D5FF 52%, #74A3FF 100%)',
+    'radial-gradient(circle, #FFFFFF 0%, #BAE6FD 52%, #38BDF8 100%)',
+    'radial-gradient(circle, #FFFFFF 0%, #E0F2FE 58%, #60A5FA 100%)',
+    'radial-gradient(circle, #FFFBEB 0%, #FDE68A 52%, #D6B44A 100%)',
+    'radial-gradient(circle, #FDF2F8 0%, #E9D5FF 55%, #93C5FD 100%)',
   ];
 
   for (let i = 0; i < PARTICLE_POOL_SIZE; i++) {
     const flake = document.createElement('span');
     const isStar = i % 2 === 0;
-    const size = isStar ? (i % 6 === 0 ? 11 : 8) : i % 3 === 0 ? 9 : 6;
+    const size = isStar ? (i % 6 === 0 ? 9 : 7) : i % 3 === 0 ? 8 : 5;
     const clip = isStar
       ? 'polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%)'
       : 'polygon(50% 0%, 58% 24%, 82% 14%, 72% 38%, 96% 50%, 72% 62%, 82% 86%, 58% 76%, 50% 100%, 42% 76%, 18% 86%, 28% 62%, 4% 50%, 28% 38%, 18% 14%, 42% 24%)';
@@ -68,7 +65,7 @@ export function initCustomCursor(): () => void {
   }
   let particleIdx = 0;
 
-  // Expanding concentric water ripple rings on empty-space click (dedicated layer always visible)
+  // Light, delicate water-like concentric ripples on empty-space click
   const rippleLayer = document.createElement('div');
   rippleLayer.id = 'rr-ripple-layer';
   rippleLayer.setAttribute('aria-hidden', 'true');
@@ -86,14 +83,14 @@ export function initCustomCursor(): () => void {
     delay: number;
   }
 
-  const RIPPLE_POOL = 6; // 3 double-ring waves usable concurrently
+  const RIPPLE_POOL = 6;
   const waterRipples: WaterRipple[] = [];
   for (let i = 0; i < RIPPLE_POOL; i++) {
     const ring = document.createElement('span');
     ring.style.cssText =
-      'position:fixed;top:0;left:0;width:28px;height:28px;border-radius:9999px;border:2px solid rgba(56,189,248,0.72);box-shadow:0 0 12px rgba(56,189,248,0.32),inset 0 0 8px rgba(125,211,252,0.22);pointer-events:none;opacity:0;will-change:transform,opacity;';
+      'position:fixed;top:0;left:0;width:26px;height:26px;border-radius:9999px;border:1.25px solid rgba(125,211,252,0.45);background:radial-gradient(circle, rgba(255,255,255,0.14) 0%, rgba(186,230,253,0.06) 55%, transparent 72%);box-shadow:0 0 8px rgba(186,230,253,0.25);pointer-events:none;opacity:0;will-change:transform,opacity;';
     rippleLayer.appendChild(ring);
-    waterRipples.push({ el: ring, progress: 0, active: false, x: -100, y: -100, speed: 0.028, delay: 0 });
+    waterRipples.push({ el: ring, progress: 0, active: false, x: -100, y: -100, speed: 0.025, delay: 0 });
   }
   let rippleCursor = 0;
 
@@ -105,35 +102,70 @@ export function initCustomCursor(): () => void {
       r.x = x;
       r.y = y;
       r.progress = 0;
-      r.delay = k * 0.14;
-      r.speed = k === 0 ? 0.032 : 0.026;
+      r.delay = k * 0.16;
+      r.speed = k === 0 ? 0.028 : 0.022;
       r.active = true;
-      r.el.style.borderColor = dark ? 'rgba(116,163,255,0.82)' : 'rgba(23,70,181,0.58)';
+      r.el.style.borderColor = dark ? 'rgba(186,230,253,0.34)' : 'rgba(125,211,252,0.48)';
       r.el.style.boxShadow = dark
-        ? '0 0 16px rgba(116,163,255,0.42), inset 0 0 8px rgba(244,227,247,0.25)'
-        : '0 0 12px rgba(56,189,248,0.36), inset 0 0 8px rgba(255,255,255,0.4)';
+        ? '0 0 10px rgba(186,230,253,0.2), inset 0 0 6px rgba(255,255,255,0.12)'
+        : '0 0 10px rgba(186,230,253,0.32), inset 0 0 6px rgba(255,255,255,0.38)';
     }
   };
 
-  // Zero-lag Uploaded Crystal-Blue Cursor PNG (hotspot anchored at top-left tip (2, 1))
+  // Real-cursor-sized (24x24) sharp prismatic blue crystalline arrow SVG modeled after the uploaded image
   const arrowWrapper = document.createElement('div');
   arrowWrapper.style.cssText =
-    'position:fixed;top:0;left:0;width:20px;height:36px;pointer-events:none;will-change:transform;transform-origin:2px 1px;';
-  const cursorImg = document.createElement('img');
-  cursorImg.src = '/images/brand/crystal-cursor.png';
-  cursorImg.alt = '';
-  cursorImg.draggable = false;
-  cursorImg.width = 20;
-  cursorImg.height = 36;
-  cursorImg.style.cssText =
-    'display:block;width:20px;height:36px;object-fit:contain;user-select:none;filter:drop-shadow(0 2px 5px rgba(23,70,181,0.42));';
-  arrowWrapper.appendChild(cursorImg);
+    'position:fixed;top:0;left:0;width:24px;height:24px;pointer-events:none;will-change:transform;transform-origin:2px 2px;';
+  arrowWrapper.innerHTML = `
+    <svg width="24" height="24" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Prismatic blue crystal cursor">
+      <defs>
+        <linearGradient id="rr-prism-body" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#E0F2FE"/>
+          <stop offset="28%" stop-color="#38BDF8"/>
+          <stop offset="62%" stop-color="#0284C7"/>
+          <stop offset="100%" stop-color="#1D4ED8"/>
+        </linearGradient>
+        <linearGradient id="rr-prism-left" x1="2" y1="2" x2="11" y2="23" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FFFFFF"/>
+          <stop offset="32%" stop-color="#FDE047"/>
+          <stop offset="56%" stop-color="#22D3EE"/>
+          <stop offset="78%" stop-color="#3B82F6"/>
+          <stop offset="100%" stop-color="#1E3A8A"/>
+        </linearGradient>
+        <linearGradient id="rr-prism-right" x1="3" y1="3" x2="23" y2="14" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FFFFFF"/>
+          <stop offset="26%" stop-color="#67E8F9"/>
+          <stop offset="52%" stop-color="#F472B6"/>
+          <stop offset="74%" stop-color="#38BDF8"/>
+          <stop offset="100%" stop-color="#1E40AF"/>
+        </linearGradient>
+        <radialGradient id="rr-prism-core" cx="42%" cy="44%" r="48%">
+          <stop offset="0%" stop-color="#FFFFFF"/>
+          <stop offset="45%" stop-color="#38BDF8" stop-opacity="0.95"/>
+          <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <!-- Outer crisp silhouette with high-contrast dark bevel -->
+      <path d="M2.5 2L20.5 13.8L13.6 15.2L17.4 23.6L13.8 25.3L10 16.9L5.2 21.8L2.5 2Z" fill="url(#rr-prism-body)" stroke="#0F172A" stroke-width="1.35" stroke-linejoin="round"/>
+      <!-- Left rainbow crystal facet -->
+      <polygon points="3.5,3.4 9.9,15.6 5.9,20.2" fill="url(#rr-prism-left)" fill-opacity="0.92"/>
+      <!-- Right rainbow crystal facet -->
+      <polygon points="3.5,3.4 19,13.5 12.6,14.8" fill="url(#rr-prism-right)" fill-opacity="0.9"/>
+      <!-- Tail sapphire highlight -->
+      <polygon points="10.8,16.1 13.2,15.3 16.4,22.9 14.3,23.9" fill="#0EA5E9" stroke="#E0F2FE" stroke-width="0.45"/>
+      <!-- Inner radiant crystal core burst -->
+      <circle cx="10.2" cy="11.8" r="5" fill="url(#rr-prism-core)"/>
+      <!-- Sharp specular glass edge lines -->
+      <line x1="3.2" y1="3" x2="12.5" y2="14.7" stroke="#FFFFFF" stroke-width="1.05" stroke-linecap="round"/>
+      <line x1="3.2" y1="3" x2="18.2" y2="13.2" stroke="#FFFFFF" stroke-width="0.7" stroke-opacity="0.88"/>
+      <circle cx="3.2" cy="3" r="1.05" fill="#FFFFFF"/>
+    </svg>
+  `;
 
   overlay.appendChild(arrowWrapper);
   document.body.appendChild(rippleLayer);
   document.body.appendChild(overlay);
 
-  // Cache liquid reveal surfaces once and refresh rects only on scroll/resize
   const revealTargets = Array.from(
     document.querySelectorAll<HTMLElement>('[data-liquid-reveal], [data-liquid-surface]'),
   );
@@ -173,12 +205,12 @@ export function initCustomCursor(): () => void {
   };
 
   const syncArrowImmediate = () => {
-    const scale = pressed ? 0.88 : hovering ? 1.12 : 1.0;
-    const tilt = pressed ? -6 : hovering ? -3 : 0;
-    arrowWrapper.style.transform = `translate3d(${mouseX - 2}px, ${mouseY - 1}px, 0) scale(${scale}) rotate(${tilt}deg)`;
-    cursorImg.style.filter = hovering
-      ? 'drop-shadow(0 0 8px rgba(56,189,248,0.85)) drop-shadow(0 2px 6px rgba(23,70,181,0.5))'
-      : 'drop-shadow(0 2px 5px rgba(23,70,181,0.42))';
+    const scale = pressed ? 0.9 : hovering ? 1.12 : 1.0;
+    const tilt = pressed ? -5 : hovering ? -2 : 0;
+    arrowWrapper.style.transform = `translate3d(${mouseX - 2}px, ${mouseY - 2}px, 0) scale(${scale}) rotate(${tilt}deg)`;
+    arrowWrapper.style.filter = isDarkTheme()
+      ? 'drop-shadow(0 0 6px rgba(56,189,248,0.75)) drop-shadow(0 1px 2px rgba(0,0,0,0.65))'
+      : 'drop-shadow(0 1px 4px rgba(15,23,42,0.38)) drop-shadow(0 0 5px rgba(56,189,248,0.45))';
   };
 
   const updateLiquidSurfaces = () => {
@@ -218,16 +250,16 @@ export function initCustomCursor(): () => void {
     for (let n = 0; n < count; n++) {
       const p = particles[particleIdx];
       particleIdx = (particleIdx + 1) % PARTICLE_POOL_SIZE;
-      const jitterX = (Math.random() - 0.5) * 16;
-      const jitterY = (Math.random() - 0.5) * 10;
+      const jitterX = (Math.random() - 0.5) * 14;
+      const jitterY = (Math.random() - 0.5) * 8;
       p.x = x + jitterX;
       p.y = y + 4 + jitterY;
-      p.vx = (Math.random() - 0.5) * 0.9;
-      p.vy = 0.65 + Math.random() * 1.15; // gentle falling snowflake/star drift
+      p.vx = (Math.random() - 0.5) * 0.8;
+      p.vy = 0.6 + Math.random() * 1.05;
       p.rot = Math.random() * 360;
-      p.rotSpeed = (Math.random() - 0.5) * 5.2;
-      p.life = 0.95;
-      p.decay = 0.945 - Math.random() * 0.02;
+      p.rotSpeed = (Math.random() - 0.5) * 4.8;
+      p.life = 0.92;
+      p.decay = 0.942 - Math.random() * 0.02;
     }
   };
 
@@ -244,11 +276,11 @@ export function initCustomCursor(): () => void {
         p.life *= p.decay;
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.028; // subtle gravity
+        p.vy += 0.024;
         p.vx *= 0.985;
         p.rot += p.rotSpeed;
-        const scale = 0.45 + p.life * 0.85;
-        p.el.style.opacity = (p.life * (dark ? 0.92 : 0.95)).toFixed(3);
+        const scale = 0.45 + p.life * 0.8;
+        p.el.style.opacity = (p.life * (dark ? 0.88 : 0.92)).toFixed(3);
         p.el.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0) rotate(${p.rot.toFixed(1)}deg) scale(${scale.toFixed(2)})`;
       } else if (p.el.style.opacity !== '0') {
         p.el.style.opacity = '0';
@@ -267,10 +299,10 @@ export function initCustomCursor(): () => void {
       if (r.progress < 1) {
         rippleAlive = true;
         const ease = 1 - Math.pow(1 - r.progress, 3);
-        const scale = 0.45 + ease * 4.2;
-        const alpha = (1 - r.progress) * (dark ? 0.78 : 0.68);
+        const scale = 0.45 + ease * 4.0;
+        const alpha = (1 - r.progress) * (dark ? 0.52 : 0.62);
         r.el.style.opacity = alpha.toFixed(3);
-        r.el.style.transform = `translate3d(${(r.x - 14).toFixed(1)}px, ${(r.y - 14).toFixed(1)}px, 0) scale(${scale.toFixed(2)})`;
+        r.el.style.transform = `translate3d(${(r.x - 13).toFixed(1)}px, ${(r.y - 13).toFixed(1)}px, 0) scale(${scale.toFixed(2)})`;
       } else {
         r.active = false;
         r.el.style.opacity = '0';
@@ -310,7 +342,7 @@ export function initCustomCursor(): () => void {
     }
 
     const moved = Math.hypot(mouseX - lastSpawnX, mouseY - lastSpawnY);
-    if (moved > 10) {
+    if (moved > 11) {
       spawnTrailBurst(mouseX + 4, mouseY + 6, moved > 36 ? 2 : 1);
       lastSpawnX = mouseX;
       lastSpawnY = mouseY;
@@ -326,7 +358,6 @@ export function initCustomCursor(): () => void {
     mouseY = event.clientY;
 
     const target = event.target instanceof Element ? event.target : null;
-    // Trigger water ripple reliably on any empty-space click (never gated behind `active`)
     if (!target?.closest(emptySpaceBlockSelector)) {
       spawnWaterRipple(mouseX, mouseY);
     }

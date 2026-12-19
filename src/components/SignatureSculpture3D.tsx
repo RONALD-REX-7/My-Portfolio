@@ -225,7 +225,7 @@ export function SignatureSculpture3D() {
       {!ready && (
         <img
           src="/images/brand/portfolio-initial-avatar.png"
-          alt=""
+          alt="RR signature emblem"
           width="400"
           height="400"
           loading="eager"

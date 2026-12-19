@@ -228,7 +228,7 @@ export function VortexAssistant({
 
   return (
     <>
-      {/* Bottom-right floating launcher intentionally removed — triggered solely via centered Header Maltese Cross */}
+      {/* Bottom-right floating launcher intentionally removed; triggered solely via centered Header Maltese Cross */}
 
       {/* Accessible Responsive Chat Drawer */}
       {open && (
@@ -253,7 +253,7 @@ export function VortexAssistant({
               <div className="flex items-center gap-2.5">
                 <img
                   src="/images/brand/vortex-maltese-cross.png"
-                  alt=""
+                  alt="VORTEX AI golden Maltese cross logo"
                   width="28"
                   height="28"
                   className="h-7 w-7 shrink-0 object-contain"

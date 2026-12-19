@@ -21,7 +21,7 @@ export const CredentialSchema = z.object({
 export type Credential = z.infer<typeof CredentialSchema>;
 
 /**
- * 1–4. AWS Global Certifications (Four-Pane Window Frame)
+ * 1-4. AWS Global Certifications (Four-Pane Window Frame)
  * Exact filenames in public/certificates/aws/global/ preserved verbatim.
  */
 export const AWS_CERTIFICATIONS: Credential[] = [
@@ -96,7 +96,7 @@ export const AWS_CERTIFICATIONS: Credential[] = [
 ];
 
 /**
- * 5–6. NPTEL Courses (Opposing Diagonal Composition)
+ * 5-6. NPTEL Courses (Opposing Diagonal Composition)
  * Preserves exact scores and Elite distinctions verified from each PDF.
  */
 export const NPTEL_CREDENTIALS: Credential[] = [
@@ -148,7 +148,7 @@ export const TANCAM_CREDENTIAL: Credential = {
 };
 
 /**
- * 8–13. Six-Item Cylindrical 3D Carousel (Strict Exact Order)
+ * 8-13. Six-Item Cylindrical 3D Carousel (Strict Exact Order)
  */
 export const CAROUSEL_CREDENTIALS: Credential[] = [
   {

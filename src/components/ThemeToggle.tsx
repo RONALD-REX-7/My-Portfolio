@@ -11,9 +11,9 @@ export function ThemeToggle() {
   const [theme, setTheme] = useState<PortfolioTheme>('light');
   const [mounted, setMounted] = useState(false);
   const [dragOffset, setDragOffset] = useState(0);
-  const [squashing, setSquashing] = useState(false);
+  const [colliding, setColliding] = useState(false);
   const toggleBtnRef = useRef<HTMLButtonElement>(null);
-  const squashTimerRef = useRef<number | null>(null);
+  const collideTimerRef = useRef<number | null>(null);
   const dragStartXRef = useRef<number | null>(null);
   const didDragRef = useRef(false);
 
@@ -21,15 +21,15 @@ export function ThemeToggle() {
     setMounted(true);
     setTheme(readActiveTheme());
     return () => {
-      if (squashTimerRef.current !== null) window.clearTimeout(squashTimerRef.current);
+      if (collideTimerRef.current !== null) window.clearTimeout(collideTimerRef.current);
     };
   }, []);
 
   const applyTheme = (next: PortfolioTheme) => {
     if (next === theme) return;
-    setSquashing(true);
-    if (squashTimerRef.current !== null) window.clearTimeout(squashTimerRef.current);
-    squashTimerRef.current = window.setTimeout(() => setSquashing(false), 260);
+    setColliding(true);
+    if (collideTimerRef.current !== null) window.clearTimeout(collideTimerRef.current);
+    collideTimerRef.current = window.setTimeout(() => setColliding(false), 380);
     setTheme(next);
     applyThemeWithTransition(next, toggleBtnRef.current);
   };
@@ -139,18 +139,43 @@ export function ThemeToggle() {
         <span className="absolute right-4.5 bottom-1.5 h-2 w-3.5 rounded-full bg-white/90" />
       </span>
 
-      {/* Sliding Sun -> Eclipsed Sun Ellipse Orb with Squash & Stretch */}
+      {/* Center collision flash ring when Sun & Moon collide */}
       <motion.span
         aria-hidden="true"
         animate={{
-          x: orbX,
-          scaleX: squashing || dragOffset !== 0 ? 1.24 : 1,
-          scaleY: squashing || dragOffset !== 0 ? 0.8 : 1,
+          scale: colliding ? [0.2, 1.85, 0] : 0,
+          opacity: colliding ? [0, 0.95, 0] : 0,
         }}
+        transition={{ duration: 0.36, ease: 'easeOut' }}
+        className="pointer-events-none absolute left-1/2 top-1/2 z-20 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(253,224,71,0.75) 45%, rgba(147,197,253,0) 75%)',
+        }}
+      />
+
+      {/* Sliding Sun -> Eclipsed Sun Ellipse Orb: collides & squashes at center while switching */}
+      <motion.span
+        aria-hidden="true"
+        animate={
+          colliding
+            ? {
+                x: [isDark ? 0 : 34, 17, orbX],
+                scaleX: [1, 0.68, 1.18, 1],
+                scaleY: [1, 1.32, 0.86, 1],
+              }
+            : {
+                x: orbX,
+                scaleX: dragOffset !== 0 ? 1.18 : 1,
+                scaleY: dragOffset !== 0 ? 0.86 : 1,
+              }
+        }
         transition={
-          dragOffset !== 0
-            ? { type: 'tween', duration: 0 }
-            : { type: 'spring', stiffness: 420, damping: 18 }
+          colliding
+            ? { duration: 0.38, times: [0, 0.45, 1], ease: [0.22, 1, 0.36, 1] }
+            : dragOffset !== 0
+              ? { type: 'tween', duration: 0 }
+              : { type: 'spring', stiffness: 420, damping: 20 }
         }
         className="relative z-10 flex h-[26px] w-[26px] items-center justify-center rounded-full"
       >

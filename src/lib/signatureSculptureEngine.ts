@@ -372,34 +372,34 @@ export class SignatureSculptureEngine {
   private applyThemePalette(theme: SculptureTheme): void {
     const isDark = theme === 'dark';
     if (this.prismMat) {
-      this.prismMat.color.setHex(isDark ? 0xa5b4fc : 0x4f46e5);
-      this.prismMat.emissive.setHex(isDark ? 0x38bdf8 : 0x1e40af);
-      this.prismMat.emissiveIntensity = isDark ? 0.36 : 0.42;
-      this.prismMat.opacity = isDark ? 0.78 : 0.88;
+      this.prismMat.color.setHex(isDark ? 0xa5b4fc : 0xc4b5fd);
+      this.prismMat.emissive.setHex(isDark ? 0x38bdf8 : 0x1746b5);
+      this.prismMat.emissiveIntensity = isDark ? 0.36 : 0.24;
+      this.prismMat.opacity = isDark ? 0.78 : 0.74;
     }
     if (this.roseMat) {
-      this.roseMat.color.setHex(isDark ? 0xf9a8d4 : 0xdb2777);
-      this.roseMat.emissive.setHex(isDark ? 0xf59e0b : 0xb45309);
-      this.roseMat.emissiveIntensity = isDark ? 0.32 : 0.34;
-      this.roseMat.opacity = isDark ? 0.8 : 0.86;
+      this.roseMat.color.setHex(isDark ? 0xf9a8d4 : 0xf4a8b8);
+      this.roseMat.emissive.setHex(isDark ? 0xf59e0b : 0xd6b44a);
+      this.roseMat.emissiveIntensity = isDark ? 0.32 : 0.22;
+      this.roseMat.opacity = isDark ? 0.8 : 0.76;
     }
     if (this.coreMat) {
-      this.coreMat.color.setHex(isDark ? 0x38bdf8 : 0x0284c7);
-      this.coreMat.emissive.setHex(isDark ? 0x6366f1 : 0x1d4ed8);
-      this.coreMat.emissiveIntensity = isDark ? 0.48 : 0.56;
-      this.coreMat.opacity = isDark ? 0.9 : 0.96;
+      this.coreMat.color.setHex(isDark ? 0x38bdf8 : 0x7dd3fc);
+      this.coreMat.emissive.setHex(isDark ? 0x6366f1 : 0x1746b5);
+      this.coreMat.emissiveIntensity = isDark ? 0.48 : 0.34;
+      this.coreMat.opacity = isDark ? 0.9 : 0.88;
     }
     if (this.fresnelUniforms) {
       this.fresnelUniforms.uColorA.value.setHex(isDark ? 0x38bdf8 : 0x1746b5);
       this.fresnelUniforms.uColorB.value.setHex(isDark ? 0xfde68a : 0xd97706);
-      this.fresnelUniforms.uIntensity.value = isDark ? 0.88 : 0.92;
+      this.fresnelUniforms.uIntensity.value = isDark ? 0.88 : 0.68;
     }
     if (this.particleMaterial) {
       this.particleMaterial.color.setHex(isDark ? 0x7dd3fc : 0x1746b5);
-      this.particleMaterial.opacity = isDark ? 0.86 : 0.92;
+      this.particleMaterial.opacity = isDark ? 0.86 : 0.72;
     }
-    if (this.keyLight) this.keyLight.intensity = isDark ? 2.8 : 3.2;
-    if (this.fillLight) this.fillLight.intensity = isDark ? 2.4 : 2.8;
+    if (this.keyLight) this.keyLight.intensity = isDark ? 2.8 : 2.4;
+    if (this.fillLight) this.fillLight.intensity = isDark ? 2.4 : 2.1;
   }
 
   public setPointer(nx: number, ny: number): void {
@@ -417,11 +417,11 @@ export class SignatureSculptureEngine {
   public setHoverSpin(nx: number, ny = 0): void {
     const clampedX = Math.max(-0.5, Math.min(0.5, nx));
     const clampedY = Math.max(-0.5, Math.min(0.5, ny));
-    // Hovering near the center accelerates dynamic luminous spin instead of stalling/contracting
+    // Gentle, refined spin boost near center (reduced speed so motion feels composed and shiny)
     const centerDist = Math.hypot(clampedX, clampedY);
     const centerBoost = Math.max(0, 1 - centerDist / 0.42);
     const directional = clampedX >= 0 ? 1 : -1;
-    this.targetHoverSpin = directional * (1.8 + centerBoost * 7.8) + clampedX * 3.2;
+    this.targetHoverSpin = directional * (0.45 + centerBoost * 1.45) + clampedX * 0.9;
   }
 
   public triggerSpin(): void {
@@ -545,21 +545,21 @@ export class SignatureSculptureEngine {
       this.accumulatedSpin += this.currentHoverSpin * dt;
     }
 
-    // Apply luminous ring glow when cursor is placed on the 3D element
+    // Apply subtle luminous glow when cursor is placed on the 3D element (preserving original light colors)
     const isDark = this.theme === 'dark';
     const centerDist = Math.hypot(this.currentPointerX, this.currentPointerY);
     const centerProximity = this.isHovered ? Math.max(0, 1 - centerDist / 0.4) : 0;
-    const shineBoost = this.hoverGlow * 0.72 + centerProximity * 0.85;
+    const shineBoost = this.hoverGlow * 0.42 + centerProximity * 0.45;
     if (this.prismMat) {
-      this.prismMat.emissiveIntensity = (isDark ? 0.36 : 0.42) + shineBoost;
-      this.prismMat.opacity = Math.min(0.98, (isDark ? 0.78 : 0.88) + this.hoverGlow * 0.14);
+      this.prismMat.emissiveIntensity = (isDark ? 0.36 : 0.24) + shineBoost;
+      this.prismMat.opacity = Math.min(0.95, (isDark ? 0.78 : 0.74) + this.hoverGlow * 0.14);
     }
     if (this.roseMat) {
-      this.roseMat.emissiveIntensity = (isDark ? 0.32 : 0.34) + shineBoost * 0.9;
-      this.roseMat.opacity = Math.min(0.98, (isDark ? 0.8 : 0.86) + this.hoverGlow * 0.12);
+      this.roseMat.emissiveIntensity = (isDark ? 0.32 : 0.22) + shineBoost * 0.9;
+      this.roseMat.opacity = Math.min(0.95, (isDark ? 0.8 : 0.76) + this.hoverGlow * 0.12);
     }
     if (this.coreMat) {
-      this.coreMat.emissiveIntensity = (isDark ? 0.48 : 0.56) + shineBoost;
+      this.coreMat.emissiveIntensity = (isDark ? 0.48 : 0.34) + shineBoost;
     }
 
     // 3. Click-to-spin velocity decay
