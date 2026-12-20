@@ -177,7 +177,7 @@ export const PROJECTS: Project[] = [
     title: 'LumaGuard',
     tagline: 'Context-Aware Micro-Workspace Hazard & Proximity Guard',
     category: 'Embedded Systems · Hardware Bench Prototype',
-    context: 'Anna University ECE Mini Project (November 2026) · 3-Member Team on Physical Breadboard',
+    context: 'ECE Hardware Prototype (November 2026) · 3-Member Team on Physical Breadboard',
     maturityStage: 'Stage 4: Hardware Bench Tested',
     maturityBadgeType: 'bench-tested',
     role: 'Embedded Firmware Architecture, State Machine & PlatformIO CI',

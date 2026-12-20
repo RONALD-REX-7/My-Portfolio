@@ -21,9 +21,7 @@ export const ContactPayloadSchema = z.object({
     .min(10, 'Please enter a message (at least 10 characters).')
     .max(3000, 'Message must be 3000 characters or fewer.'),
   turnstileToken: z.string().trim().min(1, 'Please complete the verification check.'),
-  consentAccepted: z.literal(true, {
-    error: 'Please confirm consent to process your inquiry.',
-  }),
+  consentAccepted: z.boolean().optional(),
   honeypot: z.string().optional().default(''),
 });
 

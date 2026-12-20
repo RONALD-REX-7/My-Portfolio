@@ -21,7 +21,7 @@ export const CredentialSchema = z.object({
 export type Credential = z.infer<typeof CredentialSchema>;
 
 /**
- * 1–4. AWS Global Certifications (Four-Pane Window Frame)
+ * 1-4. AWS Global Certifications (Four-Pane Window Frame)
  * Exact filenames in public/certificates/aws/global/ preserved verbatim.
  */
 export const AWS_CERTIFICATIONS: Credential[] = [
@@ -96,7 +96,7 @@ export const AWS_CERTIFICATIONS: Credential[] = [
 ];
 
 /**
- * 5–6. NPTEL Courses (Opposing Diagonal Composition)
+ * 5-6. NPTEL Courses (Opposing Diagonal Composition)
  * Preserves exact scores and Elite distinctions verified from each PDF.
  */
 export const NPTEL_CREDENTIALS: Credential[] = [
@@ -112,7 +112,7 @@ export const NPTEL_CREDENTIALS: Credential[] = [
     pdfUrl: '/certificates/nptel/NPTEL%20Cloud%20Computing.png',
     previewImageUrl: '/images/certificates/nptel-cloud-computing.webp',
     previewImageAvailable: true,
-    note: 'Score: 85% (Assignments: 25/25, Exam: 60/75; 46,098 registered; 4 credits).',
+    note: 'IIT Kharagpur 12-week proctored course (4 credits).',
   },
   {
     id: 'nptel-intro-ml',
@@ -126,7 +126,7 @@ export const NPTEL_CREDENTIALS: Credential[] = [
     pdfUrl: '/certificates/nptel/NPTEL%20Introduction%20to%20Machine%20Learning.png',
     previewImageUrl: '/images/certificates/nptel-intro-ml.webp',
     previewImageAvailable: true,
-    note: 'Score: 62% (Assignments: 23.44/25, Exam: 39/75; 6,928 certified; 3-4 credits).',
+    note: 'IIT Madras 12-week proctored course (3-4 credits).',
   },
 ];
 
@@ -148,7 +148,7 @@ export const TANCAM_CREDENTIAL: Credential = {
 };
 
 /**
- * 8–13. Six-Item Cylindrical 3D Carousel (Strict Exact Order)
+ * 8-13. Six-Item Cylindrical 3D Carousel (Strict Exact Order)
  */
 export const CAROUSEL_CREDENTIALS: Credential[] = [
   {
@@ -209,7 +209,7 @@ export const CAROUSEL_CREDENTIALS: Credential[] = [
     category: 'technical',
     verificationUrl: 'https://www.credly.com/badges/3a13f697-5015-4976-9931-21b28d6f741a',
     secondaryVerificationUrl: 'https://www.credly.com/go/62dpxQin',
-    secondaryVerificationLabel: 'Credly Short Link',
+    secondaryVerificationLabel: 'Credly Link',
     pdfUrl: '/certificates/additional-credentials/Pearson%20MePro%20Level%2010%20Expert.png',
     previewImageUrl: '/images/certificates/pearson-mepro-10.webp',
     previewImageAvailable: true,

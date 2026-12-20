@@ -375,16 +375,19 @@ export class SignatureSculptureEngine {
       this.prismMat.color.setHex(isDark ? 0xa5b4fc : 0xc4b5fd);
       this.prismMat.emissive.setHex(isDark ? 0x38bdf8 : 0x1746b5);
       this.prismMat.emissiveIntensity = isDark ? 0.36 : 0.24;
+      this.prismMat.opacity = isDark ? 0.78 : 0.74;
     }
     if (this.roseMat) {
       this.roseMat.color.setHex(isDark ? 0xf9a8d4 : 0xf4a8b8);
       this.roseMat.emissive.setHex(isDark ? 0xf59e0b : 0xd6b44a);
       this.roseMat.emissiveIntensity = isDark ? 0.32 : 0.22;
+      this.roseMat.opacity = isDark ? 0.8 : 0.76;
     }
     if (this.coreMat) {
       this.coreMat.color.setHex(isDark ? 0x38bdf8 : 0x7dd3fc);
       this.coreMat.emissive.setHex(isDark ? 0x6366f1 : 0x1746b5);
       this.coreMat.emissiveIntensity = isDark ? 0.48 : 0.34;
+      this.coreMat.opacity = isDark ? 0.9 : 0.88;
     }
     if (this.fresnelUniforms) {
       this.fresnelUniforms.uColorA.value.setHex(isDark ? 0x38bdf8 : 0x1746b5);
@@ -411,10 +414,14 @@ export class SignatureSculptureEngine {
     }
   }
 
-  public setHoverSpin(nx: number): void {
-    const clamped = Math.max(-0.5, Math.min(0.5, nx));
-    // Steers spin speed & direction cleanly as cursor glides across the sculpture
-    this.targetHoverSpin = clamped * 4.4;
+  public setHoverSpin(nx: number, ny = 0): void {
+    const clampedX = Math.max(-0.5, Math.min(0.5, nx));
+    const clampedY = Math.max(-0.5, Math.min(0.5, ny));
+    // Gentle, refined spin boost near center (reduced speed so motion feels composed and shiny)
+    const centerDist = Math.hypot(clampedX, clampedY);
+    const centerBoost = Math.max(0, 1 - centerDist / 0.42);
+    const directional = clampedX >= 0 ? 1 : -1;
+    this.targetHoverSpin = directional * (0.45 + centerBoost * 1.45) + clampedX * 0.9;
   }
 
   public triggerSpin(): void {
@@ -538,18 +545,21 @@ export class SignatureSculptureEngine {
       this.accumulatedSpin += this.currentHoverSpin * dt;
     }
 
-    // Apply luminous ring glow when cursor is placed on the 3D element
+    // Apply subtle luminous glow when cursor is placed on the 3D element (preserving original light colors)
     const isDark = this.theme === 'dark';
+    const centerDist = Math.hypot(this.currentPointerX, this.currentPointerY);
+    const centerProximity = this.isHovered ? Math.max(0, 1 - centerDist / 0.4) : 0;
+    const shineBoost = this.hoverGlow * 0.42 + centerProximity * 0.45;
     if (this.prismMat) {
-      this.prismMat.emissiveIntensity = (isDark ? 0.36 : 0.24) + this.hoverGlow * 0.72;
-      this.prismMat.opacity = Math.min(0.96, 0.74 + this.hoverGlow * 0.18);
+      this.prismMat.emissiveIntensity = (isDark ? 0.36 : 0.24) + shineBoost;
+      this.prismMat.opacity = Math.min(0.95, (isDark ? 0.78 : 0.74) + this.hoverGlow * 0.14);
     }
     if (this.roseMat) {
-      this.roseMat.emissiveIntensity = (isDark ? 0.32 : 0.22) + this.hoverGlow * 0.68;
-      this.roseMat.opacity = Math.min(0.96, 0.76 + this.hoverGlow * 0.16);
+      this.roseMat.emissiveIntensity = (isDark ? 0.32 : 0.22) + shineBoost * 0.9;
+      this.roseMat.opacity = Math.min(0.95, (isDark ? 0.8 : 0.76) + this.hoverGlow * 0.12);
     }
     if (this.coreMat) {
-      this.coreMat.emissiveIntensity = (isDark ? 0.48 : 0.34) + this.hoverGlow * 0.56;
+      this.coreMat.emissiveIntensity = (isDark ? 0.48 : 0.34) + shineBoost;
     }
 
     // 3. Click-to-spin velocity decay
@@ -574,12 +584,12 @@ export class SignatureSculptureEngine {
       0.1 + Math.cos(elapsed * 0.38) * 0.08,
     );
 
-    // 5. Secondary independent motion & explosion dispersion on rings (bounded inside canvas)
+    // 5. Secondary independent motion & explosion dispersion on rings (never contract on center hover)
     for (const node of this.ringNodes) {
-      const breathe = 1 + Math.sin(elapsed * 1.3 + node.phase) * 0.035;
+      const breathe = 1 + Math.sin(elapsed * 1.3 + node.phase) * 0.025 + centerProximity * 0.04;
       node.mesh.scale.set(
         node.baseScale.x * breathe,
-        node.baseScale.y * (1 + Math.cos(elapsed * 1.1 + node.phase) * 0.03),
+        node.baseScale.y * (1 + Math.cos(elapsed * 1.1 + node.phase) * 0.025 + centerProximity * 0.04),
         node.baseScale.z * breathe,
       );
       node.mesh.position.copy(node.explodeDir).multiplyScalar(expEase * 1.15);
@@ -644,8 +654,8 @@ export class SignatureSculptureEngine {
       }
     }
 
-    // 9. Subtle artistic lightning discharges
-    this.updateLightning(elapsed, expEase);
+    // 9. Subtle artistic lightning discharges (flare brightly when hovering near center)
+    this.updateLightning(elapsed, Math.max(expEase, centerProximity * 0.65));
   }
 
   public dispose(): void {

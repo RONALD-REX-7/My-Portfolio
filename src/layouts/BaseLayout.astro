@@ -1,7 +1,5 @@
 ---
-import '@fontsource-variable/newsreader';
-import '@fontsource-variable/plus-jakarta-sans';
-import '@fontsource-variable/jetbrains-mono';
+import '@fontsource-variable/inter';
 import '../styles/global.css';
 import { SITE_META, PUBLIC_PROFILES } from '../data/profile';
 import { AWS_CERTIFICATIONS } from '../data/credentials';
@@ -246,9 +244,9 @@ function isNavActive(sectionId: string): boolean {
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <SignatureIntro />
 
-    <header class="sticky top-0 z-[var(--z-sticky)] border-b border-[var(--silver)] bg-[var(--bg-surface-elevated)]/92 backdrop-blur-md shadow-[var(--shadow-xs)]">
-      <div class="mx-auto flex max-w-[var(--container-max)] flex-wrap items-center justify-between gap-2 px-3.5 py-3 sm:gap-3 sm:px-8 md:justify-start md:gap-2.5 lg:px-12 xl:px-16">
-        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 md:mr-auto">
+    <header class="rr-site-header sticky top-0 z-[var(--z-sticky)] w-full shadow-[var(--shadow-xs)]">
+      <div class="flex w-full flex-wrap items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-5 md:flex-nowrap md:justify-between md:gap-2.5">
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
           <a
             href="/#home"
             data-magnetic
@@ -256,7 +254,7 @@ function isNavActive(sectionId: string): boolean {
           >
             <img
               src="/images/brand/portfolio-favicon.png"
-              alt=""
+              alt="Ronald Rex C H monogram logo"
               width="34"
               height="34"
               class="h-8.5 w-8.5 shrink-0 rounded-md"
@@ -268,6 +266,25 @@ function isNavActive(sectionId: string): boolean {
             <span>Open to Internships</span>
           </span>
         </div>
+
+        <!-- Centered VORTEX AI Golden Maltese Cross (no idle bg; expands on hover to reveal "VORTEX AI") -->
+        <button
+          type="button"
+          data-open-vortex
+          aria-label="Open VORTEX AI assistant"
+          class="vortex-header-trigger order-3 inline-flex items-center justify-center p-1 text-[var(--ink-primary)] md:order-none md:mx-auto"
+        >
+          <img
+            src="/images/brand/vortex-maltese-cross.png"
+            alt="VORTEX AI golden Maltese cross symbol"
+            width="28"
+            height="28"
+            class="vortex-cross-img h-7 w-7 shrink-0 object-contain"
+          />
+          <span class="vortex-header-label font-editorial text-xs font-bold tracking-[0.08em] text-[var(--ink-primary)]">
+            VORTEX AI
+          </span>
+        </button>
 
         <div class="flex items-center gap-2 md:order-last">
           <ThemeToggle client:load />
@@ -291,7 +308,7 @@ function isNavActive(sectionId: string): boolean {
         <nav
           id="mobile-nav-drawer"
           aria-label="Primary navigation"
-          class="hidden w-full flex-col gap-1.5 border-t border-[var(--border-subtle)] pt-3 md:flex md:w-auto md:flex-row md:items-center md:gap-1 md:border-t-0 md:pt-0"
+          class="relative hidden w-full flex-col gap-1.5 border-t border-[var(--border-subtle)] pt-3 md:flex md:w-auto md:flex-row md:items-center md:gap-1 md:border-t-0 md:pt-0"
         >
           {navItems.map((item) => {
             const active = isNavActive(item.sectionId);
@@ -301,10 +318,10 @@ function isNavActive(sectionId: string): boolean {
                 data-nav-section={item.sectionId}
                 aria-current={active ? 'location' : undefined}
                 data-magnetic
-                class={`relative flex items-center justify-between rounded-[var(--radius-sm)] px-3.5 py-2 text-sm font-semibold ${
+                class={`relative z-10 flex items-center justify-between rounded-[var(--radius-sm)] px-3.5 py-2 text-sm font-semibold transition-all duration-200 ${
                   active
                     ? 'bg-[var(--navy-surface)] text-[var(--ink-on-navy)]'
-                    : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--ink-primary)]'
+                    : 'text-[var(--ink-primary)] hover:bg-[var(--bg-half-white)] hover:text-[var(--blue-accent)]'
                 }`}
               >
                 <span>{item.label}</span>
@@ -316,7 +333,7 @@ function isNavActive(sectionId: string): boolean {
             data-nav-section="contact"
             data-magnetic
             data-btn-variant="pulse-ring"
-            class="btn-anim-pulse-ring mt-1 inline-flex items-center justify-between rounded-[var(--radius-sm)] border border-[var(--gold)] bg-[var(--bg-half-white)] px-3.5 py-2 text-sm font-semibold text-[var(--ink-primary)] shadow-[var(--glow-gold)] hover:border-[var(--blue-accent)] hover:bg-[var(--blue-accent)] hover:text-white md:ml-2 md:mt-0"
+            class="btn-anim-pulse-ring relative z-10 mt-1 inline-flex items-center justify-between rounded-[var(--radius-sm)] border border-[var(--gold)] bg-[var(--bg-half-white)] px-3.5 py-2 text-sm font-semibold text-[var(--ink-primary)] hover:border-[var(--blue-accent)] hover:bg-[var(--blue-accent)] hover:text-white md:ml-2 md:mt-0"
           >
             <span>Contact</span>
           </a>
@@ -371,7 +388,7 @@ function isNavActive(sectionId: string): boolean {
             .filter((item) => Boolean(item.el));
 
           const regularActiveClasses = ['bg-[var(--navy-surface)]', 'text-[var(--ink-on-navy)]'];
-          const regularIdleClasses = ['text-[var(--ink-secondary)]', 'hover:bg-[var(--bg-surface)]', 'hover:text-[var(--ink-primary)]'];
+          const regularIdleClasses = ['text-[var(--ink-primary)]', 'hover:bg-[var(--bg-half-white)]', 'hover:text-[var(--blue-accent)]'];
           const contactActiveClasses = ['border-[var(--navy-surface)]', 'bg-[var(--navy-surface)]', 'text-[var(--ink-on-navy)]'];
           const contactIdleClasses = ['border-[var(--gold)]', 'bg-[var(--bg-half-white)]', 'text-[var(--ink-primary)]'];
 
@@ -395,12 +412,8 @@ function isNavActive(sectionId: string): boolean {
                 }
 
                 if (isContact) {
-                  link.classList.toggle(contactActiveClasses[0], isCurrent);
-                  link.classList.toggle(contactActiveClasses[1], isCurrent);
-                  link.classList.toggle(contactActiveClasses[2], isCurrent);
-                  link.classList.toggle(contactIdleClasses[0], !isCurrent);
-                  link.classList.toggle(contactIdleClasses[1], !isCurrent);
-                  link.classList.toggle(contactIdleClasses[2], !isCurrent);
+                  contactActiveClasses.forEach((cls) => link.classList.toggle(cls, isCurrent));
+                  contactIdleClasses.forEach((cls) => link.classList.toggle(cls, !isCurrent));
                 } else {
                   regularActiveClasses.forEach((cls) => link.classList.toggle(cls, isCurrent));
                   regularIdleClasses.forEach((cls) => link.classList.toggle(cls, !isCurrent));
@@ -570,19 +583,19 @@ function isNavActive(sectionId: string): boolean {
         <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--silver)] pt-6 text-xs text-[var(--ink-muted)]">
           <p>© {new Date().getFullYear()} {SITE_META.displayName} · Personal &amp; Professional Identification</p>
           <nav aria-label="Legal and privacy" class="flex flex-wrap items-center gap-4">
-            <a href="/privacy/" class="font-medium text-[var(--ink-secondary)] hover:text-[var(--blue-accent)] hover:underline">
+            <a href="/privacy/" target="_blank" rel="noopener noreferrer" class="font-medium text-[var(--ink-secondary)] hover:text-[var(--blue-accent)] hover:underline">
               Privacy Policy
             </a>
-            <a href="/terms/" class="font-medium text-[var(--ink-secondary)] hover:text-[var(--blue-accent)] hover:underline">
+            <a href="/terms/" target="_blank" rel="noopener noreferrer" class="font-medium text-[var(--ink-secondary)] hover:text-[var(--blue-accent)] hover:underline">
               Terms of Service
             </a>
-            <a href="/cookie-notice/" class="font-medium text-[var(--ink-secondary)] hover:text-[var(--blue-accent)] hover:underline">
+            <a href="/cookie-notice/" target="_blank" rel="noopener noreferrer" class="font-medium text-[var(--ink-secondary)] hover:text-[var(--blue-accent)] hover:underline">
               Cookie &amp; Analytics Policy
             </a>
             <button
               type="button"
               data-open-consent
-              class="font-medium text-[var(--blue-accent)] hover:underline"
+              class="font-medium text-[var(--ink-primary)] hover:underline"
             >
               Privacy Preferences
             </button>
@@ -610,6 +623,21 @@ function isNavActive(sectionId: string): boolean {
       document.addEventListener('click', (event) => {
         const target = event.target instanceof Element ? event.target : null;
         if (!target) return;
+
+        // Keep internal navigation in this tab and open only external links in a new tab
+        const anchor = target.closest('a[href]');
+        if (anchor && !anchor.hasAttribute('download') && !anchor.hasAttribute('data-view-pdf')) {
+          const rawHref = anchor.getAttribute('href') ?? '';
+          const isSamePageHash =
+            rawHref.startsWith('#') ||
+            (rawHref.startsWith('/#') && (window.location.pathname === '/' || window.location.pathname === '/index.html'));
+          const isMailOrTel = rawHref.startsWith('mailto:') || rawHref.startsWith('tel:');
+          const isExternal = anchor instanceof HTMLAnchorElement && anchor.origin !== window.location.origin;
+          if (!isSamePageHash && !isMailOrTel && isExternal && !anchor.getAttribute('target')) {
+            anchor.setAttribute('target', '_blank');
+            anchor.setAttribute('rel', 'noopener noreferrer');
+          }
+        }
 
         const pdfTrigger = target.closest('[data-view-pdf]');
         if (pdfTrigger) {

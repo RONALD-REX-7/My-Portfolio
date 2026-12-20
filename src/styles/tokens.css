@@ -1,5 +1,5 @@
 /*
- * Centralised Design-System Tokens — RONALD REX C H Portfolio
+ * Centralised Design-System Tokens: RONALD REX C H Portfolio
  * Design System V2.1: Single Lavender (#F4E3F7), Pure White (#FFFFFF), Half-White (#FAF8FC),
  * Pearl (#F9F7FC), Warm Ivory (#F5F4EF for black-text tags), Black, Royal Blue, Green & Metallic Accents,
  * plus Matching Midnight Slate Dark Theme (user-toggled only, strict Light default).
@@ -8,15 +8,15 @@
 :root {
   color-scheme: light;
 
-  /* 1. Colour Tokens — Surfaces (Strict Single Lavender #F4E3F7, Half-White #FAF8FC, Pearl #F9F7FC & White) */
+  /* 1. Colour Tokens: Surfaces (Strict Single Lavender #F4E3F7, Half-White #FAF8FC, Pearl #F9F7FC & White) */
   --bg-canvas: #F4E3F7;
   --bg-lavender-light: #F4E3F7;
   --bg-half-white: #FAF8FC;
-  --bg-ivory: #F5F4EF;
+  --bg-ivory: #FAF8FC;
   --bg-surface: #F9F7FC;
   --bg-surface-elevated: #FFFFFF;
   --bg-opalescent: #F9F7FC;
-  --highlight-ivory: #F5F4EF;
+  --highlight-ivory: #FAF8FC;
   --ink-on-ivory: #000000;
   --surface-0: var(--bg-canvas);
   --surface-1: var(--bg-surface);
@@ -25,22 +25,22 @@
   --border-subtle: #C7CDD6;
   --border-strong: #8D96A5;
 
-  /* 2. Colour Tokens — Ink & Royal Blue Identity (No silver on normal Arial text) */
+  /* 2. Colour Tokens: Strict Pure Black (#000000) Text in Light Mode (No Grey Text) */
   --ink-primary: #000000;
-  --ink-secondary: #1F2430;
-  --ink-muted: #434957;
+  --ink-secondary: #000000;
+  --ink-muted: #000000;
   --navy-surface: #1746B5;
   --navy-surface-soft: #EEF3FC;
   --ink-on-navy: #FFFFFF;
 
-  /* 3. Colour Tokens — Royal Blue & Cool Pearl Accent */
+  /* 3. Colour Tokens: Royal Blue & Cool Pearl Accent */
   --ice-surface: #EEF3FC;
   --ice-border: #C7CDD6;
   --blue-accent: #1746B5;
   --blue-accent-hover: #10338A;
   --blue-ink: #10338A;
 
-  /* 4. Colour Tokens — Metallic Accents (Gold, Silver, Rose Gold, Pearl) */
+  /* 4. Colour Tokens: Metallic Accents (Gold, Silver, Rose Gold, Pearl) */
   --gold: #D6B44A;
   --silver: #C7CDD6;
   --rose-gold: #D99AA8;
@@ -68,11 +68,11 @@
   --status-error-bg: #FCEAE8;
   --status-error-ink: #991B1B;
 
-  /* 6. Typography Tokens — Exclusive Times New Roman & Arial */
-  --font-serif: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Plus Jakarta Sans Variable', system-ui, -apple-system, sans-serif;
+  /* 6. Typography Tokens: Strict 3-Font System (Times New Roman, Arial & Inter) */
+  --font-serif: 'Times New Roman', Times, serif;
+  --font-sans: Arial, Helvetica, sans-serif;
   --font-display: var(--font-serif);
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: 'Inter Variable', Arial, sans-serif;
 
   /* Calibrated Architectural Type Scale */
   --text-xs: 0.75rem;      /* 12px */
@@ -127,10 +127,10 @@
   --radius-pill: 9999px;
 
   /* 10. Elevation & Shadows */
-  --shadow-xs: 0 1px 2px rgba(15, 27, 51, 0.045);
-  --shadow-sm: 0 3px 10px -2px rgba(15, 27, 51, 0.065);
-  --shadow-md: 0 12px 28px -6px rgba(15, 27, 51, 0.09);
-  --shadow-lg: 0 22px 48px -10px rgba(15, 27, 51, 0.13);
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
 
   /* 11. Focus Style Tokens */
   --focus-ring-color: var(--blue-accent);
@@ -165,9 +165,9 @@
   --bg-canvas: #0D1120;
   --bg-lavender-light: #19162D;
   --bg-half-white: #141A30;
-  --bg-ivory: #F5F4EF;
-  --highlight-ivory: #F5F4EF;
-  --ink-on-ivory: #000000;
+  --bg-ivory: #1A2240;
+  --highlight-ivory: #1A2240;
+  --ink-on-ivory: #F9F7FC;
   --bg-surface: #12172B;
   --bg-surface-elevated: #181F38;
   --bg-opalescent: #1A2240;
@@ -178,7 +178,7 @@
   --border-subtle: rgba(199, 205, 214, 0.26);
   --border-strong: rgba(244, 227, 247, 0.42);
 
-  /* High-contrast Pearl & readable slate ink — never silver tint on body prose */
+  /* High-contrast Pearl & readable slate ink: never silver tint on body prose */
   --ink-primary: #F9F7FC;
   --ink-secondary: #D9E0F2;
   --ink-muted: #A6B1CC;

@@ -11,7 +11,6 @@ import { PROJECTS, type Project } from '../../data/projects';
 import {
   ArrowLeft,
   ArrowRight,
-  ExternalLink,
   AlertTriangle,
   CheckCircle2,
   Compass,
@@ -131,12 +130,10 @@ const projectJsonLd: Record<string, unknown>[] = [
       <div class="mt-6 flex flex-wrap gap-3">
         <ButtonLink href={project.repoUrl} variant="primary" external class="text-xs">
           Inspect GitHub Repository
-          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
         </ButtonLink>
         {project.demoUrl && (
           <ButtonLink href={project.demoUrl} variant="secondary" external class="text-xs">
             Open Live Demonstrator
-            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
           </ButtonLink>
         )}
       </div>
@@ -154,8 +151,8 @@ const projectJsonLd: Record<string, unknown>[] = [
     </Container>
   </section>
 
-  <!-- Main Case Study Body (De-boxed Editorial Flow + Sticky Left Waypoint Rail) -->
-  <section class="py-14 sm:py-18">
+  <!-- Main Case Study Body (White + Lavender Ambient Blend) -->
+  <section class="bg-inner-lavender py-14 sm:py-18">
     <Container>
       <div class="grid gap-12 lg:grid-cols-12">
         <!-- Left Rail: Sticky Reality Boundary, Live Section Waypoints & Stack -->
@@ -390,6 +387,8 @@ const projectJsonLd: Record<string, unknown>[] = [
       >
         <a
           href={`/projects/${prevProject.slug}`}
+          target="_blank"
+          rel="noopener noreferrer"
           data-cursor-label="Previous"
           class="group rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] p-4 transition-colors hover:border-[var(--blue-accent)]"
         >
@@ -404,6 +403,8 @@ const projectJsonLd: Record<string, unknown>[] = [
 
         <a
           href="/#projects"
+          target="_blank"
+          rel="noopener noreferrer"
           class="flex items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--blue-accent)] hover:text-[var(--blue-accent)]"
         >
           View All 4 Projects
@@ -411,6 +412,8 @@ const projectJsonLd: Record<string, unknown>[] = [
 
         <a
           href={`/projects/${nextProject.slug}`}
+          target="_blank"
+          rel="noopener noreferrer"
           data-cursor-label="Next"
           class="group rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] p-4 text-right transition-colors hover:border-[var(--blue-accent)]"
         >

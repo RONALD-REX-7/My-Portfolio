@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Globe, Send, Sparkles, Square, Trash2, X } from 'lucide-react';
+import { Send, Square, Trash2, X } from 'lucide-react';
 import {
   normalizeVortexBaseUrl,
   streamPortfolioVortexChat,
@@ -24,15 +24,6 @@ const STARTER_PROMPTS = [
   'Tell me about the TANCAM SOLIDWORKS internship',
 ];
 
-const LANGUAGES = [
-  { code: '', label: 'Auto-detect' },
-  { code: 'English', label: 'English' },
-  { code: 'Tamil', label: 'Tamil' },
-  { code: 'Telugu', label: 'Telugu' },
-  { code: 'Japanese', label: 'Japanese' },
-  { code: 'French', label: 'French' },
-];
-
 export function VortexAssistant({
   vortexUrl = '',
   turnstileSiteKey = '',
@@ -48,7 +39,6 @@ export function VortexAssistant({
   );
   const [messages, setMessages] = useState<UiMessage[]>([]);
   const [input, setInput] = useState('');
-  const [language, setLanguage] = useState('');
   const [isStreaming, setIsStreaming] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [announcement, setAnnouncement] = useState('');
@@ -180,7 +170,6 @@ export function VortexAssistant({
         baseUrl: endpointBase,
         sessionId,
         turnstileToken,
-        preferredLanguage: language || undefined,
         messages: historyForApi,
         signal: controller.signal,
         callbacks: {
@@ -229,19 +218,7 @@ export function VortexAssistant({
 
   return (
     <>
-      {/* Floating VORTEX Launcher */}
-      <button
-        ref={launcherRef}
-        type="button"
-        onClick={() => setOpen(true)}
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        aria-label="Open VORTEX AI portfolio assistant"
-        className="fixed right-4 bottom-4 z-40 inline-flex items-center gap-2 rounded-full border border-[var(--gold)] bg-[var(--navy-surface)] px-4 py-3 text-xs font-semibold text-white shadow-[var(--shadow-lg)] transition hover:bg-[var(--blue-accent-hover)] sm:right-6 sm:bottom-6"
-      >
-        <Sparkles className="h-4 w-4 text-[var(--gold)]" aria-hidden="true" />
-        <span>Ask VORTEX</span>
-      </button>
+      {/* Bottom-right floating launcher intentionally removed; triggered solely via centered Header Maltese Cross */}
 
       {/* Accessible Responsive Chat Drawer */}
       {open && (
@@ -264,15 +241,19 @@ export function VortexAssistant({
             {/* Header */}
             <header className="flex items-center justify-between gap-2 border-b border-[var(--silver)] bg-[var(--navy-surface)] px-4 py-3.5 text-white">
               <div className="flex items-center gap-2.5">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white/15">
-                  <Sparkles className="h-4 w-4 text-[var(--gold)]" aria-hidden="true" />
-                </span>
+                <img
+                  src="/images/brand/vortex-maltese-cross.png"
+                  alt="VORTEX AI golden Maltese cross logo"
+                  width="28"
+                  height="28"
+                  className="h-7 w-7 shrink-0 object-contain"
+                />
                 <div>
                   <h2 id="vortex-drawer-title" className="font-editorial text-lg font-bold leading-tight text-white">
                     VORTEX AI
                   </h2>
                   <p className="text-[11px] text-white/80">
-                    Portfolio Assistant for Ronald Rex C H
+                    Ronald Rex C H
                   </p>
                 </div>
               </div>
@@ -365,9 +346,8 @@ export function VortexAssistant({
                       }`}
                     >
                       {m.content || (m.status === 'streaming' ? 'Thinking...' : '')}
-                      {(m.provider || m.status === 'interrupted' || m.status === 'cancelled') && (
+                      {(m.status === 'interrupted' || m.status === 'cancelled') && (
                         <div className="mt-1.5 flex flex-wrap gap-2 text-[10px] text-[var(--ink-muted)]">
-                          {m.provider && <span>via {m.provider}</span>}
                           {m.status === 'interrupted' && (
                             <span className="font-semibold text-[var(--status-error-ink)]">
                               Interrupted
@@ -394,31 +374,8 @@ export function VortexAssistant({
               )}
 
               {isConfigured && turnstileSiteKey && (
-                <div ref={turnstileRef} className="mb-2 min-h-[65px]" aria-label="VORTEX verification" />
+                <div ref={turnstileRef} className="min-h-0" aria-label="VORTEX verification" />
               )}
-
-              <div className="mb-2 flex items-center justify-between gap-2 text-[11px] text-[var(--ink-muted)]">
-                <div className="flex items-center gap-1.5">
-                  <Globe className="h-3.5 w-3.5 text-[var(--blue-accent)]" aria-hidden="true" />
-                  <label htmlFor="vortex-drawer-lang" className="sr-only">
-                    Response language
-                  </label>
-                  <select
-                    id="vortex-drawer-lang"
-                    value={language}
-                    onChange={(e) => setLanguage(e.target.value)}
-                    disabled={!isConfigured}
-                    className="rounded border border-[var(--silver)] bg-[var(--bg-surface)] px-2 py-1 text-[11px] text-[var(--ink-primary)]"
-                  >
-                    {LANGUAGES.map((l) => (
-                      <option key={l.label} value={l.code}>
-                        {l.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <span>Public Portfolio Mode</span>
-              </div>
 
               <div className="flex items-end gap-2">
                 <textarea

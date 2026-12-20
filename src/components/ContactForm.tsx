@@ -33,20 +33,26 @@ export function ContactForm({ turnstileSiteKey = '' }: ContactFormProps) {
   const [email, setEmail] = useState('');
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
-  const [consentAccepted, setConsentAccepted] = useState(false);
   const [honeypot, setHoneypot] = useState('');
   const [turnstileToken, setTurnstileToken] = useState('');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [thankYouActive, setThankYouActive] = useState(false);
   const [feedback, setFeedback] = useState('');
-  const [invalidField, setInvalidField] = useState<'name' | 'email' | 'subject' | 'message' | 'consent' | null>(null);
+  const [invalidField, setInvalidField] = useState<'name' | 'email' | 'subject' | 'message' | null>(null);
   const [hydrated, setHydrated] = useState(false);
 
   const inFlightRef = useRef(false);
+  const thankYouTimerRef = useRef<number | null>(null);
   const turnstileRef = useRef<HTMLDivElement | null>(null);
   const widgetIdRef = useRef<string | undefined>(undefined);
 
   useEffect(() => {
     setHydrated(true);
+    return () => {
+      if (thankYouTimerRef.current !== null) {
+        window.clearTimeout(thankYouTimerRef.current);
+      }
+    };
   }, []);
 
   useEffect(() => {
@@ -130,12 +136,6 @@ export function ContactForm({ turnstileSiteKey = '' }: ContactFormProps) {
       setFeedback('Please enter a message (at least 10 characters).');
       return;
     }
-    if (!consentAccepted) {
-      setStatus('error');
-      setInvalidField('consent');
-      setFeedback('Please confirm consent to process your inquiry.');
-      return;
-    }
 
     // Silent honeypot drop for automated bot fills without network submission
     if (honeypot.trim().length > 0) {
@@ -172,7 +172,6 @@ export function ContactForm({ turnstileSiteKey = '' }: ContactFormProps) {
           subject: trimmedSubject,
           message: trimmedMessage,
           turnstileToken: effectiveToken,
-          consentAccepted,
           honeypot,
         }),
       });
@@ -191,13 +190,17 @@ export function ContactForm({ turnstileSiteKey = '' }: ContactFormProps) {
       }
 
       setStatus('success');
+      setThankYouActive(true);
+      if (thankYouTimerRef.current !== null) window.clearTimeout(thankYouTimerRef.current);
+      thankYouTimerRef.current = window.setTimeout(() => {
+        setThankYouActive(false);
+      }, 5000);
       setFeedback(result.message || 'Your message has been sent. Thank you for reaching out.');
       trackEvent('contact_submit', { form: 'portfolio_contact' });
       setName('');
       setEmail('');
       setSubject('');
       setMessage('');
-      setConsentAccepted(false);
       setTurnstileToken('');
       if (widgetIdRef.current && window.turnstile) {
         window.turnstile.reset(widgetIdRef.current);
@@ -310,48 +313,8 @@ export function ContactForm({ turnstileSiteKey = '' }: ContactFormProps) {
       </div>
 
       {turnstileSiteKey && (
-        <div ref={turnstileRef} className="min-h-[65px]" aria-label="Cloudflare security verification" />
+        <div ref={turnstileRef} className="min-h-0" aria-label="Cloudflare security verification" />
       )}
-
-      <div className="space-y-2 rounded-lg border border-[var(--silver)] bg-[var(--bg-surface)] p-3.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
-        <label htmlFor="contact-consent" className="flex items-start gap-2.5">
-          <input
-            id="contact-consent"
-            name="consentAccepted"
-            type="checkbox"
-            required
-            aria-invalid={invalidField === 'consent' ? 'true' : undefined}
-            checked={consentAccepted}
-            onChange={(e) => setConsentAccepted(e.target.checked)}
-            className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--blue-accent)]"
-          />
-          <span>
-            I consent to my name, email address, and message being sent to Ronald Rex C H solely to
-            respond to this inquiry, in accordance with the{' '}
-            <a href="/privacy/" className="font-semibold text-[var(--blue-accent)] underline">
-              Privacy Policy
-            </a>
-            . <span className="text-[var(--blue-accent)]">*</span>
-          </span>
-        </label>
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--silver)]/60 pt-2 text-[11px] text-[var(--ink-muted)]">
-          <span>No persistent database is used; messages are delivered via Resend email.</span>
-          <button
-            type="button"
-            onClick={() => {
-              setSubject('[Data Deletion Request]');
-              if (!message.trim()) {
-                setMessage(
-                  'Please delete any prior contact form correspondence associated with my email address.',
-                );
-              }
-            }}
-            className="font-semibold text-[var(--blue-accent)] underline"
-          >
-            Request Data Deletion
-          </button>
-        </div>
-      </div>
 
       {feedback && (
         <div
@@ -373,19 +336,32 @@ export function ContactForm({ turnstileSiteKey = '' }: ContactFormProps) {
       )}
 
       <div className="pt-1">
-        <motion.button
-          type="submit"
-          disabled={status === 'submitting'}
-          aria-busy={status === 'submitting' ? 'true' : undefined}
-          whileHover={{ y: -1.5, scale: 1.01 }}
-          whileTap={{ scale: 0.97 }}
-          transition={{ type: 'spring', stiffness: 420, damping: 24 }}
-          data-btn-variant="aurora"
-          className="btn-anim-aurora inline-flex items-center gap-2 rounded-lg border border-[var(--gold)]/60 bg-[var(--navy-surface)] px-5 py-2.5 text-sm font-semibold text-white shadow-[var(--glow-gold)] hover:bg-[var(--blue-accent-hover)] disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          <Send className="h-4 w-4" aria-hidden="true" />
-          {status === 'submitting' ? 'Sending…' : 'Send Message'}
-        </motion.button>
+        <div className="rr-flip-wrap" data-flipped={thankYouActive ? 'true' : 'false'}>
+          <div className="rr-flip-inner">
+            <motion.button
+              type="submit"
+              disabled={status === 'submitting' || thankYouActive}
+              aria-busy={status === 'submitting' ? 'true' : undefined}
+              data-btn-busy={status === 'submitting' ? 'true' : undefined}
+              whileHover={{ y: -1.5, scale: 1.01 }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ type: 'spring', stiffness: 420, damping: 24 }}
+              data-btn-variant="aurora"
+              className="rr-flip-face btn-anim-aurora inline-flex items-center justify-center gap-2 rounded-lg border border-[var(--gold)]/60 bg-[var(--navy-surface)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[var(--blue-accent-hover)] disabled:cursor-not-allowed disabled:opacity-80"
+            >
+              <Send className="h-4 w-4" aria-hidden="true" />
+              {status === 'submitting' ? 'Sending...' : 'Send Message'}
+            </motion.button>
+            <div
+              aria-live="polite"
+              aria-hidden={!thankYouActive}
+              className="rr-flip-face rr-flip-back inline-flex items-center justify-center gap-2 rounded-lg border border-[#16834A] bg-[#16834A] px-5 py-2.5 text-sm font-semibold text-white shadow-[var(--shadow-sm)]"
+            >
+              <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+              <span>Thank You</span>
+            </div>
+          </div>
+        </div>
       </div>
     </form>
   );
