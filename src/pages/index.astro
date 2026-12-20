@@ -81,11 +81,11 @@ const AWS_DISPLAY_TITLES = [
   ogType="profile"
 >
   <!-- 1. HERO / FIRST VIEWPORT -->
-  <section id="home" class="bg-eng-canvas border-b border-[var(--border-subtle)] py-9 sm:py-14 lg:py-18">
+  <section id="home" class="bg-eng-canvas border-b border-[var(--border-subtle)] py-6 sm:py-10 lg:py-12">
     <Container>
-      <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-        <div class="space-y-6 lg:col-span-7">
-          <div class="space-y-3">
+      <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+        <div class="space-y-4 lg:col-span-7">
+          <div class="space-y-2.5">
             <h1
               data-liquid-reveal
               class="font-editorial text-4xl font-extrabold tracking-[var(--tracking-display)] text-[var(--ink-primary)] sm:text-5xl lg:text-6xl"
@@ -98,7 +98,7 @@ const AWS_DISPLAY_TITLES = [
           </div>
 
           <p class="max-w-[58ch] text-base leading-relaxed text-[var(--ink-secondary)]">
-            From ATmega328P and ESP32-S3 registers to AWS telemetry and anomaly models.
+            I build reliable embedded hardware, connect it to AWS cloud pipelines, and run practical edge AI models that separate real work from demos.
           </p>
 
           <div class="flex flex-wrap items-center gap-3 pt-1">
@@ -139,11 +139,17 @@ const AWS_DISPLAY_TITLES = [
               <User className="h-4 w-4 text-[var(--blue-accent)]" aria-hidden="true" />
               <span>About &amp; Engineering Focus</span>
             </div>
-            <SectionHeading
-              id="about-heading"
-              title={ABOUT_NARRATIVE.headline}
-              lead="B.E. Electronics & Communication Engineering undergraduate (May 2028) · Chennai."
-            />
+            <div class="space-y-2">
+              <h2
+                id="about-heading"
+                class="font-editorial text-2xl font-bold tracking-[var(--tracking-tight)] text-[var(--ink-primary)] sm:text-3xl lg:text-[2.25rem]"
+              >
+                {ABOUT_NARRATIVE.headline}
+              </h2>
+              <p class="text-sm font-medium text-[var(--ink-secondary)] sm:whitespace-nowrap">
+                B.E. Electronics &amp; Communication Engineering undergraduate (May 2028) · Chennai.
+              </p>
+            </div>
 
             <div class="space-y-3.5 max-w-[65ch] text-base leading-relaxed text-[var(--ink-secondary)]">
               {ABOUT_NARRATIVE.paragraphs.map((paragraph) => (
@@ -188,18 +194,29 @@ const AWS_DISPLAY_TITLES = [
                       </svg>
                     )}
                     {profile.label === 'Credly' && (
-                      <svg class="h-5 w-5 text-[#FF6B00]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.3l6.9 3.8L12 12 5.1 8.1 12 4.3zm-7 5.5l6 3.4v6.5l-6-3.3V9.8zm8 9.9v-6.5l6-3.4v6.6l-6 3.3z" />
+                      <svg class="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" fill="#FF6B00" />
+                        <path d="M12 6.2l1.65 3.35 3.7.54-2.68 2.61.63 3.68L12 14.64l-3.3 1.74.63-3.68-2.68-2.61 3.7-.54L12 6.2z" fill="#FFFFFF" />
                       </svg>
                     )}
                     {profile.label === 'SkillRack' && (
-                      <svg class="h-5 w-5 text-[#1746B5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-4 3 4 3m8-6l4 3-4 3m-3-8l-2 10" />
+                      <svg class="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="#0E7490" />
+                        <path d="M14.8 8.3c-.7-.6-1.7-.9-2.8-.9-1.7 0-2.9.8-2.9 2.1 0 1.4 1.2 1.8 2.7 2.2 1.3.3 2 .6 2 1.4 0 .8-.8 1.3-2 1.3-1.1 0-2-.4-2.7-1.1l-1.1 1.4c.9.9 2.2 1.4 3.8 1.4 2.1 0 3.7-1 3.7-2.9 0-1.6-1.1-2.3-2.9-2.7-1.1-.3-1.8-.5-1.8-1.1 0-.5.5-.9 1.3-.9.8 0 1.4.2 2 .7l.7-.9z" fill="#FFFFFF" />
                       </svg>
                     )}
-                    {(profile.label === 'AWS Skill Builder' || profile.label === 'AWS Builder Center') && (
-                      <svg class="h-5 w-5 text-[#FF9900]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M6.763 10.036c0 .296.032.535.088.71.064.176.144.368.256.576.04.063.056.127.056.183 0 .08-.048.16-.152.24l-.503.335a.383.383 0 0 1-.208.072c-.08 0-.16-.04-.239-.112a2.47 2.47 0 0 1-.287-.375 6.18 6.18 0 0 1-.248-.471c-.622.734-1.405 1.101-2.347 1.101-.67 0-1.205-.191-1.596-.574-.391-.384-.59-.894-.59-1.533 0-.678.239-1.23.726-1.644.487-.415 1.133-.623 1.955-.623.272 0 .551.024.846.064.296.04.6.104.918.176v-.583c0-.607-.127-1.03-.375-1.277-.255-.248-.686-.367-1.3-.367-.28 0-.568.031-.863.103-.295.072-.583.16-.862.272a2.287 2.287 0 0 1-.28.104.488.488 0 0 1-.127.023c-.112 0-.168-.08-.168-.247v-.391c0-.128.016-.224.056-.28a.597.597 0 0 1 .224-.167c.279-.144.614-.264 1.005-.36a4.84 4.84 0 0 1 1.246-.151c.95 0 1.644.216 2.091.647.439.43.662 1.085.662 1.963v2.586zm9.266 5.479c-2.62 1.931-6.416 2.959-9.687 2.959-4.581 0-8.71-1.691-11.832-4.501-.248-.224-.024-.527.271-.351 3.368 1.963 7.53 3.145 11.824 3.145 2.897 0 6.081-.6 9.01-1.844.44-.191.814.287.414.592z" />
+                    {profile.label === 'AWS Skill Builder' && (
+                      <svg class="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="2" y="2" width="20" height="20" rx="5" fill="#232F3E" />
+                        <path d="M12 6l6.5 3.5L12 13 5.5 9.5 12 6z" fill="#FF9900" />
+                        <path d="M7.5 11.4v3.4c0 .8 2 2.2 4.5 2.2s4.5-1.4 4.5-2.2v-3.4L12 13.8l-4.5-2.4z" fill="#FFFFFF" />
+                      </svg>
+                    )}
+                    {profile.label === 'AWS Builder Center' && (
+                      <svg class="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="2" y="2" width="20" height="20" rx="5" fill="#0F172A" />
+                        <path d="M12 5.5l5.6 3.2v6.6L12 18.5l-5.6-3.2V8.7L12 5.5z" fill="none" stroke="#38BDF8" stroke-width="1.6" />
+                        <circle cx="12" cy="12" r="2.6" fill="#FF9900" />
                       </svg>
                     )}
                   </a>

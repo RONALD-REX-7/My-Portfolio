@@ -247,7 +247,7 @@ html[data-theme-transition="true"] body {
     linear-gradient(180deg, rgba(18, 23, 43, 0.85) 0%, rgba(13, 17, 32, 1) 48%, rgba(18, 23, 43, 0.85) 100%);
 }
 
-/* Luminous Metallic Accent Utilities (Rose Gold, Opalescent, Silver & Gold - zero card shadows) */
+/* Metallic Borders & Accents Only (Rose Gold, Opalescent, Silver & Gold - zero grey card backgrounds, zero shadows) */
 .metallic-gold-glow {
   border-color: var(--gold);
   box-shadow: none;
@@ -260,14 +260,18 @@ html[data-theme-transition="true"] body {
 
 .metallic-rose-glow {
   border-color: var(--rose-gold);
-  background-image: linear-gradient(135deg, rgba(217, 154, 168, 0.1), rgba(244, 227, 247, 0.14), rgba(199, 205, 214, 0.1));
   box-shadow: none;
 }
 
 .metallic-pearl-card,
 .metallic-opalescent-glow {
-  border-color: rgba(199, 205, 214, 0.9);
-  background-image: linear-gradient(135deg, rgba(249, 247, 252, 0.85), rgba(244, 227, 247, 0.22), rgba(217, 154, 168, 0.12));
+  border-color: rgba(217, 154, 168, 0.55);
+  box-shadow: none;
+}
+
+:root[data-theme='dark'] .metallic-pearl-card,
+:root[data-theme='dark'] .metallic-opalescent-glow {
+  border-color: rgba(199, 205, 214, 0.34);
   box-shadow: none;
 }
 
@@ -366,11 +370,10 @@ html[data-theme-transition="true"] body {
   position: absolute;
   inset: -2px;
   background: radial-gradient(
-    110px circle at var(--bx, 50%) var(--by, 50%),
-    rgba(255, 255, 255, 0.2) 0%,
-    rgba(214, 180, 74, 0.14) 44%,
-    rgba(56, 189, 248, 0.09) 68%,
-    transparent 100%
+    90px circle at var(--bx, 50%) var(--by, 50%),
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(214, 180, 74, 0.08) 44%,
+    transparent 72%
   );
   opacity: 0;
   transition: opacity 200ms ease;
@@ -381,9 +384,24 @@ html[data-theme-transition="true"] body {
   opacity: 1;
 }
 
+:root[data-theme='dark'] .btn-anim-aurora::before {
+  background: radial-gradient(
+    90px circle at var(--bx, 50%) var(--by, 50%),
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(116, 163, 255, 0.06) 44%,
+    transparent 72%
+  );
+}
+
 .btn-anim-aurora:hover {
-  transform: translate3d(var(--mag-x, 0px), calc(-2px + var(--mag-y, 0px)), 0) scale(1.02);
-  box-shadow: 0 8px 20px rgba(23, 70, 181, 0.22), 0 0 12px rgba(214, 180, 74, 0.22);
+  transform: translate3d(var(--mag-x, 0px), calc(-1.5px + var(--mag-y, 0px)), 0) scale(1.015);
+  box-shadow: none;
+}
+
+:root[data-theme='dark'] .btn-anim-aurora:hover {
+  background-color: #1D4ED8;
+  border-color: rgba(214, 180, 74, 0.72);
+  color: #FFFFFF;
 }
 
 .btn-anim-aurora:active {

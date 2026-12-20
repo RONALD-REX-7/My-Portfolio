@@ -200,7 +200,7 @@ export function CylindricalCertificateCarousel({ credentials }: CylindricalCerti
     >
       {/* True CSS 3D Perspective Cylinder (Landscape Orientation) */}
       <div
-        className="relative mx-auto h-[392px] w-full overflow-hidden touch-pan-y sm:h-[328px]"
+        className="relative mx-auto h-[412px] w-full overflow-hidden touch-pan-y sm:h-[388px]"
         style={{ perspective: '1950px' }}
       >
         <div

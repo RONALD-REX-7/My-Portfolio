@@ -112,7 +112,7 @@ export const NPTEL_CREDENTIALS: Credential[] = [
     pdfUrl: '/certificates/nptel/NPTEL%20Cloud%20Computing.png',
     previewImageUrl: '/images/certificates/nptel-cloud-computing.webp',
     previewImageAvailable: true,
-    note: 'Score: 85% (Assignments: 25/25, Exam: 60/75; 46,098 registered; 4 credits).',
+    note: 'IIT Kharagpur 12-week proctored course (4 credits).',
   },
   {
     id: 'nptel-intro-ml',
@@ -126,7 +126,7 @@ export const NPTEL_CREDENTIALS: Credential[] = [
     pdfUrl: '/certificates/nptel/NPTEL%20Introduction%20to%20Machine%20Learning.png',
     previewImageUrl: '/images/certificates/nptel-intro-ml.webp',
     previewImageAvailable: true,
-    note: 'Score: 62% (Assignments: 23.44/25, Exam: 39/75; 6,928 certified; 3-4 credits).',
+    note: 'IIT Madras 12-week proctored course (3-4 credits).',
   },
 ];
 

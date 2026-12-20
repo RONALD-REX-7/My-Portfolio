@@ -116,10 +116,10 @@ export function CarouselItem({
         backfaceVisibility: 'hidden',
         pointerEvents: isFrontFacing ? 'auto' : 'none',
       }}
-      className={`absolute left-1/2 top-3 flex h-[364px] select-none flex-col justify-between overflow-hidden rounded-[var(--radius-md)] bg-[var(--bg-surface-elevated)] p-3.5 transition-[opacity,transform] duration-500 sm:h-[296px] sm:p-4 ${frameClass}`}
+      className={`absolute left-1/2 top-3 flex h-[386px] select-none flex-col justify-between overflow-hidden rounded-[var(--radius-md)] bg-[var(--bg-surface-elevated)] p-3.5 transition-[opacity,transform] duration-500 sm:h-[360px] sm:p-4 ${frameClass}`}
     >
-      {/* BIS card keeps side-by-side landscape; all other cards use upper half image / lower half text */}
-      <div className={isBisCard ? 'flex h-full min-w-0 flex-col gap-3 sm:flex-row sm:items-stretch sm:gap-4' : 'flex h-full min-w-0 flex-col gap-2.5'}>
+      {/* BIS card keeps side-by-side landscape; all other cards use crisp 50/50 upper image / lower text split */}
+      <div className={isBisCard ? 'flex h-full min-w-0 flex-col gap-3 sm:flex-row sm:items-stretch sm:gap-4' : 'grid h-full min-w-0 grid-rows-[48%_52%] gap-2'}>
         <button
           type="button"
           data-tilt-card
@@ -140,8 +140,8 @@ export function CarouselItem({
           }}
           className={
             isBisCard
-              ? 'animate-btn-shimmer group flex h-[144px] w-full shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--bg-half-white)] p-1.5 text-left transition hover:border-[var(--blue-accent)] sm:h-full sm:w-[46%]'
-              : 'animate-btn-shimmer group flex h-[48%] w-full shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--bg-half-white)] p-1.5 text-left transition hover:border-[var(--blue-accent)]'
+              ? 'animate-btn-shimmer group flex h-[150px] w-full shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--bg-half-white)] p-1.5 text-left transition hover:border-[var(--blue-accent)] sm:h-full sm:w-[46%]'
+              : 'animate-btn-shimmer group flex h-full w-full items-center justify-center overflow-hidden rounded-[var(--radius-sm)] border border-[var(--silver)] bg-[var(--bg-half-white)] p-1.5 text-left transition hover:border-[var(--blue-accent)]'
           }
         >
           {credential.previewImageUrl ? (
@@ -157,9 +157,9 @@ export function CarouselItem({
           )}
         </button>
 
-        {/* Landscape Right Details Pane */}
-        <div className="flex min-w-0 flex-1 flex-col justify-between gap-2">
-          <div className="space-y-1.5">
+        {/* Details Pane */}
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col justify-between gap-1.5 overflow-hidden">
+          <div className="space-y-1">
             <div className="flex items-center justify-between gap-2">
               <span className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-[var(--radius-xs)] border px-2 py-0.5 text-[11px] font-semibold ${meta.badgeClass}`}>
                 {renderIcon(credential.id)}
@@ -171,17 +171,17 @@ export function CarouselItem({
             </div>
 
             <div>
-              <h3 className="font-editorial line-clamp-2 text-base font-bold leading-snug text-[var(--ink-primary)] sm:text-lg">
+              <h3 className={`font-editorial font-bold leading-snug text-[var(--ink-primary)] ${isBisCard ? 'line-clamp-2 text-base sm:text-lg' : 'line-clamp-1 text-sm sm:text-base'}`}>
                 {credential.title}
               </h3>
               {credential.distinction && (
-                <p className="mt-0.5 text-xs font-semibold text-[var(--copper-ink)]">
+                <p className="mt-0.5 truncate text-xs font-semibold text-[var(--copper-ink)]">
                   {credential.distinction}
                 </p>
               )}
             </div>
 
-            <p className="line-clamp-2 text-xs leading-relaxed text-[var(--ink-secondary)] sm:line-clamp-3">
+            <p className={isBisCard ? 'line-clamp-2 text-xs leading-relaxed text-[var(--ink-secondary)] sm:line-clamp-3' : 'line-clamp-2 text-[11px] leading-snug text-[var(--ink-secondary)]'}>
               {credential.note}
             </p>
           </div>

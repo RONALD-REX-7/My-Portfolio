@@ -68,11 +68,11 @@
   --status-error-bg: #FCEAE8;
   --status-error-ink: #991B1B;
 
-  /* 6. Typography Tokens: Strict 3-Font System (Times New Roman, Arial & JetBrains Mono) */
+  /* 6. Typography Tokens: Strict 3-Font System (Times New Roman, Arial & Inter) */
   --font-serif: 'Times New Roman', Times, serif;
   --font-sans: Arial, Helvetica, sans-serif;
   --font-display: var(--font-serif);
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: 'Inter Variable', Arial, sans-serif;
 
   /* Calibrated Architectural Type Scale */
   --text-xs: 0.75rem;      /* 12px */
