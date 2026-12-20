@@ -425,10 +425,7 @@ async function auditSingleElementContrast(locator: Locator): Promise<{ ratio: nu
 }
 
 async function getMobileMenuToggle(page: Page): Promise<Locator> {
-  return page
-    .locator('header button[aria-expanded]')
-    .or(page.locator('header').getByRole('button', { name: /menu|navigation|open|close/i }))
-    .first();
+  return page.locator('#mobile-menu-toggle');
 }
 
 async function getMobileMenuContainer(page: Page, toggle: Locator): Promise<Locator> {

@@ -76,7 +76,7 @@ const AWS_DISPLAY_TITLES = [
 ---
 
 <BaseLayout
-  title="RONALD REX Portfolio"
+  title={`${SITE_META.displayName} Portfolio`}
   description="Ronald Rex (Ronald Rex C H) - ECE undergraduate (May 2028) focused on Embedded Systems, IoT, Cloud Computing, and Edge AI / TinyML with 4 AWS certifications and 4 project case studies."
   ogType="profile"
 >
@@ -105,6 +105,9 @@ const AWS_DISPLAY_TITLES = [
             <ButtonLink href="#projects" variant="primary">
               Explore Projects
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </ButtonLink>
+            <ButtonLink href="#about" variant="secondary">
+              About
             </ButtonLink>
             <button
               type="button"
