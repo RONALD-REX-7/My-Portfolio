@@ -425,10 +425,7 @@ async function auditSingleElementContrast(locator: Locator): Promise<{ ratio: nu
 }
 
 async function getMobileMenuToggle(page: Page): Promise<Locator> {
-  return page
-    .locator('header button[aria-expanded]')
-    .or(page.locator('header').getByRole('button', { name: /menu|navigation|open|close/i }))
-    .first();
+  return page.locator('#mobile-menu-toggle');
 }
 
 async function getMobileMenuContainer(page: Page, toggle: Locator): Promise<Locator> {
@@ -1301,7 +1298,7 @@ test.describe('Tier 3 — Cross-Feature Combinations', () => {
     await hydratedForm.locator('input[name="email"]').fill('invalid-email');
     await hydratedForm.getByRole('button', { name: /send message/i }).click();
 
-    await expect(hydratedForm.getByRole('status')).toContainText(/valid email/i);
+    await expect(hydratedForm.getByRole('alert')).toContainText(/valid email/i);
     const hasOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
     );
@@ -1418,7 +1415,7 @@ test.describe('Tier 4 — Real-World Application Scenarios', () => {
     const form = page.locator('form[data-hydrated="true"]');
     await expect(form).toBeVisible();
     await form.getByRole('button', { name: /send message/i }).click();
-    await expect(form.getByRole('status')).toContainText(/please enter your name/i);
+    await expect(form.getByRole('alert')).toContainText(/please enter your name/i);
 
     assertCleanTelemetry(telemetry, 'T4-01');
   });

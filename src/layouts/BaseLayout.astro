@@ -624,7 +624,7 @@ function isNavActive(sectionId: string): boolean {
         const target = event.target instanceof Element ? event.target : null;
         if (!target) return;
 
-        // Open cross-page & external links in a new tab; keep same-page #section anchors in-page
+        // Keep internal navigation in this tab and open only external links in a new tab
         const anchor = target.closest('a[href]');
         if (anchor && !anchor.hasAttribute('download') && !anchor.hasAttribute('data-view-pdf')) {
           const rawHref = anchor.getAttribute('href') ?? '';
@@ -632,7 +632,8 @@ function isNavActive(sectionId: string): boolean {
             rawHref.startsWith('#') ||
             (rawHref.startsWith('/#') && (window.location.pathname === '/' || window.location.pathname === '/index.html'));
           const isMailOrTel = rawHref.startsWith('mailto:') || rawHref.startsWith('tel:');
-          if (!isSamePageHash && !isMailOrTel && !anchor.getAttribute('target')) {
+          const isExternal = anchor instanceof HTMLAnchorElement && anchor.origin !== window.location.origin;
+          if (!isSamePageHash && !isMailOrTel && isExternal && !anchor.getAttribute('target')) {
             anchor.setAttribute('target', '_blank');
             anchor.setAttribute('rel', 'noopener noreferrer');
           }

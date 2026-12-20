@@ -120,7 +120,7 @@ test.describe('Phase 8 - Single-Page Redesign, 3D RR, Crystal Cursor & 13 Real C
     if (isFine) {
       await page.mouse.move(400, 320);
       await page.mouse.move(620, 360, { steps: 6 });
-      await expect(page.locator('#rr-cursor-layer svg path').first()).toBeVisible();
+      await expect(page.locator('#rr-cursor-layer img')).toBeVisible();
       await expect(page.locator('html')).toHaveClass(/rr-cursor-active/);
     } else {
       await expect(page.locator('#rr-cursor-layer')).toHaveCount(0);

@@ -116,7 +116,7 @@ export function CarouselItem({
         backfaceVisibility: 'hidden',
         pointerEvents: isFrontFacing ? 'auto' : 'none',
       }}
-      className={`absolute left-1/2 top-3 flex h-[386px] select-none flex-col justify-between overflow-hidden rounded-[var(--radius-md)] bg-[var(--bg-surface-elevated)] p-3.5 transition-[opacity,transform] duration-500 sm:h-[360px] sm:p-4 ${frameClass}`}
+      className={`absolute left-1/2 top-[14px] flex h-[386px] select-none flex-col justify-between overflow-hidden rounded-[var(--radius-md)] bg-[var(--bg-surface-elevated)] p-3.5 transition-[opacity,transform] duration-500 sm:h-[360px] sm:p-4 ${frameClass}`}
     >
       {/* BIS card keeps side-by-side landscape; all other cards use crisp 50/50 upper image / lower text split */}
       <div className={isBisCard ? 'flex h-full min-w-0 flex-col gap-3 sm:flex-row sm:items-stretch sm:gap-4' : 'grid h-full min-w-0 grid-rows-[48%_52%] gap-2'}>

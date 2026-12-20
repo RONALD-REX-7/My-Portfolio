@@ -87,7 +87,7 @@ test.describe('Phase 7 & V2 — /api/contact (Resend + Turnstile) & Zero Direct-
     await form.locator('textarea[name="message"]').fill('Verifying draft preservation on API error.');
     await submitBtn.click();
 
-    await expect(form.getByRole('status')).toContainText(/email delivery unavailable/i);
+    await expect(form.getByRole('alert')).toContainText(/email delivery unavailable/i);
     await expect(form.locator('input[name="name"]')).toHaveValue('Second Tester');
   });
 });
