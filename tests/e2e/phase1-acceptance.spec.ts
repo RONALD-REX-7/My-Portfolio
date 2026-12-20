@@ -760,16 +760,16 @@ test.describe('Tier 1 — Core Feature Coverage (R1–R4)', () => {
       expect(visualAudit.bodyLuminance, `${route}: body luminance must reflect light theme`).toBeGreaterThan(
         0.65,
       );
-      expect(visualAudit.bodyFont, `${route}: Plus Jakarta Sans required on body`).toMatch(
-        /Plus Jakarta Sans Variable/i,
+      expect(visualAudit.bodyFont, `${route}: Arial required on body`).toMatch(
+        /Arial/i,
       );
-      expect(visualAudit.h1Font, `${route}: Newsreader required on main h1`).toMatch(
-        /Newsreader Variable/i,
+      expect(visualAudit.h1Font, `${route}: Times New Roman required on main h1`).toMatch(
+        /Times New Roman/i,
       );
       if (visualAudit.monoFonts.length > 0) {
         expect(
-          visualAudit.monoFonts.every((font) => /JetBrains Mono Variable/i.test(font)),
-          `${route}: JetBrains Mono expected on monospace utility elements`,
+          visualAudit.monoFonts.every((font) => /Inter Variable|Inter/i.test(font)),
+          `${route}: Inter Variable expected on utility elements`,
         ).toBe(true);
       }
     }

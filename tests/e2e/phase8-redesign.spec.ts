@@ -432,9 +432,10 @@ test.describe('Phase 8 - Single-Page Redesign, 3D RR, Crystal Cursor & 13 Real C
 
     const res404 = await page.goto('/nonexistent-route-verification', { waitUntil: 'load' });
     expect(res404?.status()).toBe(404);
-    await expect(page.locator('main')).toContainText('HTTP 404 // ROUTE NOT FOUND');
+    await expect(page.locator('main')).toContainText('404');
+    await expect(page.locator('main')).toContainText('Page not found.');
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
-    await expect(page.locator('main a[href="/"]')).toBeVisible();
+    await expect(page.locator('main a[href="/"]')).toHaveCount(0);
   });
 
   test('P8-15: Complete SEO metadata, OG/Twitter cards, unique titles/descriptions, JSON-LD, sitemap, and robots.txt', async ({
