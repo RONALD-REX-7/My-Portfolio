@@ -870,38 +870,38 @@ h1[data-liquid-reveal][data-liquid-active='true'] {
 
 /* [#11] Enhanced Top-to-Bottom Scroll Fade-Ins: distinct, smooth entrance */
 [data-reveal-state="pending"] {
-  opacity: 0.14;
+  opacity: 0.92;
   transform: translate3d(0, 44px, 0) scale(0.985);
 }
 
 [data-reveal="fade-left"][data-reveal-state="pending"] {
-  opacity: 0.14;
+  opacity: 0.92;
   transform: translate3d(-44px, 0, 0);
 }
 
 [data-reveal="fade-right"][data-reveal-state="pending"] {
-  opacity: 0.14;
+  opacity: 0.92;
   transform: translate3d(44px, 0, 0);
 }
 
 [data-reveal="zoom-fade"][data-reveal-state="pending"] {
-  opacity: 0.14;
+  opacity: 0.92;
   transform: scale(0.92) translate3d(0, 32px, 0);
 }
 
 [data-reveal="blur-fade"][data-reveal-state="pending"] {
-  opacity: 0.14;
+  opacity: 0.92;
   transform: translate3d(0, 36px, 0);
 }
 
 [data-reveal="clip-reveal"][data-reveal-state="pending"] {
-  opacity: 0.14;
+  opacity: 0.92;
   transform: translate3d(0, 28px, 0);
 }
 
 @keyframes rr-reveal-fade-up {
   from {
-    opacity: 0.14;
+    opacity: 0.9;
     transform: translate3d(0, 44px, 0) scale(0.985);
   }
   to {

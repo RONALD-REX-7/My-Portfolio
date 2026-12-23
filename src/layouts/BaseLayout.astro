@@ -329,7 +329,7 @@ function isNavActive(sectionId: string): boolean {
                 data-magnetic
                 class={`relative z-10 flex items-center justify-between rounded-[var(--radius-sm)] px-3.5 py-2 text-sm font-semibold transition-colors duration-200 ${
                   active
-                    ? 'text-[var(--ink-on-navy)]'
+                    ? 'bg-[var(--navy-surface)] text-[var(--ink-on-navy)]'
                     : 'text-[var(--ink-primary)] hover:text-[var(--blue-accent)]'
                 }`}
               >
@@ -435,7 +435,7 @@ function isNavActive(sectionId: string): boolean {
             link.addEventListener('click', () => movePillTo(link, false));
           });
 
-          const regularActiveClasses = ['text-[var(--ink-on-navy)]'];
+          const regularActiveClasses = ['bg-[var(--navy-surface)]', 'text-[var(--ink-on-navy)]'];
           const regularIdleClasses = ['text-[var(--ink-primary)]', 'hover:text-[var(--blue-accent)]'];
           const contactActiveClasses = ['border-[var(--navy-surface)]', 'bg-[var(--navy-surface)]', 'text-[var(--ink-on-navy)]'];
           const contactIdleClasses = ['border-[var(--gold)]', 'bg-[var(--bg-half-white)]', 'text-[var(--ink-primary)]'];
