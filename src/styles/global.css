@@ -467,6 +467,10 @@ html[data-theme-transition="true"] body {
   will-change: left, width;
 }
 
+header nav a[data-nav-section][aria-current="location"] {
+  background-color: var(--navy-surface);
+}
+
 /* [#01] Steady Beeping Green Live Indicator */
 @keyframes rr-live-beacon {
   0% {
