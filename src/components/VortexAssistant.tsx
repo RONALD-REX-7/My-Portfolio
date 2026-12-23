@@ -113,17 +113,29 @@ export function VortexAssistant({
       return true;
     };
 
-    if (tryRender()) return;
+    let timer: number | undefined;
+    if (!tryRender()) {
+      let attempts = 0;
+      timer = window.setInterval(() => {
+        attempts += 1;
+        if (tryRender() || attempts >= 60) {
+          window.clearInterval(timer);
+        }
+      }, 150);
+    }
 
-    let attempts = 0;
-    const timer = window.setInterval(() => {
-      attempts += 1;
-      if (tryRender() || attempts >= 60) {
-        window.clearInterval(timer);
+    return () => {
+      if (timer !== undefined) window.clearInterval(timer);
+      if (widgetIdRef.current && window.turnstile) {
+        try {
+          window.turnstile.remove?.(widgetIdRef.current);
+        } catch {
+          // Ignore already-unmounted widget
+        }
+        widgetIdRef.current = undefined;
       }
-    }, 150);
-
-    return () => window.clearInterval(timer);
+      setTurnstileToken('');
+    };
   }, [open, isConfigured, turnstileSiteKey]);
 
   const sendMessage = async (overrideText?: string) => {
@@ -210,8 +222,12 @@ export function VortexAssistant({
       abortRef.current = null;
       setIsStreaming(false);
       setTurnstileToken('');
-      if (widgetIdRef.current && window.turnstile) {
-        window.turnstile.reset(widgetIdRef.current);
+      if (widgetIdRef.current && turnstileRef.current && window.turnstile) {
+        try {
+          window.turnstile.reset(widgetIdRef.current);
+        } catch {
+          // Ignore reset errors if container unmounted or widget expired
+        }
       }
     }
   };
@@ -248,14 +264,9 @@ export function VortexAssistant({
                   height="28"
                   className="h-7 w-7 shrink-0 object-contain"
                 />
-                <div>
-                  <h2 id="vortex-drawer-title" className="font-editorial text-lg font-bold leading-tight text-white">
-                    VORTEX AI
-                  </h2>
-                  <p className="text-[11px] text-white/80">
-                    Ronald Rex C H
-                  </p>
-                </div>
+                <h2 id="vortex-drawer-title" className="font-editorial text-lg font-bold leading-tight text-white">
+                  VORTEX AI
+                </h2>
               </div>
               <div className="flex items-center gap-1">
                 {messages.length > 0 && (

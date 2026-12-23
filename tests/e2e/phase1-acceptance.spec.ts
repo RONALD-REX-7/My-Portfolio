@@ -1330,7 +1330,6 @@ test.describe('Tier 3 — Cross-Feature Combinations', () => {
     for (const profileUrl of [
       'https://www.linkedin.com/in/ron-rex',
       'https://github.com/RONALD-REX-7',
-      'https://x.com/RONALDREXCH',
       'https://www.credly.com/users/ronaldrex',
       'http://www.skillrack.com/profile/540874/67b541ed6b50db634aa2f9e1d7a420fc284203a8',
       'https://skillsprofile.skillbuilder.aws/user/ron',
