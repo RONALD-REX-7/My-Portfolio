@@ -1334,6 +1334,7 @@ test.describe('Tier 3 — Cross-Feature Combinations', () => {
       'http://www.skillrack.com/profile/540874/67b541ed6b50db634aa2f9e1d7a420fc284203a8',
       'https://skillsprofile.skillbuilder.aws/user/ron',
       'https://builder.aws.com/community/ronaldrex',
+      'https://www.fiverr.com/ronald_rex_7',
     ]) {
       await expect(page.locator(`main a[href="${profileUrl}"]`).first()).toBeVisible();
     }

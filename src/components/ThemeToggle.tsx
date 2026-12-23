@@ -29,7 +29,7 @@ export function ThemeToggle() {
     if (next === theme) return;
     setColliding(true);
     if (collideTimerRef.current !== null) window.clearTimeout(collideTimerRef.current);
-    collideTimerRef.current = window.setTimeout(() => setColliding(false), 960);
+    collideTimerRef.current = window.setTimeout(() => setColliding(false), 2250);
     setTheme(next);
     applyThemeWithTransition(next, toggleBtnRef.current);
   };
@@ -146,7 +146,7 @@ export function ThemeToggle() {
           scale: colliding ? [0.2, 2.0, 0] : 0,
           opacity: colliding ? [0, 1, 0] : 0,
         }}
-        transition={{ duration: 0.9, ease: 'easeInOut' }}
+        transition={{ duration: 2.15, ease: 'easeInOut' }}
         className="pointer-events-none absolute left-1/2 top-1/2 z-20 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full"
         style={{
           background:
@@ -172,7 +172,7 @@ export function ThemeToggle() {
         }
         transition={
           colliding
-            ? { duration: 0.94, times: [0, 0.4, 0.65, 1], ease: [0.22, 1, 0.36, 1] }
+            ? { duration: 2.2, times: [0, 0.4, 0.65, 1], ease: [0.22, 1, 0.36, 1] }
             : dragOffset !== 0
               ? { type: 'tween', duration: 0 }
               : { type: 'spring', stiffness: 420, damping: 20 }

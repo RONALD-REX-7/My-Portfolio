@@ -56,6 +56,12 @@ export const PUBLIC_PROFILES: PublicProfile[] = [
     handle: 'community/ronaldrex',
     status: 'active',
   },
+  {
+    label: 'Fiverr',
+    url: 'https://www.fiverr.com/ronald_rex_7',
+    handle: '@ronald_rex_7',
+    status: 'active',
+  },
 ];
 
 export const EDUCATION = {
