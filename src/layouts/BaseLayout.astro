@@ -238,7 +238,13 @@ function isNavActive(sectionId: string): boolean {
     <meta name="twitter:image:alt" content={ogImageAlt} />
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
-  <body class="flex min-h-screen flex-col">
+  <body class="relative flex min-h-screen flex-col">
+    <!-- [#13] Option A: Ultra-subtle Drifting Aurora Silk Mesh (GPU-composited, reduced-motion safe) -->
+    <div aria-hidden="true" class="rr-aurora-bg pointer-events-none fixed inset-0 z-0 overflow-hidden">
+      <div class="rr-aurora-blob rr-aurora-blob-1" />
+      <div class="rr-aurora-blob rr-aurora-blob-2" />
+      <div class="rr-aurora-blob rr-aurora-blob-3" />
+    </div>
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <SignatureIntro />
 
@@ -308,6 +314,11 @@ function isNavActive(sectionId: string): boolean {
           aria-label="Primary navigation"
           class="relative hidden w-full flex-col gap-1.5 border-t border-[var(--border-subtle)] pt-3 md:flex md:w-auto md:flex-row md:items-center md:gap-1 md:border-t-0 md:pt-0"
         >
+          <span
+            id="nav-glide-pill"
+            aria-hidden="true"
+            class="rr-nav-glide-pill pointer-events-none hidden md:block"
+          />
           {navItems.map((item) => {
             const active = isNavActive(item.sectionId);
             return (
@@ -316,10 +327,10 @@ function isNavActive(sectionId: string): boolean {
                 data-nav-section={item.sectionId}
                 aria-current={active ? 'location' : undefined}
                 data-magnetic
-                class={`relative z-10 flex items-center justify-between rounded-[var(--radius-sm)] px-3.5 py-2 text-sm font-semibold transition-all duration-200 ${
+                class={`relative z-10 flex items-center justify-between rounded-[var(--radius-sm)] px-3.5 py-2 text-sm font-semibold transition-colors duration-200 ${
                   active
                     ? 'bg-[var(--navy-surface)] text-[var(--ink-on-navy)]'
-                    : 'text-[var(--ink-primary)] hover:bg-[var(--bg-half-white)] hover:text-[var(--blue-accent)]'
+                    : 'text-[var(--ink-primary)] hover:text-[var(--blue-accent)]'
                 }`}
               >
                 <span>{item.label}</span>
@@ -331,7 +342,7 @@ function isNavActive(sectionId: string): boolean {
             data-nav-section="contact"
             data-magnetic
             data-btn-variant="pulse-ring"
-            class="btn-anim-pulse-ring relative z-10 mt-1 inline-flex items-center justify-between rounded-[var(--radius-sm)] border border-[var(--gold)] bg-[var(--bg-half-white)] px-3.5 py-2 text-sm font-semibold text-[var(--ink-primary)] hover:border-[var(--blue-accent)] hover:bg-[var(--blue-accent)] hover:text-white md:ml-2 md:mt-0"
+            class="btn-anim-pulse-ring rr-contact-btn relative z-10 mt-1 inline-flex items-center justify-between rounded-[var(--radius-sm)] border border-[var(--gold)] bg-[var(--bg-half-white)] px-3.5 py-2 text-sm font-semibold text-[var(--ink-primary)] md:ml-2 md:mt-0"
           >
             <span>Contact</span>
           </a>
@@ -385,8 +396,47 @@ function isNavActive(sectionId: string): boolean {
             .map((item) => ({ ...item, el: document.getElementById(item.id) }))
             .filter((item) => Boolean(item.el));
 
+          const glidePill = document.getElementById('nav-glide-pill');
+          const primaryLinks = allNavLinks.filter((l) => l.getAttribute('data-nav-section') !== 'contact');
+
+          const movePillTo = (targetLink, immediate = false) => {
+            if (!glidePill || !targetLink || window.innerWidth < 768) return;
+            const navRect = drawer.getBoundingClientRect();
+            const linkRect = targetLink.getBoundingClientRect();
+            const nextLeft = linkRect.left - navRect.left;
+            const nextWidth = linkRect.width;
+            if (nextWidth <= 0) return;
+            if (immediate) {
+              glidePill.style.transition = 'none';
+            } else {
+              const curLeft = parseFloat(glidePill.style.left || String(nextLeft));
+              const movingRight = nextLeft >= curLeft;
+              // Elastic glide: front edge moves first, back edge catches up smoothly
+              glidePill.style.transition = movingRight
+                ? 'left 360ms cubic-bezier(0.32, 0.72, 0.24, 1) 45ms, width 280ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease'
+                : 'left 260ms cubic-bezier(0.16, 1, 0.3, 1), width 360ms cubic-bezier(0.32, 0.72, 0.24, 1) 45ms, opacity 180ms ease';
+            }
+            glidePill.style.left = `${nextLeft}px`;
+            glidePill.style.width = `${nextWidth}px`;
+            glidePill.style.height = `${linkRect.height}px`;
+            glidePill.style.top = `${linkRect.top - navRect.top}px`;
+            glidePill.style.opacity = '1';
+          };
+
+          const initialActive = primaryLinks.find((l) => l.getAttribute('aria-current') === 'location') || primaryLinks[0];
+          if (initialActive) {
+            requestAnimationFrame(() => movePillTo(initialActive, true));
+          }
+          window.addEventListener('resize', () => {
+            const cur = primaryLinks.find((l) => l.getAttribute('aria-current') === 'location') || primaryLinks[0];
+            if (cur) movePillTo(cur, true);
+          });
+          primaryLinks.forEach((link) => {
+            link.addEventListener('click', () => movePillTo(link, false));
+          });
+
           const regularActiveClasses = ['bg-[var(--navy-surface)]', 'text-[var(--ink-on-navy)]'];
-          const regularIdleClasses = ['text-[var(--ink-primary)]', 'hover:bg-[var(--bg-half-white)]', 'hover:text-[var(--blue-accent)]'];
+          const regularIdleClasses = ['text-[var(--ink-primary)]', 'hover:text-[var(--blue-accent)]'];
           const contactActiveClasses = ['border-[var(--navy-surface)]', 'bg-[var(--navy-surface)]', 'text-[var(--ink-on-navy)]'];
           const contactIdleClasses = ['border-[var(--gold)]', 'bg-[var(--bg-half-white)]', 'text-[var(--ink-primary)]'];
 
@@ -417,6 +467,13 @@ function isNavActive(sectionId: string): boolean {
                   regularIdleClasses.forEach((cls) => link.classList.toggle(cls, !isCurrent));
                 }
               });
+
+              const nextPrimary = primaryLinks.find((l) => l.getAttribute('data-nav-section') === activeId);
+              if (nextPrimary) {
+                movePillTo(nextPrimary, false);
+              } else if (glidePill && activeId === 'contact') {
+                glidePill.style.opacity = '0';
+              }
             };
 
             const updateActiveSection = () => {

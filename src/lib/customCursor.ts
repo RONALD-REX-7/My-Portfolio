@@ -44,25 +44,34 @@ export function initCustomCursor(): () => void {
 
   const PARTICLE_POOL_SIZE = 36;
   const particles: Particle[] = [];
-  const palette = [
+  const lightPalette = [
+    'radial-gradient(circle, #38BDF8 0%, #0284C7 55%, #1E3A8A 100%)',
+    'radial-gradient(circle, #7DD3FC 0%, #1D4ED8 60%, #0F172A 100%)',
+    'radial-gradient(circle, #F59E0B 0%, #B45309 65%, #78350F 100%)',
+    'radial-gradient(circle, #EC4899 0%, #9D174D 62%, #4C1D95 100%)',
+  ];
+  const darkPalette = [
     'radial-gradient(circle, #FFFFFF 0%, #7DD3FC 48%, #1746B5 100%)',
     'radial-gradient(circle, #FFFFFF 0%, #BAE6FD 52%, #38BDF8 100%)',
     'radial-gradient(circle, #FFFBEB 0%, #FDE68A 48%, #D6B44A 100%)',
     'radial-gradient(circle, #FDF2F8 0%, #D99AA8 50%, #74A3FF 100%)',
   ];
+  const initialDark = isDarkTheme();
 
   for (let i = 0; i < PARTICLE_POOL_SIZE; i++) {
     const flake = document.createElement('span');
     const isStar = i % 2 === 0;
-    const size = isStar ? (i % 6 === 0 ? 14 : 11) : i % 3 === 0 ? 13 : 9;
+    const size = isStar ? (i % 6 === 0 ? 13 : 10) : i % 3 === 0 ? 12 : 9;
     const clip = isStar
       ? 'polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%)'
       : 'polygon(50% 0%, 58% 24%, 82% 14%, 72% 38%, 96% 50%, 72% 62%, 82% 86%, 58% 76%, 50% 100%, 42% 76%, 18% 86%, 28% 62%, 4% 50%, 28% 38%, 18% 14%, 42% 24%)';
+    const pal = initialDark ? darkPalette : lightPalette;
     flake.style.cssText =
-      `position:fixed;top:0;left:0;width:${size}px;height:${size}px;clip-path:${clip};background:${palette[i % palette.length]};pointer-events:none;opacity:0;will-change:transform,opacity;`;
+      `position:fixed;top:0;left:0;width:${size}px;height:${size}px;clip-path:${clip};background:${pal[i % pal.length]};pointer-events:none;opacity:0;will-change:transform,opacity;`;
     overlay.appendChild(flake);
     particles.push({ el: flake, life: 0, decay: 0.93, x: -100, y: -100, vx: 0, vy: 0, rot: 0, rotSpeed: 0 });
   }
+  let lastAppliedDark = initialDark;
   let particleIdx = 0;
 
   // Light, delicate water-like concentric ripples on empty-space click
@@ -112,18 +121,18 @@ export function initCustomCursor(): () => void {
     }
   };
 
-  // Exact uploaded crystal-blue cursor PNG at real cursor size (16x28, straight aspect ratio, zero bending)
+  // Exact uploaded Glass Cursor PNG (19x34px preserves 1077x1913 aspect ratio, zero bending, zero watermark)
   const arrowWrapper = document.createElement('div');
   arrowWrapper.style.cssText =
-    'position:fixed;top:0;left:0;width:16px;height:28px;pointer-events:none;will-change:transform;transform-origin:1px 1px;';
+    'position:fixed;top:0;left:0;width:19px;height:34px;pointer-events:none;will-change:transform;transform-origin:1px 1px;transition:none;';
   const cursorImg = document.createElement('img');
   cursorImg.src = '/images/brand/crystal-cursor.png';
   cursorImg.alt = 'Prismatic blue crystal cursor';
   cursorImg.draggable = false;
-  cursorImg.width = 16;
-  cursorImg.height = 28;
+  cursorImg.width = 19;
+  cursorImg.height = 34;
   cursorImg.style.cssText =
-    'display:block;width:16px;height:28px;object-fit:contain;user-select:none;filter:drop-shadow(0 1px 2px rgba(15,23,42,0.35));';
+    'display:block;width:19px;height:34px;object-fit:contain;user-select:none;pointer-events:none;';
   arrowWrapper.appendChild(cursorImg);
 
   overlay.appendChild(arrowWrapper);
@@ -228,6 +237,13 @@ export function initCustomCursor(): () => void {
     updateLiquidSurfaces();
 
     const dark = isDarkTheme();
+    if (dark !== lastAppliedDark) {
+      lastAppliedDark = dark;
+      const pal = dark ? darkPalette : lightPalette;
+      for (let i = 0; i < PARTICLE_POOL_SIZE; i++) {
+        particles[i].el.style.background = pal[i % pal.length];
+      }
+    }
     let particleAlive = false;
     for (let i = 0; i < PARTICLE_POOL_SIZE; i++) {
       const p = particles[i];
