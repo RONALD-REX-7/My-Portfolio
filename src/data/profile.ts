@@ -33,12 +33,6 @@ export const PUBLIC_PROFILES: PublicProfile[] = [
     status: 'active',
   },
   {
-    label: 'X',
-    url: 'https://x.com/RONALDREXCH',
-    handle: '@RONALDREXCH',
-    status: 'active',
-  },
-  {
     label: 'Credly',
     url: 'https://www.credly.com/users/ronaldrex',
     handle: 'ronaldrex',
@@ -301,9 +295,9 @@ export const RESUME_DOCUMENT: ProfessionalDocument = {
   sourcePath: 'public/documents/RONALD REX RESUME.pdf',
   format: 'PDF',
   pageCount: 1,
-  bytes: 110936,
-  sizeLabel: '1 page · 108 KB',
-  sha256: '8A50C45655421352B3604C5A7F7E0FCB142209A8E9245D997ADDBD06556524B8',
+  bytes: 122067,
+  sizeLabel: '1 page · 119 KB',
+  sha256: '52114DC9C98B4D40E3EC8D80BD0F3B6E5AB9F5FDF4EF96B4411254D2ED3FAA32',
   description:
     'One-page summary covering Embedded Systems, AWS certifications, key builds, TANCAM internship, and ECE coursework.',
   ctaLabel: 'Download Resume',
@@ -318,9 +312,9 @@ export const CV_DOCUMENT: ProfessionalDocument = {
   sourcePath: 'public/documents/RONALD REX CV.pdf',
   format: 'PDF',
   pageCount: 3,
-  bytes: 219040,
+  bytes: 218925,
   sizeLabel: '3 pages · 214 KB',
-  sha256: '446BD84BB88CF52D90EE6C45E74B18E3758CCBC6FDC30E71972060626F0D2397',
+  sha256: '205190ECBE8CAD850F856E87B4A266EC6404C17847363B2646028605B2D131E4',
   description:
     'Three-page academic dossier detailing hardware bench tests, software simulations, coursework, awards, and recognitions.',
   ctaLabel: 'Download CV',
