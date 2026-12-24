@@ -44,9 +44,9 @@ test.describe('Phase 6 - Resume & CV Integration & Strict Download Policy', () =
     await expect(heroSection.locator(`a[href="${CV_DOCUMENT.href}"]`)).toHaveCount(0);
     await expect(heroSection.getByRole('link', { name: /download cv|curriculum vitae/i })).toHaveCount(0);
 
-    // Explore Projects & About links stay visible
+    // Explore Projects & Credentials links stay visible
     await expect(heroSection.getByRole('link', { name: /explore projects/i })).toBeVisible();
-    await expect(heroSection.getByRole('link', { name: /^about$/i })).toBeVisible();
+    await expect(heroSection.getByRole('link', { name: /^credentials$/i })).toBeVisible();
 
     await expect(page.locator('[role="dialog"][data-hydrated="true"]')).toBeAttached();
     await resumeBtn.click();

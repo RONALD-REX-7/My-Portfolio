@@ -842,9 +842,9 @@ test.describe('Tier 1 — Core Feature Coverage (R1–R4)', () => {
     expect(mainText).not.toMatch(/Passionate about technology/i);
     expect(mainText).not.toMatch(/Turning ideas into reality/i);
 
-    // Hero/homepage anchor CTAs to #projects and #about
+    // Hero/homepage anchor CTAs to #projects and #credentials
     await expect(main.locator('a[href="#projects"]').first()).toBeVisible();
-    await expect(main.locator('a[href="#about"]').first()).toBeVisible();
+    await expect(main.locator('a[href="#credentials"]').first()).toBeVisible();
 
     // All 4 AWS certifications & Aug(ust) 2026
     for (const cert of AWS_CERT_CASES) {
@@ -1319,7 +1319,7 @@ test.describe('Tier 3 — Cross-Feature Combinations', () => {
     const telemetry = attachRuntimeTelemetry(page);
 
     await page.goto('/', { waitUntil: 'load' });
-    await page.locator('main a[href="#about"]').first().click();
+    await page.locator('header nav a[href="/#about"]').first().click();
     await expect(page).toHaveURL(/\/#about$/);
 
     const aboutText = await page.locator('main').innerText();

@@ -6,6 +6,8 @@ import { AWS_CERTIFICATIONS } from '../data/credentials';
 import SignatureIntro from '../components/SignatureIntro.astro';
 import ContactSection from '../components/ContactSection.astro';
 import { ThemeToggle } from '../components/ThemeToggle';
+import { HeaderNav } from '../components/HeaderNav';
+import { HybridBackground } from '../components/HybridBackground';
 import { ConsentManager } from '../components/ConsentManager';
 import { VortexAssistant } from '../components/VortexAssistant';
 
@@ -169,12 +171,6 @@ const navItems = [
   { label: 'Credentials', href: '/#credentials', sectionId: 'credentials' },
 ];
 
-function isNavActive(sectionId: string): boolean {
-  if (!isHomepage) {
-    return sectionId === 'projects' && currentPath.startsWith('/projects');
-  }
-  return sectionId === 'home';
-}
 ---
 
 <!doctype html>
@@ -239,12 +235,8 @@ function isNavActive(sectionId: string): boolean {
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
   <body class="relative flex min-h-screen flex-col">
-    <!-- [#13] Option A: Ultra-subtle Drifting Aurora Silk Mesh (GPU-composited, reduced-motion safe) -->
-    <div aria-hidden="true" class="rr-aurora-bg pointer-events-none fixed inset-0 z-0 overflow-hidden">
-      <div class="rr-aurora-blob rr-aurora-blob-1" />
-      <div class="rr-aurora-blob rr-aurora-blob-2" />
-      <div class="rr-aurora-blob rr-aurora-blob-3" />
-    </div>
+    <!-- Enhanced Idea 3D: Multi-layer 3D silk ribbons + broken orbital rings + comet satellites (strictly z-0) -->
+    <HybridBackground client:load />
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <SignatureIntro />
 
@@ -314,38 +306,11 @@ function isNavActive(sectionId: string): boolean {
           aria-label="Primary navigation"
           class="relative hidden w-full flex-col gap-1.5 border-t border-[var(--border-subtle)] pt-3 md:flex md:w-auto md:flex-row md:items-center md:gap-1 md:border-t-0 md:pt-0"
         >
-          <span
-            id="nav-glide-pill"
-            aria-hidden="true"
-            class="rr-nav-glide-pill pointer-events-none hidden md:block"
+          <HeaderNav
+            client:load
+            items={navItems}
+            initialActive={isHomepage ? 'home' : currentPath.startsWith('/projects') ? 'projects' : ''}
           />
-          {navItems.map((item) => {
-            const active = isNavActive(item.sectionId);
-            return (
-              <a
-                href={item.href}
-                data-nav-section={item.sectionId}
-                aria-current={active ? 'location' : undefined}
-                data-magnetic
-                class={`relative z-10 flex items-center justify-between rounded-[var(--radius-sm)] px-3.5 py-2 text-sm font-semibold transition-colors duration-200 ${
-                  active
-                    ? 'bg-[var(--navy-surface)] text-[var(--ink-on-navy)]'
-                    : 'text-[var(--ink-primary)] hover:text-[var(--blue-accent)]'
-                }`}
-              >
-                <span>{item.label}</span>
-              </a>
-            );
-          })}
-          <a
-            href="#contact"
-            data-nav-section="contact"
-            data-magnetic
-            data-btn-variant="pulse-ring"
-            class="btn-anim-pulse-ring rr-contact-btn relative z-10 mt-1 inline-flex items-center justify-between rounded-[var(--radius-sm)] border border-[var(--gold)] bg-[var(--bg-half-white)] px-3.5 py-2 text-sm font-semibold text-[var(--ink-primary)] md:ml-2 md:mt-0"
-          >
-            <span>Contact</span>
-          </a>
         </nav>
       </div>
     </header>
@@ -381,135 +346,7 @@ function isNavActive(sectionId: string): boolean {
           }
         });
 
-        // Deterministic scroll-spy highlight across all continuous homepage sections
-        const initScrollSpy = () => {
-          const allNavLinks = Array.from(drawer.querySelectorAll('a[data-nav-section]'));
-          const sectionMap = [
-            { id: 'home', nav: 'home' },
-            { id: 'about', nav: 'about' },
-            { id: 'capabilities', nav: 'about' },
-            { id: 'projects', nav: 'projects' },
-            { id: 'education', nav: 'projects' },
-            { id: 'credentials', nav: 'credentials' },
-            { id: 'contact', nav: 'contact' },
-          ]
-            .map((item) => ({ ...item, el: document.getElementById(item.id) }))
-            .filter((item) => Boolean(item.el));
-
-          const glidePill = document.getElementById('nav-glide-pill');
-          const primaryLinks = allNavLinks.filter((l) => l.getAttribute('data-nav-section') !== 'contact');
-
-          const movePillTo = (targetLink, immediate = false) => {
-            if (!glidePill || !targetLink || window.innerWidth < 768) return;
-            const navRect = drawer.getBoundingClientRect();
-            const linkRect = targetLink.getBoundingClientRect();
-            const nextLeft = linkRect.left - navRect.left;
-            const nextWidth = linkRect.width;
-            if (nextWidth <= 0) return;
-            if (immediate) {
-              glidePill.style.transition = 'none';
-            } else {
-              const curLeft = parseFloat(glidePill.style.left || String(nextLeft));
-              const movingRight = nextLeft >= curLeft;
-              // Elastic glide: front edge moves first, back edge catches up smoothly
-              glidePill.style.transition = movingRight
-                ? 'left 360ms cubic-bezier(0.32, 0.72, 0.24, 1) 45ms, width 280ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease'
-                : 'left 260ms cubic-bezier(0.16, 1, 0.3, 1), width 360ms cubic-bezier(0.32, 0.72, 0.24, 1) 45ms, opacity 180ms ease';
-            }
-            glidePill.style.left = `${nextLeft}px`;
-            glidePill.style.width = `${nextWidth}px`;
-            glidePill.style.height = `${linkRect.height}px`;
-            glidePill.style.top = `${linkRect.top - navRect.top}px`;
-            glidePill.style.opacity = '1';
-          };
-
-          const initialActive = primaryLinks.find((l) => l.getAttribute('aria-current') === 'location') || primaryLinks[0];
-          if (initialActive) {
-            requestAnimationFrame(() => movePillTo(initialActive, true));
-          }
-          window.addEventListener('resize', () => {
-            const cur = primaryLinks.find((l) => l.getAttribute('aria-current') === 'location') || primaryLinks[0];
-            if (cur) movePillTo(cur, true);
-          });
-          primaryLinks.forEach((link) => {
-            link.addEventListener('click', () => movePillTo(link, false));
-          });
-
-          const regularActiveClasses = ['bg-[var(--navy-surface)]', 'text-[var(--ink-on-navy)]'];
-          const regularIdleClasses = ['text-[var(--ink-primary)]', 'hover:text-[var(--blue-accent)]'];
-          const contactActiveClasses = ['border-[var(--navy-surface)]', 'bg-[var(--navy-surface)]', 'text-[var(--ink-on-navy)]'];
-          const contactIdleClasses = ['border-[var(--gold)]', 'bg-[var(--bg-half-white)]', 'text-[var(--ink-primary)]'];
-
-          const currentPathName = window.location.pathname || '/';
-          const onHomePage = currentPathName === '/' || currentPathName === '/index.html';
-          if (onHomePage && sectionMap.length > 0) {
-            let lastActive = '';
-            const setActiveNav = (activeId) => {
-              if (!activeId || activeId === lastActive) return;
-              lastActive = activeId;
-
-              allNavLinks.forEach((link) => {
-                const section = link.getAttribute('data-nav-section');
-                const isCurrent = section === activeId;
-                const isContact = section === 'contact';
-
-                if (isCurrent) {
-                  link.setAttribute('aria-current', 'location');
-                } else {
-                  link.removeAttribute('aria-current');
-                }
-
-                if (isContact) {
-                  contactActiveClasses.forEach((cls) => link.classList.toggle(cls, isCurrent));
-                  contactIdleClasses.forEach((cls) => link.classList.toggle(cls, !isCurrent));
-                } else {
-                  regularActiveClasses.forEach((cls) => link.classList.toggle(cls, isCurrent));
-                  regularIdleClasses.forEach((cls) => link.classList.toggle(cls, !isCurrent));
-                }
-              });
-
-              const nextPrimary = primaryLinks.find((l) => l.getAttribute('data-nav-section') === activeId);
-              if (nextPrimary) {
-                movePillTo(nextPrimary, false);
-              } else if (glidePill && activeId === 'contact') {
-                glidePill.style.opacity = '0';
-              }
-            };
-
-            const updateActiveSection = () => {
-              const docEl = document.documentElement;
-              const atBottom = window.scrollY + window.innerHeight >= docEl.scrollHeight - 40;
-              if (atBottom && document.getElementById('contact')) {
-                setActiveNav('contact');
-                return;
-              }
-
-              const probeY = window.scrollY + Math.min(180, window.innerHeight * 0.28);
-              let currentNav = 'home';
-
-              for (const item of sectionMap) {
-                if (!item.el) continue;
-                const top = item.el.getBoundingClientRect().top + window.scrollY;
-                if (top <= probeY) {
-                  currentNav = item.nav;
-                }
-              }
-
-              setActiveNav(currentNav);
-            };
-
-            updateActiveSection();
-            window.addEventListener('scroll', updateActiveSection, { passive: true });
-            window.addEventListener('resize', updateActiveSection, { passive: true });
-            window.addEventListener('hashchange', updateActiveSection);
-          }
-        };
-
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', initScrollSpy, { once: true });
-        } else {
-          initScrollSpy();
-        }
+        // HeaderNav React island handles layoutId pill glide & scroll-spy.
 
         // Progressive fallback so ThemeToggle works instantaneously even before React island hydrates
         document.addEventListener('click', (event) => {
@@ -567,7 +404,7 @@ function isNavActive(sectionId: string): boolean {
       })();
     </script>
 
-    <main id="main-content" class="flex-1 overflow-x-clip">
+    <main id="main-content" class="relative z-10 flex-1 overflow-x-clip">
       <slot />
     </main>
 
