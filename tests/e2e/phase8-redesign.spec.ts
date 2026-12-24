@@ -45,9 +45,11 @@ test.describe('Phase 8 - Single-Page Redesign, 3D RR, Crystal Cursor & 13 Real C
     await expect(builderLink).toBeVisible();
     await expect(builderLink).toHaveAttribute('target', '_blank');
 
-    // Strictly at most 1 WebGL2 canvas sitewide
-    const canvasCount = await page.locator('canvas').count();
-    expect(canvasCount).toBeLessThanOrEqual(1);
+    // The decorative 2D background canvas is separate from the single WebGL2 scene.
+    const webgl2CanvasCount = await page.locator('canvas').evaluateAll((canvases) =>
+      canvases.filter((canvas) => (canvas as HTMLCanvasElement).getContext('webgl2') !== null).length,
+    );
+    expect(webgl2CanvasCount).toBeLessThanOrEqual(1);
 
     expect(consoleErrors).toEqual([]);
   });

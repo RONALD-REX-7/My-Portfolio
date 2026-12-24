@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion } from 'motion/react';
 import { Download, FileText, FileWarning, Loader2, X } from 'lucide-react';
 
@@ -40,6 +41,7 @@ export function CertificatePdfViewerModal() {
   const [activeDoc, setActiveDoc] = useState<PdfViewerPayload | null>(null);
   const [loadState, setLoadState] = useState<'loading' | 'loaded' | 'error'>('loading');
   const [hydrated, setHydrated] = useState(false);
+  const [portalRoot, setPortalRoot] = useState<HTMLElement | null>(null);
 
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
@@ -48,6 +50,7 @@ export function CertificatePdfViewerModal() {
 
   useEffect(() => {
     setHydrated(true);
+    setPortalRoot(document.body);
   }, []);
 
   const openDocument = useCallback((payload: PdfViewerPayload) => {
@@ -148,7 +151,7 @@ export function CertificatePdfViewerModal() {
     : false;
   const isDynamicCertificate = Boolean(activeDoc && !isFixedReaderDoc);
 
-  return (
+  const modal = (
     <div
       role="dialog"
       aria-labelledby={titleId}
@@ -354,4 +357,6 @@ export function CertificatePdfViewerModal() {
       )}
     </div>
   );
+
+  return portalRoot ? createPortal(modal, portalRoot) : null;
 }
