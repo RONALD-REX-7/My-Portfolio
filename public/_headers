@@ -20,6 +20,14 @@
 
 /certificates/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+  X-Robots-Tag: noimageindex, noindex
+
+/images/certificates/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+  X-Robots-Tag: noimageindex, noindex
+
+/images/profiles/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
   X-Robots-Tag: noimageindex
 
 /images/*
@@ -27,6 +35,7 @@
 
 /documents/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=3600
+  X-Robots-Tag: noimageindex
 
 /api/*
   Cache-Control: no-store
