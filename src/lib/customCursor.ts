@@ -154,13 +154,10 @@ export function initCustomCursor(): () => void {
   let mouseX = -100;
   let mouseY = -100;
   let active = false;
-  let hovering = false;
-  let pressed = false;
   let rafId = 0;
   let lastSpawnX = -100;
   let lastSpawnY = -100;
 
-  const interactiveSelector = 'a, button, summary, [role="button"], [role="switch"], [data-magnetic]';
   const emptySpaceBlockSelector =
     'a, button, input, textarea, select, option, label, summary, iframe, [role="button"], [role="switch"], [role="dialog"]';
   const nativeCursorSelector = 'input, textarea, select, option, iframe';
@@ -178,8 +175,7 @@ export function initCustomCursor(): () => void {
   };
 
   const syncArrowImmediate = () => {
-    const scale = pressed ? 0.92 : hovering ? 1.08 : 1.0;
-    arrowWrapper.style.transform = `translate3d(${mouseX - 1}px, ${mouseY - 1}px, 0) scale(${scale})`;
+    arrowWrapper.style.transform = `translate3d(${mouseX - 1}px, ${mouseY - 1}px, 0)`;
   };
 
   const updateLiquidSurfaces = () => {
@@ -308,7 +304,6 @@ export function initCustomCursor(): () => void {
 
     mouseX = event.clientX;
     mouseY = event.clientY;
-    hovering = Boolean(target?.closest(interactiveSelector));
     syncArrowImmediate();
 
     if (!active) {
@@ -329,7 +324,6 @@ export function initCustomCursor(): () => void {
 
   const onMouseDown = (event: PointerEvent) => {
     if (event.pointerType === 'touch') return;
-    pressed = true;
     mouseX = event.clientX;
     mouseY = event.clientY;
 
@@ -345,7 +339,6 @@ export function initCustomCursor(): () => void {
   };
 
   const onMouseUp = () => {
-    pressed = false;
     if (active) {
       syncArrowImmediate();
     }
@@ -353,8 +346,6 @@ export function initCustomCursor(): () => void {
 
   const hideAndReset = () => {
     setActive(false);
-    hovering = false;
-    pressed = false;
     for (const el of revealTargets) {
       if (el.getAttribute('data-liquid-active') === 'true') {
         el.removeAttribute('data-liquid-active');

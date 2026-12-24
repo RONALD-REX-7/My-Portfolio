@@ -29,7 +29,7 @@ export function ThemeToggle() {
     if (next === theme) return;
     setColliding(true);
     if (collideTimerRef.current !== null) window.clearTimeout(collideTimerRef.current);
-    collideTimerRef.current = window.setTimeout(() => setColliding(false), 2250);
+    collideTimerRef.current = window.setTimeout(() => setColliding(false), 900);
     setTheme(next);
     applyThemeWithTransition(next, toggleBtnRef.current);
   };
@@ -146,7 +146,7 @@ export function ThemeToggle() {
           scale: colliding ? [0.2, 2.0, 0] : 0,
           opacity: colliding ? [0, 1, 0] : 0,
         }}
-        transition={{ duration: 2.15, ease: 'easeInOut' }}
+        transition={{ duration: 0.7, ease: 'easeInOut' }}
         className="pointer-events-none absolute left-1/2 top-1/2 z-20 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full"
         style={{
           background:
@@ -154,28 +154,18 @@ export function ThemeToggle() {
         }}
       />
 
-      {/* Sliding Sun -> Eclipsed Sun Ellipse Orb: visibly collides & squashes at center while switching */}
+      {/* Sliding Sun -> Eclipsed Sun Orb: smooth continuous glide end-to-end (never stops at center) */}
       <motion.span
         aria-hidden="true"
-        animate={
-          colliding
-            ? {
-                x: [isDark ? 0 : 34, 17, 17, orbX],
-                scaleX: [1, 0.62, 1.28, 1],
-                scaleY: [1, 1.38, 0.76, 1],
-              }
-            : {
-                x: orbX,
-                scaleX: dragOffset !== 0 ? 1.18 : 1,
-                scaleY: dragOffset !== 0 ? 0.86 : 1,
-              }
-        }
+        animate={{
+          x: orbX,
+          scaleX: dragOffset !== 0 ? 1.08 : 1,
+          scaleY: dragOffset !== 0 ? 0.94 : 1,
+        }}
         transition={
-          colliding
-            ? { duration: 2.2, times: [0, 0.4, 0.65, 1], ease: [0.22, 1, 0.36, 1] }
-            : dragOffset !== 0
-              ? { type: 'tween', duration: 0 }
-              : { type: 'spring', stiffness: 420, damping: 20 }
+          dragOffset !== 0
+            ? { type: 'tween', duration: 0 }
+            : { type: 'tween', duration: 0.85, ease: [0.22, 1, 0.36, 1] }
         }
         className="relative z-10 flex h-[26px] w-[26px] items-center justify-center rounded-full"
       >
