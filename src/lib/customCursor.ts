@@ -121,18 +121,18 @@ export function initCustomCursor(): () => void {
     }
   };
 
-  // Exact uploaded Glass Cursor PNG (19x34px preserves 1077x1913 aspect ratio, zero bending, zero watermark)
+  // Exact uploaded Glass Cursor PNG (15x27px preserves 1077x1913 aspect ratio, zero bending, zero watermark)
   const arrowWrapper = document.createElement('div');
   arrowWrapper.style.cssText =
-    'position:fixed;top:0;left:0;width:19px;height:34px;pointer-events:none;will-change:transform;transform-origin:1px 1px;transition:none;';
+    'position:fixed;top:0;left:0;width:15px;height:27px;pointer-events:none;will-change:transform;transform-origin:1px 1px;transition:none;';
   const cursorImg = document.createElement('img');
   cursorImg.src = '/images/brand/crystal-cursor.png';
   cursorImg.alt = 'Prismatic blue crystal cursor';
   cursorImg.draggable = false;
-  cursorImg.width = 19;
-  cursorImg.height = 34;
+  cursorImg.width = 15;
+  cursorImg.height = 27;
   cursorImg.style.cssText =
-    'display:block;width:19px;height:34px;object-fit:contain;user-select:none;pointer-events:none;';
+    'display:block;width:15px;height:27px;object-fit:contain;user-select:none;pointer-events:none;';
   arrowWrapper.appendChild(cursorImg);
 
   overlay.appendChild(arrowWrapper);
